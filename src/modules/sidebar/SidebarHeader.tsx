@@ -1,4 +1,4 @@
-import { FolderPlus, Plus, RefreshCw, Search, X, PanelLeftClose } from 'lucide-react';
+import { FolderPlus, Plus, RefreshCw, Search, Settings, X, PanelLeftClose } from 'lucide-react';
 import type { TFunction } from 'i18next';
 
 import { Button, Input } from '@/shared/ui';
@@ -28,6 +28,7 @@ type SidebarHeaderProps = {
   isRefreshing: boolean;
   onCreateProject: () => void;
   onCollapseSidebar: () => void;
+  onShowSettings: () => void;
   t: TFunction;
 };
 
@@ -68,6 +69,7 @@ export default function SidebarHeader({
   isRefreshing,
   onCreateProject,
   onCollapseSidebar,
+  onShowSettings,
   t,
 }: SidebarHeaderProps) {
   const showSearchTools = (projectsCount > 0 || runningSessionsCount > 0 || archivedSessionsCount > 0 || isArchivedSessionsLoading) && !isLoading;
@@ -184,42 +186,29 @@ export default function SidebarHeader({
 
       {/* Mobile header */}
       <div
-        className="p-3 pb-2 md:hidden"
+        className="pb-1.5 pt-2 md:hidden"
         style={isPWA && isMobile ? { paddingTop: '16px' } : {}}
       >
-        <div className="flex items-center justify-between">
-          {IS_PLATFORM ? (
-            <a
-              href="https://cloudcli.ai/dashboard"
-              className="flex min-w-0 items-center gap-2.5 transition-opacity active:opacity-70"
-              title={t('tooltips.viewEnvironments')}
-            >
-              <LogoBlock t={t} />
-            </a>
-          ) : (
-            <LogoBlock t={t} />
-          )}
-
-          <div className="flex flex-shrink-0 gap-1.5">
-            <button
-              className="flex h-8 w-8 items-center justify-center rounded-lg bg-muted/50 transition-all active:scale-95"
-              onClick={onRefresh}
-              disabled={isRefreshing}
-            >
-              <RefreshCw className={`h-4 w-4 text-muted-foreground ${isRefreshing ? 'animate-spin' : ''}`} />
-            </button>
-            <button
-              className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/90 text-primary-foreground transition-all active:scale-95"
-              onClick={onCreateProject}
-            >
-              <FolderPlus className="h-4 w-4" />
-            </button>
-          </div>
+        <div className="flex h-14 items-center pl-5 pr-2">
+          <h1 className="min-w-0 flex-1 truncate text-[28px] font-semibold tracking-tight text-foreground">{t('projects.title')}</h1>
+          <button
+            className="flex h-11 w-11 items-center justify-center rounded-full text-foreground active:bg-foreground/10"
+            onClick={onCreateProject}
+            aria-label={t('projects.newProject')}
+          >
+            <FolderPlus className="h-[21px] w-[21px]" />
+          </button>
+          <button
+            className="flex h-11 w-11 items-center justify-center rounded-full text-foreground active:bg-foreground/10"
+            onClick={onShowSettings}
+            aria-label={t('actions.settings')}
+          >
+            <Settings className="h-[22px] w-[22px]" />
+          </button>
         </div>
 
-        {/* Mobile search */}
         {showSearchTools && (
-          <div className="mt-2.5 space-y-2">
+          <div className="mt-2 space-y-3.5 px-5">
             <SidebarModeTabs
               searchMode={searchMode}
               onSearchModeChange={onSearchModeChange}
@@ -227,19 +216,19 @@ export default function SidebarHeader({
               t={t}
             />
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/50" />
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted-foreground" />
               <Input
                 type="text"
                 placeholder={searchPlaceholder}
                 value={searchFilter}
                 onChange={(event) => onSearchFilterChange(event.target.value)}
-                className="nav-search-input h-10 rounded-xl border-0 pl-10 pr-9 text-sm transition-all duration-200 placeholder:text-muted-foreground/40 focus-visible:ring-0 focus-visible:ring-offset-0"
+                className="nav-search-input h-[46px] rounded-full border-0 bg-card pl-11 pr-10 text-base transition-all duration-200 placeholder:text-muted-foreground/60 focus-visible:ring-0 focus-visible:ring-offset-0"
               />
               {searchFilter && (
                 <button
                   onClick={onClearSearchFilter}
                   aria-label={t('tooltips.clearSearch')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 hover:bg-accent"
+                  className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full hover:bg-accent"
                 >
                   <X className="h-3.5 w-3.5 text-muted-foreground" />
                 </button>
@@ -249,8 +238,7 @@ export default function SidebarHeader({
         )}
       </div>
 
-      {/* Mobile divider */}
-      <div className="nav-divider md:hidden" />
+
     </div>
   );
 }

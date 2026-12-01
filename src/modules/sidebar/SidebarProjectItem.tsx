@@ -1,8 +1,8 @@
 import { memo, useEffect, useRef } from 'react';
-import { Check, ChevronDown, ChevronRight, Edit3, Star, Trash2, X } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, Edit3, MoreHorizontal, Star, Trash2, X } from 'lucide-react';
 import type { TFunction } from 'i18next';
 
-import { Button } from '@/shared/ui';
+import { ActionMenu, Button } from '@/shared/ui';
 import { cn } from '@/shared/utils';
 import type { LLMProvider, MCPServerStatus, Project, ProjectSession, SessionWithProvider, SidebarSessionSelection } from '@/shared/types';
 import { getTaskIndicatorStatus } from '@/modules/sidebar/utils/sidebarProjectFormatting';
@@ -165,141 +165,91 @@ function SidebarProjectItem({
         <div className="bg-background">
           <div
             className={cn(
-              'p-3 mx-3 my-1 rounded-lg bg-card border border-border/50 active:scale-[0.98] transition-all duration-150',
-              isSelected && 'bg-primary/5 border-primary/20',
-              isStarred &&
-                !isSelected &&
-                'bg-yellow-50/50 dark:bg-yellow-900/5 border-yellow-200/30 dark:border-yellow-800/30',
+              'flex min-h-[68px] items-center gap-3 py-2 pl-5 pr-3 transition-colors duration-150 active:bg-foreground/5',
+              isExpanded && 'min-h-[60px]',
             )}
             onClick={toggleProject}
           >
-            <div className="flex items-center justify-between">
-              <div className="flex min-w-0 flex-1 items-center gap-3">
+            <div className="min-w-0 flex-1">
+              {isEditing ? (
+                <input
+                  ref={mobileRenameInputRef}
+                  type="text"
+                  value={renameDraft}
+                  onChange={(event) => onRenameDraftChange(event.target.value)}
+                  className="h-11 w-full appearance-none rounded-xl bg-foreground/5 px-3 text-base text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                  placeholder={t('projects.projectNamePlaceholder')}
+                  autoFocus
+                  autoComplete="off"
+                  onClick={(event) => event.stopPropagation()}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter') {
+                      saveProjectName();
+                    }
+
+                    if (event.key === 'Escape') {
+                      event.stopPropagation();
+                      onCancelEditingProject();
+                    }
+                  }}
+                />
+              ) : (
+                <>
+                  <h3 className={cn('flex items-center gap-1.5 text-[17px] font-medium leading-snug tracking-tight text-foreground', isExpanded && 'font-semibold')}>
+                    <span className="truncate">{project.displayName}</span>
+                    {isStarred && <Star className="h-3.5 w-3.5 flex-shrink-0 fill-current text-yellow-500" />}
+                  </h3>
+                  <p className="mt-0.5 text-sm leading-snug text-muted-foreground">{sessionCountLabel}</p>
+                </>
+              )}
+            </div>
+
+            {isEditing ? (
+              <div className="flex items-center gap-1">
                 <button
-                  className={cn(
-                    'w-8 h-8 rounded-lg flex items-center justify-center active:scale-90 transition-all duration-150 border',
-                    isStarred
-                      ? 'bg-yellow-500/10 dark:bg-yellow-900/30 border-yellow-200 dark:border-yellow-800'
-                      : 'bg-gray-500/10 dark:bg-gray-900/30 border-gray-200 dark:border-gray-800',
-                  )}
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-foreground text-background active:scale-95"
                   onClick={(event) => {
                     event.stopPropagation();
-                    toggleStarProject();
+                    saveProjectName();
                   }}
-                  title={isStarred ? t('tooltips.removeFromFavorites') : t('tooltips.addToFavorites')}
                 >
-                  <Star
-                    className={cn(
-                      'w-4 h-4 transition-colors',
-                      isStarred
-                        ? 'text-yellow-600 dark:text-yellow-400 fill-current'
-                        : 'text-gray-600 dark:text-gray-400',
-                    )}
-                  />
+                  <Check className="h-5 w-5" />
                 </button>
-
-                <div className="min-w-0 flex-1">
-                  {isEditing ? (
-                    <input
-                      ref={mobileRenameInputRef}
-                      type="text"
-                      value={renameDraft}
-                      onChange={(event) => onRenameDraftChange(event.target.value)}
-                      className="w-full rounded-lg border-2 border-primary/40 bg-background px-3 py-2 text-sm text-foreground shadow-sm transition-all duration-200 focus:border-primary focus:shadow-md focus:outline-none"
-                      placeholder={t('projects.projectNamePlaceholder')}
-                      autoFocus
-                      autoComplete="off"
-                      onClick={(event) => event.stopPropagation()}
-                      onKeyDown={(event) => {
-                        if (event.key === 'Enter') {
-                          saveProjectName();
-                        }
-
-                        if (event.key === 'Escape') {
-                          // Cancelling the rename must not also close the code editor.
-                          event.stopPropagation();
-                          onCancelEditingProject();
-                        }
-                      }}
-                      style={{
-                        fontSize: '16px',
-                        WebkitAppearance: 'none',
-                        borderRadius: '8px',
-                      }}
-                    />
-                  ) : (
-                    <>
-                      <div className="flex min-w-0 flex-1 items-center justify-between">
-                        <h3 className="truncate text-sm font-normal text-foreground">{project.displayName}</h3>
-                        {tasksEnabled && (
-                          <TaskIndicator
-                            status={taskStatus}
-                            size="xs"
-                            className="ml-2 hidden flex-shrink-0 md:inline-flex"
-                          />
-                        )}
-                      </div>
-                      <p className="text-xs text-muted-foreground">{sessionCountLabel}</p>
-                    </>
-                  )}
+                <button
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-foreground/5 text-foreground active:scale-95"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onCancelEditingProject();
+                  }}
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+            ) : (
+              isExpanded ? (
+                <div onClick={(event) => event.stopPropagation()}>
+                  <ActionMenu
+                    label={t('tooltips.renameProject')}
+                    icon={MoreHorizontal}
+                    iconOnly
+                    variant="ghost"
+                    triggerClassName="h-11 w-11 rounded-full p-0 text-muted-foreground [&_svg]:h-5 [&_svg]:w-5"
+                    items={[
+                      {
+                        key: 'star',
+                        label: isStarred ? t('tooltips.removeFromFavorites') : t('tooltips.addToFavorites'),
+                        icon: Star,
+                        onSelect: toggleStarProject,
+                      },
+                      { key: 'rename', label: t('projects.renameProject'), icon: Edit3, onSelect: () => onStartEditingProject(project) },
+                      { key: 'delete', label: t('projects.deleteProject'), icon: Trash2, isDanger: true, onSelect: () => onDeleteProject(project) },
+                    ]}
+                  />
                 </div>
-              </div>
-
-              <div className="flex items-center gap-1">
-                {isEditing ? (
-                  <>
-                    <button
-                      className="flex h-8 w-8 items-center justify-center rounded-lg bg-green-500 shadow-sm transition-all duration-150 active:scale-90 active:shadow-none dark:bg-green-600"
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        saveProjectName();
-                      }}
-                    >
-                      <Check className="h-4 w-4 text-white" />
-                    </button>
-                    <button
-                      className="flex h-8 w-8 items-center justify-center rounded-lg bg-gray-500 shadow-sm transition-all duration-150 active:scale-90 active:shadow-none dark:bg-gray-600"
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        onCancelEditingProject();
-                      }}
-                    >
-                      <X className="h-4 w-4 text-white" />
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <button
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-red-200 bg-red-500/10 active:scale-90 dark:border-red-800 dark:bg-red-900/30"
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        onDeleteProject(project);
-                      }}
-                    >
-                      <Trash2 className="h-4 w-4 text-red-600 dark:text-red-400" />
-                    </button>
-
-                    <button
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 active:scale-90 dark:border-primary/30 dark:bg-primary/20"
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        onStartEditingProject(project);
-                      }}
-                    >
-                      <Edit3 className="h-4 w-4 text-primary" />
-                    </button>
-
-                    <div className="flex h-6 w-6 items-center justify-center rounded-md bg-muted/30">
-                      {isExpanded ? (
-                        <ChevronDown className="h-3 w-3 text-muted-foreground" />
-                      ) : (
-                        <ChevronRight className="h-3 w-3 text-muted-foreground" />
-                      )}
-                    </div>
-                  </>
-                )}
-              </div>
-            </div>
+              ) : (
+                <ChevronRight className="mr-2 h-[18px] w-[18px] flex-shrink-0 text-muted-foreground" />
+              )
+            )}
           </div>
         </div>
         )}

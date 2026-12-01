@@ -61,12 +61,13 @@ export default function SidebarModeTabs({
         aria-label={tab.showLabel ? undefined : tab.label}
         title={tab.showLabel ? undefined : tab.label}
         className={cn(
-          'flex min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-normal transition-all',
+          'flex min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-normal transition-all max-md:-mb-px max-md:h-10 max-md:rounded-none max-md:border-b-2 max-md:py-0 max-md:text-[15px] max-md:font-medium',
           tab.mode === 'archived' && 'px-2.5',
-          canGrow && tab.showLabel && 'flex-1',
+          tab.showLabel && 'max-md:px-0',
+          canGrow && tab.showLabel && 'flex-1 max-md:flex-none',
           isActive
-            ? 'bg-background text-foreground shadow-sm'
-            : 'text-muted-foreground hover:text-foreground',
+            ? 'bg-background text-foreground shadow-sm max-md:border-foreground max-md:bg-transparent max-md:shadow-none'
+            : 'text-muted-foreground hover:text-foreground max-md:border-transparent',
           isActive && tab.mode === 'running' && 'ring-1 ring-emerald-500/15',
         )}
       >
@@ -80,7 +81,7 @@ export default function SidebarModeTabs({
             )}
           </span>
         ) : (
-          <Icon className="h-3 w-3" />
+          <Icon className={cn('h-3 w-3', tab.showLabel ? 'max-md:hidden' : 'max-md:h-4 max-md:w-4')} />
         )}
         {tab.showLabel && <span className="truncate">{tab.label}</span>}
       </button>
@@ -111,10 +112,13 @@ export default function SidebarModeTabs({
   );
 
   return (
-    <div className="rounded-lg bg-muted/50 p-0.5">
-      <div ref={rowRef} className="relative flex">
+    <div className="rounded-lg bg-muted/50 p-0.5 max-md:rounded-none max-md:border-b max-md:border-foreground/10 max-md:bg-transparent max-md:p-0">
+      <div ref={rowRef} className="relative flex max-md:gap-6">
         {visibleIndexes.map((index) => (
-          <Fragment key={tabs[index].mode}>{renderTab(tabs[index], true)}</Fragment>
+          <Fragment key={tabs[index].mode}>
+            {tabs[index].mode === 'running' && <span aria-hidden className="hidden flex-1 max-md:block" />}
+            {renderTab(tabs[index], true)}
+          </Fragment>
         ))}
         {hiddenTabs.length > 0 && overflowTrigger}
 

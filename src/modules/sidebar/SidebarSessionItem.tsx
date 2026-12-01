@@ -1,6 +1,6 @@
 import { memo, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { Archive, Check, CheckSquare, Edit2, GitBranch, Loader2, MoreHorizontal, Square, Trash2, X } from 'lucide-react';
+import { Archive, Check, CheckSquare, Edit2, GitBranch, Loader2, MoreHorizontal, Pin, Square, Trash2, X } from 'lucide-react';
 import type { TFunction } from 'i18next';
 
 import { Badge, Dialog, DialogContent, DialogTitle, LLMProviderLogo, Tooltip, buttonVariants } from '@/shared/ui';
@@ -192,38 +192,37 @@ function SidebarSessionItem({
           className={cn(
             treeRow
               ? 'mx-0.5 my-px rounded-md border border-transparent bg-transparent px-1.5 py-1 active:scale-[0.98] transition-colors duration-150 relative'
-              : 'mx-3 my-0.5 rounded-md bg-card border p-2 active:scale-[0.98] transition-all duration-150 relative',
-            isSelected ? 'bg-primary/5 border-primary/20' : '',
-            !treeRow && (!isSelected && isProcessing
-              ? 'border-border/60 bg-muted/20'
-              : !isSelected && sessionView.isActive
-                ? 'border-green-500/30 bg-green-50/5 dark:bg-green-900/5'
-                : 'border-border/30'),
-            isChecked && 'border-primary/40 bg-primary/10',
+              : 'flex min-h-[56px] items-center px-4 py-2 transition-colors duration-150 active:bg-foreground/5 relative',
+            isSelected && treeRow ? 'bg-foreground/[0.06]' : '',
+            isChecked && 'bg-primary/10',
           )}
           onClick={isSelecting ? (isSelectable ? toggleSelected : undefined) : selectMobileSession}
           onKeyDown={isSelecting ? handleSelectionKeyDown : undefined}
+          onContextMenu={treeRow || isSelecting ? undefined : (event) => {
+            event.preventDefault();
+            setMobileOptionsOpen(true);
+          }}
         >
-          <div className={cn('flex items-center', treeRow ? 'gap-1.5' : 'gap-2')}>
+          <div className={cn('flex min-w-0 flex-1 items-center', treeRow ? 'gap-1.5' : 'gap-3')}>
             {selectionIcon}
-            <div
-              className={cn(
-                'w-5 h-5 rounded-md flex items-center justify-center flex-shrink-0',
-                isSelected ? 'bg-primary/10' : 'bg-muted/50',
-              )}
-            >
-              <LLMProviderLogo provider={session.__provider} className="h-3 w-3" />
-            </div>
+            {treeRow ? (
+              <div className="flex h-5 w-5 flex-shrink-0 items-center justify-center">
+                <LLMProviderLogo provider={session.__provider} className="h-4 w-4" />
+              </div>
+            ) : (
+              <span className={cn('h-2 w-2 flex-shrink-0 rounded-full', isProcessing ? 'bg-[#d97757]' : isSelected ? 'bg-foreground/40' : 'bg-transparent')} />
+            )}
 
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
                 <div
-                  className="min-w-0 flex-1 truncate text-sm font-normal text-foreground"
+                  className={cn('min-w-0 flex-1 truncate text-foreground', treeRow ? 'text-sm' : 'text-[15px]', isSelected && 'font-medium')}
                   title={sessionView.sessionName}
                 >
                   {sessionView.sessionName}
                 </div>
-                {isProcessing ? (
+                {!treeRow && pins?.pinnedIds.has(session.id) && <Pin className="h-3.5 w-3.5 flex-shrink-0 text-muted-foreground" />}
+                {isProcessing && treeRow ? (
                   <span className="ml-auto flex-shrink-0">
                     <Tooltip content={t('tooltips.processingSessionIndicator', 'Processing session')} position="top">
                       <span className="flex h-5 w-5 items-center justify-center rounded-md text-muted-foreground">
@@ -232,10 +231,10 @@ function SidebarSessionItem({
                     </Tooltip>
                   </span>
                 ) : !treeRow && compactSessionAge && (
-                  <span className="ml-auto flex-shrink-0 text-[11px] text-muted-foreground">{compactSessionAge}</span>
+                  <span className="ml-auto flex-shrink-0 text-[13px] text-muted-foreground">{compactSessionAge}</span>
                 )}
               </div>
-              <div className="mt-0.5 flex items-center">
+              <div className={cn('mt-0.5 flex items-center', !treeRow && 'hidden')}>
                 {sessionView.messageCount > 0 && (
                   <Badge variant="secondary" className="px-1 py-0 text-xs">
                     {sessionView.messageCount}
@@ -244,7 +243,7 @@ function SidebarSessionItem({
               </div>
             </div>
 
-            {!isSelecting && (
+            {!isSelecting && treeRow && (
               <>
               <SessionPinButton sessionId={session.id} sessionName={sessionView.sessionName} t={t} />
               <button
@@ -254,7 +253,7 @@ function SidebarSessionItem({
                 aria-expanded={isMobileOptionsOpen}
                 className={cn(
                   'ml-1 flex flex-shrink-0 items-center justify-center text-muted-foreground transition-colors hover:bg-muted active:scale-95',
-                  treeRow ? '-mr-0.5 h-7 w-7 rounded-md' : 'h-8 w-8 rounded-lg',
+                  treeRow ? '-mr-0.5 h-7 w-7 rounded-md' : '-mr-2 h-11 w-11 rounded-full',
                 )}
                 onClick={(event) => {
                   event.stopPropagation();
@@ -275,7 +274,6 @@ function SidebarSessionItem({
             className="bottom-0 left-0 top-auto max-w-none translate-x-0 translate-y-0 rounded-b-none rounded-t-2xl border-x-0 border-b-0 px-4 pb-safe-area-inset-bottom pt-3"
           >
             <DialogTitle>Session options</DialogTitle>
-            <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-muted-foreground/30" aria-hidden="true" />
 
             <div className="mb-4 flex items-center gap-3 px-1">
               <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-muted">
@@ -342,6 +340,23 @@ function SidebarSessionItem({
                   <Edit2 className="h-5 w-5 flex-shrink-0" />
                   <span className="text-sm font-medium">Rename session</span>
                 </button>
+
+                {pins && (
+                  <button
+                    type="button"
+                    disabled={!pins.ready || pins.pendingSessionId !== null}
+                    onClick={() => {
+                      void pins.setPinned(session.id, !pins.pinnedIds.has(session.id));
+                      setMobileOptionsOpen(false);
+                    }}
+                    className="flex min-h-12 w-full items-center gap-3 rounded-xl border border-border bg-muted/35 px-4 py-3 text-left text-foreground transition-colors active:bg-muted disabled:opacity-50"
+                  >
+                    <Pin className="h-5 w-5 flex-shrink-0" />
+                    <span className="text-sm font-medium">
+                      {pins.pinnedIds.has(session.id) ? t('pinned.unpin', 'Unpin session') : t('pinned.pin', 'Pin session')}
+                    </span>
+                  </button>
+                )}
 
                 <button
                   type="button"

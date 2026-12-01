@@ -209,6 +209,7 @@ export default function SidebarContent({
         isRefreshing={isRefreshing}
         onCreateProject={onCreateProject}
         onCollapseSidebar={onCollapseSidebar}
+        onShowSettings={onShowSettings}
         t={t}
       />
 
@@ -421,7 +422,7 @@ export default function SidebarContent({
         ) : searchMode === 'running' ? (
           projectListProps.filteredProjects.length === 0 ? (
             <div className="px-4 py-12 text-center md:py-8">
-              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg border border-border/70 bg-muted/50 md:mb-3">
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg border border-border/70 bg-muted/50 md:mb-3 max-md:mb-2 max-md:border-0 max-md:bg-transparent">
                 <Activity className="h-6 w-6 text-muted-foreground" />
               </div>
               <h3 className="mb-2 text-base font-medium text-foreground md:mb-1">
@@ -434,17 +435,17 @@ export default function SidebarContent({
               </p>
             </div>
           ) : (
-            <div className="space-y-2">
-              <div className="mx-2 flex items-center justify-between rounded-lg border border-border/60 bg-card/50 px-3 py-2 shadow-sm">
+            <div className="space-y-2 max-md:space-y-1">
+              <div className="mx-2 flex items-center justify-between rounded-lg border border-border/60 bg-card/50 px-3 py-2 shadow-sm max-md:mx-5 max-md:border-0 max-md:bg-transparent max-md:px-0 max-md:pb-1 max-md:pt-3 max-md:shadow-none">
                 <div className="flex min-w-0 items-center gap-2">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                    <Activity className="h-3.5 w-3.5" />
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 max-md:h-2 max-md:w-2 max-md:rounded-full max-md:bg-[#d97757] max-md:text-transparent">
+                    <Activity className="h-3.5 w-3.5 max-md:hidden" />
                   </span>
-                  <span className="truncate text-xs font-normal text-foreground">
+                  <span className="truncate text-xs font-normal text-foreground max-md:text-[13px] max-md:font-medium max-md:text-muted-foreground">
                     {t('running.title', 'Running now')}
                   </span>
                 </div>
-                <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-normal text-emerald-700 dark:text-emerald-300">
+                <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-normal text-emerald-700 dark:text-emerald-300 max-md:bg-transparent max-md:px-0 max-md:text-[13px] max-md:text-muted-foreground">
                   {runningSessionsCount}
                 </span>
               </div>
@@ -498,7 +499,7 @@ export default function SidebarContent({
               </div>
             </div>
           ) : (
-            <div className="space-y-2.5 px-2 pb-3">
+            <div className="space-y-2.5 px-2 pb-3 max-md:px-3">
               <div className="flex items-center justify-between px-1 pb-0.5 pt-0.5">
                 <div className="flex items-center gap-2">
                   <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground">
@@ -530,7 +531,7 @@ export default function SidebarContent({
                 return (
                   <section
                     key={project.projectId}
-                    className="group/archive overflow-hidden rounded-xl border border-border/70 bg-card/45 shadow-[0_1px_0_hsl(var(--border)/0.2)] transition-colors hover:border-border"
+                    className="group/archive overflow-hidden rounded-xl border border-border/70 bg-card/45 shadow-[0_1px_0_hsl(var(--border)/0.2)] transition-colors hover:border-border max-md:rounded-[20px] max-md:border-0 max-md:bg-card max-md:shadow-none"
                   >
                     <div className="flex items-center gap-2.5 px-2.5 py-2.5">
                       <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg border border-border/60 bg-muted/45 text-muted-foreground">
@@ -552,7 +553,7 @@ export default function SidebarContent({
                         </p>
                       </div>
                       <button
-                        className="flex h-7 flex-shrink-0 items-center gap-1.5 rounded-lg border border-emerald-600/15 bg-emerald-500/10 px-2 text-[10px] font-medium text-emerald-700 transition-all hover:border-emerald-600/25 hover:bg-emerald-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 dark:text-emerald-300"
+                        className="flex h-7 flex-shrink-0 items-center gap-1.5 rounded-lg border border-emerald-600/15 bg-emerald-500/10 px-2 text-[10px] font-medium text-emerald-700 transition-all hover:border-emerald-600/25 hover:bg-emerald-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 dark:text-emerald-300 max-md:h-10 max-md:rounded-full max-md:border-0 max-md:bg-muted max-md:px-4 max-md:text-[13px] max-md:text-foreground dark:max-md:text-foreground"
                         onClick={() => onRestoreArchivedProject(project.projectId)}
                         title={t('archived.restoreProject', 'Restore workspace')}
                         aria-label={`${t('archived.restoreProject', 'Restore workspace')}: ${project.displayName}`}
@@ -630,7 +631,7 @@ export default function SidebarContent({
               {groupedArchivedSessions.map((group) => (
                 <section
                   key={group.key}
-                  className="group/archive overflow-hidden rounded-xl border border-border/70 bg-card/45 shadow-[0_1px_0_hsl(var(--border)/0.2)] transition-colors hover:border-border"
+                  className="group/archive overflow-hidden rounded-xl border border-border/70 bg-card/45 shadow-[0_1px_0_hsl(var(--border)/0.2)] transition-colors hover:border-border max-md:rounded-[20px] max-md:border-0 max-md:bg-card max-md:shadow-none"
                 >
                   <div className="flex items-center gap-2.5 px-2.5 py-2.5">
                     <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg border border-border/60 bg-muted/45 text-muted-foreground">

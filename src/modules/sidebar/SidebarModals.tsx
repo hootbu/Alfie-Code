@@ -99,15 +99,16 @@ export default function SidebarModals({
 
       {pendingDeletion?.kind === 'project' &&
         ReactDOM.createPortal(
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-            <div className="w-full max-w-md overflow-hidden rounded-xl border border-border bg-card shadow-2xl">
-              <div className="p-6">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm max-md:items-end max-md:p-0">
+            <div className="w-full max-w-md overflow-hidden rounded-xl border border-border bg-card shadow-2xl max-md:max-w-none max-md:animate-bottom-sheet-content-show max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:bg-background max-md:font-sans max-md:shadow-none">
+              <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-muted-foreground/30 md:hidden" aria-hidden="true" />
+              <div className="p-6 max-md:px-4 max-md:pb-4 max-md:pt-4">
                 <div className="flex items-start gap-4">
-                  <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-orange-100 dark:bg-orange-900/30">
+                  <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-orange-100 dark:bg-orange-900/30 max-md:hidden">
                     <AlertTriangle className="h-6 w-6 text-orange-600 dark:text-orange-400" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="mb-2 text-lg font-semibold text-foreground">
+                    <h3 className="mb-2 text-lg font-semibold text-foreground max-md:text-xl">
                       {t('deleteConfirmation.deleteProject')}
                     </h3>
                     <p className="mb-1 text-sm text-muted-foreground">
@@ -125,10 +126,10 @@ export default function SidebarModals({
                   </div>
                 </div>
               </div>
-              <div className="flex flex-col gap-2 border-t border-border bg-muted/30 p-4">
+              <div className="flex flex-col gap-2 border-t border-border bg-muted/30 p-4 max-md:border-0 max-md:bg-transparent max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)] max-md:pt-0">
                 <Button
                   variant="outline"
-                  className="w-full justify-start"
+                  className="w-full justify-start max-md:h-12 max-md:justify-center max-md:rounded-full max-md:border-0 max-md:bg-muted max-md:text-base max-md:font-semibold max-md:shadow-none"
                   onClick={() => onConfirmDeleteProject(false)}
                 >
                   <EyeOff className="mr-2 h-4 w-4" />
@@ -136,13 +137,13 @@ export default function SidebarModals({
                 </Button>
                 <Button
                   variant="destructive"
-                  className="w-full justify-start bg-red-600 text-white hover:bg-red-700"
+                  className="w-full justify-start bg-red-600 text-white hover:bg-red-700 max-md:h-12 max-md:justify-center max-md:rounded-full max-md:text-base max-md:font-semibold max-md:shadow-none"
                   onClick={() => onConfirmDeleteProject(true)}
                 >
                   <Trash2 className="mr-2 h-4 w-4" />
                   {t('deleteConfirmation.deleteAllData')}
                 </Button>
-                <Button variant="ghost" className="w-full" onClick={onCancelDeletion}>
+                <Button variant="ghost" className="w-full max-md:h-12 max-md:rounded-full max-md:text-base max-md:font-semibold" onClick={onCancelDeletion}>
                   {t('actions.cancel')}
                 </Button>
               </div>
@@ -153,15 +154,16 @@ export default function SidebarModals({
 
       {pendingDeletion?.kind === 'session' &&
         ReactDOM.createPortal(
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-            <div className="w-full max-w-md overflow-hidden rounded-xl border border-border bg-card shadow-2xl">
-              <div className="p-6">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm max-md:items-end max-md:p-0">
+            <div className="w-full max-w-md overflow-hidden rounded-xl border border-border bg-card shadow-2xl max-md:max-w-none max-md:animate-bottom-sheet-content-show max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:bg-background max-md:font-sans max-md:shadow-none">
+              <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-muted-foreground/30 md:hidden" aria-hidden="true" />
+              <div className="p-6 max-md:px-4 max-md:pb-4 max-md:pt-4">
                 <div className="flex items-start gap-4">
-                  <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/30">
+                  <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/30 max-md:hidden">
                     <AlertTriangle className="h-6 w-6 text-red-600 dark:text-red-400" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="mb-2 text-lg font-semibold text-foreground">
+                    <h3 className="mb-2 text-lg font-semibold text-foreground max-md:text-xl">
                       {t('deleteConfirmation.deleteSession')}
                     </h3>
                     <p className="mb-1 text-sm text-muted-foreground">
@@ -177,16 +179,16 @@ export default function SidebarModals({
                   </div>
                 </div>
               </div>
-              <div className="flex flex-col gap-2 border-t border-border bg-muted/30 p-4">
+              <div className="flex flex-col gap-2 border-t border-border bg-muted/30 p-4 max-md:border-0 max-md:bg-transparent max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)] max-md:pt-0">
                 <Button
                   variant="destructive"
-                  className="w-full justify-start bg-red-600 text-white hover:bg-red-700"
+                  className="w-full justify-start bg-red-600 text-white hover:bg-red-700 max-md:h-12 max-md:justify-center max-md:rounded-full max-md:text-base max-md:font-semibold max-md:shadow-none"
                   onClick={onConfirmDeleteSession}
                 >
                   <Trash2 className="mr-2 h-4 w-4" />
                   {t('deleteConfirmation.deleteSessionPermanently', 'Delete permanently')}
                 </Button>
-                <Button variant="ghost" className="w-full" onClick={onCancelDeletion}>
+                <Button variant="ghost" className="w-full max-md:h-12 max-md:rounded-full max-md:text-base max-md:font-semibold" onClick={onCancelDeletion}>
                   {t('actions.cancel')}
                 </Button>
               </div>
@@ -197,15 +199,16 @@ export default function SidebarModals({
 
       {pendingDeletion?.kind === 'sessions' &&
         ReactDOM.createPortal(
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-            <div className="w-full max-w-md overflow-hidden rounded-xl border border-border bg-card shadow-2xl">
-              <div className="p-6">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm max-md:items-end max-md:p-0">
+            <div className="w-full max-w-md overflow-hidden rounded-xl border border-border bg-card shadow-2xl max-md:max-w-none max-md:animate-bottom-sheet-content-show max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:bg-background max-md:font-sans max-md:shadow-none">
+              <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-muted-foreground/30 md:hidden" aria-hidden="true" />
+              <div className="p-6 max-md:px-4 max-md:pb-4 max-md:pt-4">
                 <div className="flex items-start gap-4">
-                  <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/30">
+                  <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/30 max-md:hidden">
                     <AlertTriangle className="h-6 w-6 text-red-600 dark:text-red-400" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="mb-2 text-lg font-semibold text-foreground">
+                    <h3 className="mb-2 text-lg font-semibold text-foreground max-md:text-xl">
                       {t('deleteConfirmation.deleteSessions', { count: pendingDeletion.sessionIds.length })}
                     </h3>
                     <p className="mb-1 text-sm text-muted-foreground">
@@ -221,10 +224,10 @@ export default function SidebarModals({
                   </div>
                 </div>
               </div>
-              <div className="flex flex-col gap-2 border-t border-border bg-muted/30 p-4">
+              <div className="flex flex-col gap-2 border-t border-border bg-muted/30 p-4 max-md:border-0 max-md:bg-transparent max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)] max-md:pt-0">
                 <Button
                   variant="outline"
-                  className="w-full justify-start"
+                  className="w-full justify-start max-md:h-12 max-md:justify-center max-md:rounded-full max-md:border-0 max-md:bg-muted max-md:text-base max-md:font-semibold max-md:shadow-none"
                   onClick={() => onConfirmDeleteSessions(false)}
                 >
                   <EyeOff className="mr-2 h-4 w-4" />
@@ -232,13 +235,13 @@ export default function SidebarModals({
                 </Button>
                 <Button
                   variant="destructive"
-                  className="w-full justify-start bg-red-600 text-white hover:bg-red-700"
+                  className="w-full justify-start bg-red-600 text-white hover:bg-red-700 max-md:h-12 max-md:justify-center max-md:rounded-full max-md:text-base max-md:font-semibold max-md:shadow-none"
                   onClick={() => onConfirmDeleteSessions(true)}
                 >
                   <Trash2 className="mr-2 h-4 w-4" />
                   {t('deleteConfirmation.deleteSessionPermanently', 'Delete permanently')}
                 </Button>
-                <Button variant="ghost" className="w-full" onClick={onCancelDeletion}>
+                <Button variant="ghost" className="w-full max-md:h-12 max-md:rounded-full max-md:text-base max-md:font-semibold" onClick={onCancelDeletion}>
                   {t('actions.cancel')}
                 </Button>
               </div>

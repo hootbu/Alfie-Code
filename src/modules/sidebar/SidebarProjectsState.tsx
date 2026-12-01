@@ -22,7 +22,7 @@ export default function SidebarProjectsState({
   if (isLoading) {
     return (
       <div className="px-4 py-12 text-center md:py-8">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-muted md:mb-3">
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-muted md:mb-3 max-md:bg-transparent">
           <div className="h-6 w-6 animate-spin rounded-full border-2 border-muted-foreground border-t-transparent" />
         </div>
         <h3 className="mb-2 text-base font-medium text-foreground md:mb-1">{t('projects.loadingProjects')}</h3>
@@ -30,7 +30,7 @@ export default function SidebarProjectsState({
           <div className="space-y-2">
             <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
               <div
-                className="h-full bg-primary transition-all duration-300 ease-out"
+                className="h-full bg-primary transition-all duration-300 ease-out max-md:bg-foreground"
                 style={{ width: `${(loadingProgress.current / loadingProgress.total) * 100}%` }}
               />
             </div>

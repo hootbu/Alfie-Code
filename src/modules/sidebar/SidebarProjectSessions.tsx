@@ -200,21 +200,8 @@ export default function SidebarProjectSessions({
       : t('sessions.selectAll');
 
   return (
-    <div className="ml-1.5 space-y-1 border-l border-border/70 pl-1.5">
-      {isCompact ? (
-        <div className="px-3 pb-1 pt-1">
-          <button
-            className="flex h-8 w-full items-center justify-center gap-2 rounded-md bg-primary text-xs font-medium text-primary-foreground transition-all duration-150 hover:bg-primary/90 active:scale-[0.98]"
-            onClick={() => {
-              onProjectSelect(project);
-              onNewSession(project);
-            }}
-          >
-            <Plus className="h-3 w-3" />
-            {t('sessions.newSession')}
-          </button>
-        </div>
-      ) : (
+    <div className={cn(isCompact ? 'mx-3 mb-2 overflow-hidden rounded-[20px] bg-card py-1' : 'ml-1.5 space-y-1 border-l border-border/70 pl-1.5')}>
+      {!isCompact && (
         <Button
           variant="default"
           size="sm"
@@ -397,6 +384,19 @@ export default function SidebarProjectSessions({
             </Button>
           )}
         </>
+      )}
+
+      {isCompact && (
+        <button
+          className="flex min-h-[56px] w-full items-center gap-3 px-4 text-[15px] font-medium text-[#d97757] active:bg-foreground/5"
+          onClick={() => {
+            onProjectSelect(project);
+            onNewSession(project);
+          }}
+        >
+          <Plus className="h-[18px] w-[18px]" />
+          {t('sessions.newSession')}
+        </button>
       )}
     </div>
   );

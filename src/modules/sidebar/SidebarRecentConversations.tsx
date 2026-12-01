@@ -163,19 +163,19 @@ export default function SidebarRecentConversations({
   }
 
   return (
-    <div className="px-1" data-testid={isPinnedList ? 'pinned-conversations-list' : 'recent-conversations-list'}>
+    <div className="px-1 max-md:px-0" data-testid={isPinnedList ? 'pinned-conversations-list' : 'recent-conversations-list'}>
       {!isPinnedList && (
-        <div className="flex items-center justify-between px-2 pb-1.5 pt-0.5">
-          <span className="text-[11px] font-medium text-muted-foreground">
+        <div className="flex items-center justify-between px-2 pb-1.5 pt-0.5 max-md:px-5 max-md:pb-1 max-md:pt-3">
+          <span className="text-[11px] font-medium text-muted-foreground max-md:text-[13px]">
             {t('recent.title', 'Recent conversations')}
           </span>
-          <span className="text-[10px] tabular-nums text-muted-foreground/70">
+          <span className="text-[10px] tabular-nums text-muted-foreground/70 max-md:hidden">
             {!excludePinned ? total : Math.max(0, total - (pins?.sessions.length ?? 0))}
           </span>
         </div>
       )}
 
-      <div className="space-y-0.5">
+      <div className="space-y-0.5 max-md:space-y-0">
         {visibleConversations.map((conversation) => {
           const isSelected = String(selectedSession?.id ?? '') === conversation.sessionId;
           const age = formatCompactAge(conversation.lastActivity, currentTime);
@@ -225,35 +225,44 @@ export default function SidebarRecentConversations({
               <a
                 href={`/session/${conversation.sessionId}`}
                 onClick={handleClick}
+                onContextMenu={(event) => {
+                  const trigger = event.currentTarget.parentElement?.querySelector<HTMLButtonElement>('[aria-haspopup="menu"]');
+                  if (!trigger || !window.matchMedia('(max-width: 767px)').matches) {
+                    return;
+                  }
+                  event.preventDefault();
+                  trigger.click();
+                }}
                 data-testid="recent-conversation-row"
                 className={cn(
-                  'flex min-w-0 items-center gap-2 rounded-lg px-2 py-2 text-left transition-colors',
+                  'flex min-w-0 items-center gap-2 rounded-lg px-2 py-2 text-left transition-colors max-md:min-h-[72px] max-md:gap-3 max-md:rounded-none max-md:px-5',
                   pins ? 'pr-[4.5rem]' : 'pr-11',
                   isSelected
-                    ? 'bg-primary/10 text-foreground'
+                    ? 'bg-primary/10 text-foreground max-md:bg-foreground/[0.04]'
                     : 'text-foreground hover:bg-accent/60',
                 )}
               >
                 <span className={cn(
-                  'flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md',
+                  'flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md max-md:hidden',
                   isSelected ? 'bg-primary/10' : 'bg-muted/60',
                 )}>
                   <LLMProviderLogo provider={conversation.provider} className="h-3.5 w-3.5" />
                 </span>
 
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13px] font-normal leading-4">
+                  <span className="block truncate text-[13px] font-normal leading-4 max-md:text-base max-md:font-medium max-md:leading-5 max-md:tracking-tight">
                     {conversation.sessionTitle}
                   </span>
-                  <span className="mt-0.5 flex min-w-0 items-center gap-1.5 text-[10px] leading-3 text-muted-foreground">
+                  <span className="mt-0.5 flex min-w-0 items-center gap-1.5 text-[10px] leading-3 text-muted-foreground max-md:mt-1 max-md:text-sm max-md:leading-5">
+                    {isProcessing && <span className="hidden h-2 w-2 flex-shrink-0 rounded-full bg-[#d97757] max-md:block" />}
                     <span className="truncate">{conversation.projectDisplayName}</span>
                     {isProcessing ? (
-                      <>
+                      <span className="contents max-md:hidden">
                         <span className="flex-shrink-0 text-muted-foreground/40">·</span>
                         <Tooltip content={t('tooltips.processingSessionIndicator', 'Processing session')} position="top">
                           <Loader2 className="h-3 w-3 flex-shrink-0 animate-spin" />
                         </Tooltip>
-                      </>
+                      </span>
                     ) : hasBackgroundWork ? (
                       // No spinner: nothing is responding. The purple of the
                       // workflow and agent cards says what is still running.
@@ -280,7 +289,7 @@ export default function SidebarRecentConversations({
               </a>
 
               <SessionOptions
-                className="absolute inset-y-0 right-2"
+                className={cn('absolute inset-y-0 right-2', sessionRename === null && 'max-md:pointer-events-none max-md:opacity-0')}
                 sessionId={conversation.sessionId}
                 sessionName={conversation.sessionTitle}
                 provider={conversation.provider}
