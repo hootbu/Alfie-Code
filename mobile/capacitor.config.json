@@ -1,10 +1,11 @@
 {
   "appId": "com.hootbu.claudedashboard",
-  "appName": "Claude",
+  "appName": "Alfie",
   "webDir": "www",
   "server": {
     "url": "https://your-mac.your-tailnet.ts.net/",
-    "cleartext": false
+    "cleartext": false,
+    "errorPath": "error.html"
   },
   "plugins": {
     "LocalNotifications": {

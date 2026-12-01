@@ -13,7 +13,7 @@ type NotificationPayload = {
 type LocalNotificationsPlugin = {
   requestPermissions: () => Promise<{ display: string }>;
   schedule: (options: {
-    notifications: Array<{ id: number; title: string; body: string; extra?: Record<string, unknown> }>;
+    notifications: Array<{ id: number; title: string; body: string; largeIcon?: string; extra?: Record<string, unknown> }>;
   }) => Promise<unknown>;
   addListener: (
     event: 'localNotificationActionPerformed',
@@ -38,7 +38,6 @@ const readDeviceId = () => {
 
 const currentSessionId = () => window.location.pathname.match(/\/session\/([^/]+)/)?.[1] ?? null;
 
-/** Used by ProjectWorkspaceRoute so the Android app shows a system notification when a Claude run finishes. */
 export function useMobileNotifications() {
   const navigate = useNavigate();
 
@@ -57,7 +56,7 @@ export function useMobileNotifications() {
       if (document.visibilityState === 'visible' && sessionId && sessionId === currentSessionId()) return;
       nextId += 1;
       void plugin.schedule({
-        notifications: [{ id: nextId, title: payload.title || 'Claude', body: payload.body || '', extra: { sessionId } }],
+        notifications: [{ id: nextId, title: payload.title || 'Alfie', body: payload.body || '', largeIcon: 'ic_notify_large', extra: { sessionId } }],
       });
     };
 

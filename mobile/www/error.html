@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  html, body { margin: 0; height: 100%; background: #141414; color: #edebe7; font-family: Roboto, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { display: flex; flex-direction: column; padding: 0 24px; box-sizing: border-box; }
+  .mid { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  svg { width: 96px; height: 96px; margin: 0 0 20px -18px; }
+  h1 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.5px; }
+  p { margin: 10px 0 0; font-size: 16px; line-height: 1.5; color: #999; }
+  ul { margin: 22px 0 0; padding: 0; list-style: none; background: #212121; border-radius: 20px; }
+  li { min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 16px; font-size: 15px; }
+  li + li { border-top: 1px solid rgba(255,255,255,.08); }
+  li i { width: 8px; height: 8px; border-radius: 50%; background: #d97757; flex: none; }
+  .status { margin-top: 18px; font-size: 13px; color: #888; display: flex; align-items: center; gap: 8px; }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: #d97757; animation: p 1.4s ease-in-out infinite; }
+  @keyframes p { 50% { opacity: .25; } }
+  button { margin: 0 0 32px; height: 54px; border: 0; border-radius: 27px; background: #edebe7; color: #141414; font: 600 16px Roboto, system-ui, sans-serif; }
+</style>
+</head>
+<body>
+  <div class="mid">
+    <svg viewBox="0 0 108 108"><path d="M30 66C30 50 40 40 54 40C68 40 78 50 78 66Z" fill="#edebe7"/><rect x="25" y="67" width="58" height="6" rx="3" fill="#edebe7"/><circle cx="54" cy="34" r="5" fill="#d97757"/></svg>
+    <h1 id="t">Mac'e ulaşılamıyor</h1>
+    <p id="d">Bağlantı geri gelince uygulama kendiliğinden açılacak.</p>
+    <ul>
+      <li><i></i><span id="c1">Mac açık ve uyku modunda değil</span></li>
+      <li><i></i><span id="c2">Mac'te Tailscale bağlı</span></li>
+      <li><i></i><span id="c3">Telefonda Tailscale bağlı</span></li>
+    </ul>
+    <div class="status"><i></i><span id="s">Yeniden deneniyor…</span></div>
+  </div>
+  <button id="b">Tekrar dene</button>
+<script>
+  var URL_ = 'https://your-mac.your-tailnet.ts.net/';
+  if (!/^tr\b/i.test(navigator.language || '')) {
+    var en = { t: "Can't reach your Mac", d: 'The app will open by itself when the connection is back.', c1: 'Mac is on and not asleep', c2: 'Tailscale is connected on the Mac', c3: 'Tailscale is connected on this phone', s: 'Retrying…', b: 'Try again' };
+    Object.keys(en).forEach(function (k) { document.getElementById(k).textContent = en[k]; });
+  }
+  function probe() {
+    fetch(URL_ + 'favicon.svg?ts=' + Date.now(), { mode: 'no-cors', cache: 'no-store' })
+      .then(function () { location.replace(URL_); })
+      .catch(function () {});
+  }
+  document.getElementById('b').onclick = function () { location.replace(URL_); };
+  setInterval(probe, 4000);
+</script>
+</body>
+</html>
