@@ -236,7 +236,7 @@ const isOpenableUrl = (url: string | undefined): boolean => {
   }
 };
 
-const inputClassName = 'w-full rounded-lg border-0 bg-gray-50 px-3 py-1.5 text-[13px] text-gray-900 outline-none ring-1 ring-gray-200 transition-shadow duration-200 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-400 dark:bg-gray-900/60 dark:text-gray-100 dark:ring-gray-700 dark:placeholder:text-gray-600 dark:focus:ring-blue-500';
+const inputClassName = 'w-full rounded-lg border-0 bg-gray-50 px-3 py-1.5 text-[13px] text-gray-900 outline-none ring-1 ring-gray-200 transition-shadow duration-200 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-400 dark:bg-gray-900/60 dark:text-gray-100 dark:ring-gray-700 dark:placeholder:text-gray-600 dark:focus:ring-blue-500 max-md:h-12 max-md:!rounded-2xl max-md:!bg-foreground/[0.04] max-md:px-4 max-md:text-[15px] max-md:!text-foreground max-md:!ring-1 max-md:!ring-foreground/[0.08] max-md:placeholder:!text-muted-foreground max-md:focus:!ring-foreground/30';
 
 /**
  * Registered by chat's PermissionRequestsBanner as the permission panel for
@@ -374,40 +374,41 @@ export const McpElicitationPanel: React.FC<PermissionPanelProps> = ({ request, o
 
   return (
     <div className="w-full" data-testid="mcp-elicitation-panel">
-      <div className="relative overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-lg dark:border-gray-700/50 dark:bg-gray-800/90 dark:shadow-2xl">
-        <div className="absolute left-0 right-0 top-0 h-[2px] bg-gradient-to-r from-blue-500 via-cyan-400 to-teal-400" />
+      <div className="relative overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-lg dark:border-gray-700/50 dark:bg-gray-800/90 dark:shadow-2xl max-md:!rounded-[20px] max-md:!border-foreground/[0.08] max-md:!bg-card max-md:!shadow-none">
+        <div className="absolute left-0 right-0 top-0 h-[2px] bg-gradient-to-r from-blue-500 via-cyan-400 to-teal-400 max-md:hidden" />
 
         <form onSubmit={handleSubmit} noValidate className="flex max-h-[70dvh] flex-col">
           {/* Only this part scrolls: a long form must not push its buttons out of reach, with the composer hidden. */}
           <div ref={scrollAreaRef} className="scrollbar-thin min-h-0 flex-1 overflow-y-auto">
-            <div className="px-4 pb-2 pt-3.5">
-              <div className="mb-1.5 flex items-center gap-2">
-                <span className="text-[10px] font-medium uppercase tracking-wide text-gray-400 dark:text-gray-500">
+            <div className="px-4 pb-2 pt-3.5 max-md:pb-3 max-md:pt-4">
+              <div className="mb-1.5 flex items-center gap-2 max-md:mb-2">
+                <span className="hidden h-2 w-2 shrink-0 rounded-full bg-[#d97757] max-md:block" />
+                <span className="text-[10px] font-medium uppercase tracking-wide text-gray-400 dark:text-gray-500 max-md:text-[13px] max-md:normal-case max-md:tracking-normal max-md:!text-muted-foreground">
                   {t('chat:mcpElicitation.asks', { server: serverLabel, defaultValue: '{{server}} asks for your input' })}
                 </span>
               </div>
               {input.title && (
-                <p className="text-[12px] font-semibold text-gray-700 dark:text-gray-300">{input.title}</p>
+                <p className="text-[12px] font-semibold text-gray-700 dark:text-gray-300 max-md:text-[13px] max-md:!text-muted-foreground">{input.title}</p>
               )}
-              <p className="whitespace-pre-wrap text-[14px] font-medium leading-snug text-gray-900 dark:text-gray-100">
+              <p className="whitespace-pre-wrap text-[14px] font-medium leading-snug text-gray-900 dark:text-gray-100 max-md:text-[16px] max-md:font-semibold max-md:!text-foreground">
                 {input.message}
               </p>
               {input.description && (
-                <p className="mt-0.5 text-[11px] text-gray-500 dark:text-gray-400">{input.description}</p>
+                <p className="mt-0.5 text-[11px] text-gray-500 dark:text-gray-400 max-md:mt-1 max-md:text-[13px] max-md:!text-muted-foreground">{input.description}</p>
               )}
             </div>
 
             {isUrlMode ? (
               <div className="px-4 pb-2">
-                <code className="block break-all rounded bg-gray-100 px-2 py-1 text-xs text-gray-700 dark:bg-gray-900/60 dark:text-gray-300">{input.url}</code>
+                <code className="block break-all rounded bg-gray-100 px-2 py-1 text-xs text-gray-700 dark:bg-gray-900/60 dark:text-gray-300 max-md:!rounded-xl max-md:!bg-foreground/[0.04] max-md:px-3 max-md:py-2 max-md:text-[13px] max-md:!text-foreground">{input.url}</code>
                 {!canOpenUrl && (
-                  <p className="mt-1 text-[11px] text-amber-600 dark:text-amber-400">
+                  <p className="mt-1 text-[11px] text-amber-600 dark:text-amber-400 max-md:text-[13px]">
                     {t('chat:mcpElicitation.unsafeUrl', { defaultValue: 'Only http and https links can be opened from here.' })}
                   </p>
                 )}
               </div>
             ) : (
-              <div className="space-y-3 px-4 pb-3">
+              <div className="space-y-3 px-4 pb-3 max-md:space-y-4">
                 {fields.map((field) => {
                   const id = `${request.requestId}-${field.key}`;
                   const error = attempted ? errorFor(field) : null;
@@ -427,16 +428,17 @@ export const McpElicitationPanel: React.FC<PermissionPanelProps> = ({ request, o
                   if (field.kind === 'boolean') {
                     return (
                       <div key={field.key}>
-                        <label htmlFor={id} className="flex items-center gap-2 text-[13px] font-medium text-gray-800 dark:text-gray-200">
+                        <label htmlFor={id} className="flex items-center gap-2 text-[13px] font-medium text-gray-800 dark:text-gray-200 max-md:min-h-[52px] max-md:gap-3 max-md:text-[15px] max-md:!text-foreground">
                           <input
                             id={id}
                             type="checkbox"
+                            className="max-md:h-5 max-md:w-5 max-md:accent-foreground"
                             checked={value === true}
                             onChange={(event) => setValue(field.key, event.target.checked)}
                           />
                           {labelText}
                         </label>
-                        {field.description && <p className="ml-6 text-[11px] text-gray-500 dark:text-gray-400">{field.description}</p>}
+                        {field.description && <p className="ml-6 text-[11px] text-gray-500 dark:text-gray-400 max-md:ml-0 max-md:text-[13px] max-md:!text-muted-foreground">{field.description}</p>}
                       </div>
                     );
                   }
@@ -445,13 +447,14 @@ export const McpElicitationPanel: React.FC<PermissionPanelProps> = ({ request, o
                     const picked = Array.isArray(value) ? value : [];
                     return (
                       <fieldset key={field.key}>
-                        <legend className="text-[13px] font-medium text-gray-800 dark:text-gray-200">{labelText}</legend>
-                        {field.description && <p className="text-[11px] text-gray-500 dark:text-gray-400">{field.description}</p>}
-                        <div className="mt-1 space-y-1">
+                        <legend className="text-[13px] font-medium text-gray-800 dark:text-gray-200 max-md:text-[15px] max-md:!text-foreground">{labelText}</legend>
+                        {field.description && <p className="text-[11px] text-gray-500 dark:text-gray-400 max-md:text-[13px] max-md:!text-muted-foreground">{field.description}</p>}
+                        <div className="mt-1 space-y-1 max-md:mt-2 max-md:space-y-1.5">
                           {field.choices.map((choice) => (
-                            <label key={choice.value} className="flex items-center gap-2 text-[13px] text-gray-700 dark:text-gray-300">
+                            <label key={choice.value} className="flex items-center gap-2 text-[13px] text-gray-700 dark:text-gray-300 max-md:min-h-[52px] max-md:gap-3 max-md:rounded-2xl max-md:border max-md:border-foreground/[0.08] max-md:px-3.5 max-md:text-[15px] max-md:!text-foreground max-md:has-[:checked]:border-transparent max-md:has-[:checked]:bg-foreground/[0.06]">
                               <input
                                 type="checkbox"
+                                className="max-md:h-5 max-md:w-5 max-md:accent-foreground"
                                 checked={picked.includes(choice.value)}
                                 onChange={(event) => setValue(
                                   field.key,
@@ -464,15 +467,15 @@ export const McpElicitationPanel: React.FC<PermissionPanelProps> = ({ request, o
                             </label>
                           ))}
                         </div>
-                        {error && <p role="alert" className="mt-0.5 text-[11px] text-red-600 dark:text-red-400">{error}</p>}
+                        {error && <p role="alert" className="mt-0.5 text-[11px] text-red-600 dark:text-red-400 max-md:mt-1 max-md:text-[13px]">{error}</p>}
                       </fieldset>
                     );
                   }
 
                   return (
                     <div key={field.key}>
-                      <label htmlFor={id} className="block text-[13px] font-medium text-gray-800 dark:text-gray-200">{labelText}</label>
-                      {field.description && <p className="text-[11px] text-gray-500 dark:text-gray-400">{field.description}</p>}
+                      <label htmlFor={id} className="block text-[13px] font-medium text-gray-800 dark:text-gray-200 max-md:text-[15px] max-md:!text-foreground">{labelText}</label>
+                      {field.description && <p className="text-[11px] text-gray-500 dark:text-gray-400 max-md:text-[13px] max-md:!text-muted-foreground">{field.description}</p>}
                       <div className="mt-1">
                         {field.kind === 'choice' ? (
                           <select
@@ -497,7 +500,7 @@ export const McpElicitationPanel: React.FC<PermissionPanelProps> = ({ request, o
                           />
                         )}
                       </div>
-                      {error && <p role="alert" className="mt-0.5 text-[11px] text-red-600 dark:text-red-400">{error}</p>}
+                      {error && <p role="alert" className="mt-0.5 text-[11px] text-red-600 dark:text-red-400 max-md:mt-1 max-md:text-[13px]">{error}</p>}
                     </div>
                   );
                 })}
@@ -505,11 +508,11 @@ export const McpElicitationPanel: React.FC<PermissionPanelProps> = ({ request, o
             )}
           </div>
 
-          <div className="flex shrink-0 items-center justify-end gap-1.5 border-t border-gray-100 bg-gray-50/50 px-4 py-2 dark:border-gray-700/50 dark:bg-gray-800/50">
+          <div className="flex shrink-0 items-center justify-end gap-1.5 border-t border-gray-100 bg-gray-50/50 px-4 py-2 dark:border-gray-700/50 dark:bg-gray-800/50 max-md:!border-0 max-md:!bg-transparent max-md:gap-2 max-md:px-4 max-md:pb-4 max-md:pt-2">
             <button
               type="button"
               onClick={handleDecline}
-              className="rounded-lg px-2.5 py-1.5 text-[11px] font-medium text-gray-600 transition-all duration-150 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700/60"
+              className="rounded-lg px-2.5 py-1.5 text-[11px] font-medium text-gray-600 transition-all duration-150 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700/60 max-md:inline-flex max-md:h-12 max-md:items-center max-md:!rounded-full max-md:!bg-muted max-md:px-5 max-md:text-[15px] max-md:!text-foreground"
             >
               {t('chat:mcpElicitation.decline', { defaultValue: 'Decline' })}
             </button>
@@ -520,7 +523,7 @@ export const McpElicitationPanel: React.FC<PermissionPanelProps> = ({ request, o
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={handleOpenUrl}
-                  className="rounded-lg bg-blue-600 px-3 py-1.5 text-[11px] font-medium text-white transition-all duration-150 hover:bg-blue-700"
+                  className="rounded-lg bg-blue-600 px-3 py-1.5 text-[11px] font-medium text-white transition-all duration-150 hover:bg-blue-700 max-md:inline-flex max-md:h-12 max-md:items-center max-md:!rounded-full max-md:!bg-foreground max-md:px-6 max-md:text-[15px] max-md:font-semibold max-md:!text-background"
                 >
                   {t('chat:mcpElicitation.openLink', { defaultValue: 'Open link' })}
                 </a>
@@ -528,7 +531,7 @@ export const McpElicitationPanel: React.FC<PermissionPanelProps> = ({ request, o
             ) : (
               <button
                 type="submit"
-                className="rounded-lg bg-blue-600 px-3 py-1.5 text-[11px] font-medium text-white transition-all duration-150 hover:bg-blue-700"
+                className="rounded-lg bg-blue-600 px-3 py-1.5 text-[11px] font-medium text-white transition-all duration-150 hover:bg-blue-700 max-md:inline-flex max-md:h-12 max-md:items-center max-md:!rounded-full max-md:!bg-foreground max-md:px-6 max-md:text-[15px] max-md:font-semibold max-md:!text-background"
               >
                 {t('chat:mcpElicitation.submit', { defaultValue: 'Submit' })}
               </button>

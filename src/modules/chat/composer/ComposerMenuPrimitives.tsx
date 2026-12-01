@@ -26,7 +26,7 @@ export function ComposerMenuSurface({
       ref={menuRef}
       role="menu"
       aria-label={ariaLabel}
-      className="fixed z-[100] min-w-48 overflow-y-auto overscroll-contain rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-xl"
+      className="fixed z-[100] min-w-48 overflow-y-auto overscroll-contain rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-xl max-md:!left-3 max-md:!right-3 max-md:!max-w-none max-md:rounded-[20px] max-md:border-foreground/[0.08] max-md:bg-card max-md:p-2 max-md:shadow-[0_12px_40px_-12px_rgba(0,0,0,0.25)]"
       style={{
         right: anchor.right,
         bottom: anchor.bottom,
@@ -42,13 +42,13 @@ export function ComposerMenuSurface({
 /** Used by chat's ComposerModelMenu and ComposerPermissionMenu to label a section of the popover. */
 export function ComposerMenuHeading({ children }: { children: ReactNode }) {
   return (
-    <p className="px-2.5 pb-1 pt-1.5 text-[11px] font-medium text-muted-foreground">{children}</p>
+    <p className="px-2.5 pb-1 pt-1.5 text-[11px] font-medium text-muted-foreground max-md:px-3 max-md:pb-2 max-md:pt-2 max-md:text-[13px] max-md:font-normal">{children}</p>
   );
 }
 
 /** Used by chat's ComposerModelMenu to divide its model and effort sections. */
 export function ComposerMenuSeparator() {
-  return <div className="my-1 h-px bg-border" aria-hidden />;
+  return <div className="my-1 h-px bg-border max-md:mx-3 max-md:my-1.5 max-md:bg-foreground/[0.08]" aria-hidden />;
 }
 
 /**
@@ -90,23 +90,24 @@ export function ComposerMenuItem({
       aria-disabled={disabled || undefined}
       onClick={disabled ? undefined : onSelect}
       className={cn(
-        'flex w-full items-start gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm transition-colors',
+        'flex w-full items-start gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm transition-colors max-md:min-h-[52px] max-md:gap-3 max-md:rounded-2xl max-md:px-3 max-md:py-3 max-md:text-[15px]',
+        isSelected && !disabled && 'max-md:bg-foreground/[0.06]',
         disabled
           ? 'cursor-not-allowed opacity-50'
-          : 'hover:bg-accent focus-visible:bg-accent focus-visible:outline-none',
+          : 'hover:bg-accent focus-visible:bg-accent focus-visible:outline-none max-md:hover:bg-foreground/[0.06] max-md:focus-visible:bg-foreground/[0.06]',
         destructive ? 'text-destructive' : isSelected ? 'text-foreground' : 'text-foreground/90',
         className,
       )}
     >
-      {icon && <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center">{icon}</span>}
+      {icon && <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center max-md:h-5 max-md:w-5">{icon}</span>}
       <span className="min-w-0 flex-1">
-        <span className="block truncate leading-5">{label}</span>
+        <span className="block truncate leading-5 max-md:leading-6">{label}</span>
         {description && (
-          <span className="mt-0.5 block text-xs leading-4 text-muted-foreground">{description}</span>
+          <span className="mt-0.5 block text-xs leading-4 text-muted-foreground max-md:text-[13px] max-md:leading-[18px]">{description}</span>
         )}
       </span>
-      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center">
-        {trailing ?? (isSelected ? <Check className="h-3.5 w-3.5 text-foreground" /> : null)}
+      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center max-md:h-6 max-md:w-auto max-md:min-w-5">
+        {trailing ?? (isSelected ? <Check className="h-3.5 w-3.5 text-foreground max-md:h-[18px] max-md:w-[18px]" /> : null)}
       </span>
     </button>
   );

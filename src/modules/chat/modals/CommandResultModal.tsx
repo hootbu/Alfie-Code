@@ -462,37 +462,37 @@ function CostContent({ data }: { data: CostCommandData }) {
   ];
 
   return (
-    <div className="space-y-4">
-      <div className="overflow-hidden rounded-2xl border border-border/70 bg-background/75">
+    <div className="space-y-4 max-md:space-y-3">
+      <div className="overflow-hidden rounded-2xl border border-border/70 bg-background/75 max-md:rounded-[20px] max-md:border-foreground/[0.08] max-md:bg-card">
         {usageRows.map((row) => {
           const Icon = row.icon;
 
           return (
             <div
               key={row.label}
-              className="flex items-center justify-between gap-4 border-b border-border/60 px-4 py-3 last:border-b-0"
+              className="flex items-center justify-between gap-4 border-b border-border/60 px-4 py-3 last:border-b-0 max-md:min-h-[56px] max-md:border-foreground/[0.06] max-md:py-2"
             >
               <div className="flex min-w-0 items-center gap-3">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-primary/20 bg-primary/10 text-primary">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-primary/20 bg-primary/10 text-primary max-md:rounded-full max-md:border-0 max-md:bg-foreground/[0.06] max-md:text-muted-foreground">
                   <Icon className="h-4 w-4" />
                 </span>
-                <span className="truncate text-sm font-medium text-foreground">{row.label}</span>
+                <span className="truncate text-sm font-medium text-foreground max-md:text-[15px] max-md:font-normal">{row.label}</span>
               </div>
-              <span className="shrink-0 font-mono text-sm font-semibold text-foreground">{row.value}</span>
+              <span className="shrink-0 font-mono text-sm font-semibold text-foreground max-md:font-sans max-md:text-[15px] max-md:tabular-nums">{row.value}</span>
             </div>
           );
         })}
       </div>
 
-      <div className="rounded-2xl border border-border/70 bg-muted/20 p-4">
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{t('chat:commandResult.provider')}</p>
-            <p className="mt-1 text-sm font-semibold text-foreground">{provider}</p>
+      <div className="rounded-2xl border border-border/70 bg-muted/20 p-4 max-md:rounded-[20px] max-md:border-foreground/[0.08] max-md:bg-card max-md:px-4 max-md:py-1">
+        <div className="grid gap-3 sm:grid-cols-2 max-md:gap-0 max-md:divide-y max-md:divide-foreground/[0.06]">
+          <div className="max-md:flex max-md:min-h-[56px] max-md:items-center max-md:justify-between max-md:gap-4">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground max-md:text-[13px] max-md:font-normal max-md:normal-case max-md:tracking-normal">{t('chat:commandResult.provider')}</p>
+            <p className="mt-1 text-sm font-semibold text-foreground max-md:mt-0 max-md:text-[15px] max-md:font-medium">{provider}</p>
           </div>
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{t('chat:composer.model')}</p>
-            <p className="mt-1 break-all font-mono text-sm text-foreground">{model}</p>
+          <div className="max-md:flex max-md:min-h-[56px] max-md:items-center max-md:justify-between max-md:gap-4">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground max-md:shrink-0 max-md:text-[13px] max-md:font-normal max-md:normal-case max-md:tracking-normal">{t('chat:composer.model')}</p>
+            <p className="mt-1 break-all font-mono text-sm text-foreground max-md:mt-0 max-md:text-right max-md:text-[13px]">{model}</p>
           </div>
         </div>
       </div>
@@ -593,30 +593,30 @@ function CommandResultModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="flex h-[min(92dvh,48rem)] w-[calc(100vw-1rem)] max-w-5xl flex-col overflow-hidden rounded-3xl border-border/80 bg-popover/95 p-0 shadow-2xl backdrop-blur-xl sm:w-[min(94vw,64rem)]">
+      <DialogContent className={`flex h-[min(92dvh,48rem)] w-[calc(100vw-1rem)] max-w-5xl flex-col overflow-hidden rounded-3xl border-border/80 bg-popover/95 p-0 shadow-2xl backdrop-blur-xl sm:w-[min(94vw,64rem)] ${kind === 'cost' ? 'max-md:h-auto' : ''}`}>
         <DialogTitle>{activeMeta?.title || t('chat:misc.modalMeta.commandResult')}</DialogTitle>
 
         <div
-          className={`flex shrink-0 items-start justify-between gap-3 border-b border-border bg-popover ${
+          className={`flex shrink-0 items-start justify-between gap-3 border-b border-border bg-popover max-md:items-center max-md:border-0 max-md:bg-transparent max-md:px-5 max-md:py-3 ${
             isModelsModal ? 'px-4 py-3 sm:px-5 sm:py-4' : 'px-4 py-4 sm:px-6 sm:py-5'
           }`}
         >
           <div className="flex min-w-0 items-center gap-3">
             <div
-              className={`flex shrink-0 items-center justify-center rounded-xl border border-border bg-muted text-foreground ${
+              className={`flex shrink-0 items-center justify-center rounded-xl border border-border bg-muted text-foreground max-md:hidden ${
                 isModelsModal ? 'h-9 w-9' : 'h-10 w-10'
               }`}
             >
               <HeaderIcon className={isModelsModal ? 'h-4 w-4' : 'h-5 w-5'} />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground max-md:hidden">
                 {activeMeta?.eyebrow}
               </p>
-              <p className="mt-0.5 text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+              <p className="mt-0.5 text-lg font-semibold tracking-tight text-foreground sm:text-xl max-md:mt-0 max-md:text-[20px]">
                 {activeMeta?.title}
               </p>
-              <p className="mt-0.5 max-w-2xl text-sm leading-5 text-muted-foreground">
+              <p className="mt-0.5 max-w-2xl text-sm leading-5 text-muted-foreground max-md:text-[13px]">
                 {activeMeta?.subtitle}
               </p>
             </div>
@@ -627,14 +627,14 @@ function CommandResultModal({
             variant="ghost"
             size="icon"
             onClick={onClose}
-            className="h-8 w-8 shrink-0 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
+            className="h-8 w-8 shrink-0 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground max-md:h-11 max-md:w-11 max-md:rounded-full"
             aria-label={t('chat:misc.closeModal')}
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4 max-md:h-5 max-md:w-5" />
           </Button>
         </div>
 
-        <div className="settings-content-enter min-h-0 flex-1 overflow-hidden px-4 py-4 sm:px-6 sm:py-5">
+        <div className="settings-content-enter min-h-0 flex-1 overflow-hidden px-4 py-4 sm:px-6 sm:py-5 max-md:px-5 max-md:py-2">
           {payload?.kind === 'help' && <HelpContent data={payload.data as HelpCommandData} />}
           {payload?.kind === 'models' && (
             <ModelsContent
@@ -651,12 +651,12 @@ function CommandResultModal({
           {payload?.kind === 'status' && <StatusContent data={payload.data as StatusCommandData} />}
         </div>
 
-        <div className="flex shrink-0 flex-col gap-3 border-t border-border/70 bg-muted/20 px-4 py-3 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div className="flex items-center gap-2">
+        <div className="flex shrink-0 flex-col gap-3 border-t border-border/70 bg-muted/20 px-4 py-3 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6 max-md:border-0 max-md:bg-transparent max-md:px-5 max-md:pt-4">
+          <div className="flex items-center gap-2 max-md:hidden">
             <Gauge className="h-3.5 w-3.5" />
             {t('chat:misc.escClosesModal')}
           </div>
-          <Button type="button" variant="outline" size="sm" onClick={onClose} className="rounded-xl">
+          <Button type="button" variant="outline" size="sm" onClick={onClose} className="rounded-xl max-md:h-12 max-md:w-full max-md:rounded-full max-md:border-0 max-md:bg-muted max-md:text-[15px] max-md:font-semibold max-md:text-foreground">
             {t('chat:misc.close')}
           </Button>
         </div>

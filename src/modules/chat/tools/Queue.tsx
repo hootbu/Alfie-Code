@@ -26,7 +26,7 @@ export const Queue = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLD
       ref={ref}
       data-slot="queue"
       role="list"
-      className={cn('space-y-0.5', className)}
+      className={cn('space-y-0.5 max-md:space-y-0', className)}
       {...props}
     />
   ),
@@ -51,7 +51,7 @@ export const QueueItem = React.forwardRef<HTMLDivElement, QueueItemProps>(
           data-slot="queue-item"
           data-status={status}
           role="listitem"
-          className={cn('flex items-start gap-2 py-0.5', className)}
+          className={cn('flex items-start gap-2 py-0.5 max-md:gap-3 max-md:py-1.5', className)}
           {...props}
         >
           {children}
@@ -74,19 +74,19 @@ export const QueueItemIndicator = React.forwardRef<HTMLDivElement, React.HTMLAtt
         ref={ref}
         data-slot="queue-item-indicator"
         aria-hidden="true"
-        className={cn('mt-0.5 flex h-3.5 w-3.5 flex-shrink-0 items-center justify-center', className)}
+        className={cn('mt-0.5 flex h-3.5 w-3.5 flex-shrink-0 items-center justify-center max-md:h-5 max-md:w-5', className)}
         {...props}
       >
         {status === 'completed' && (
-          <svg className="h-3.5 w-3.5 text-green-500 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="h-3.5 w-3.5 text-green-500 dark:text-green-400 max-md:h-[18px] max-md:w-[18px] max-md:!text-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         )}
         {status === 'in_progress' && (
-          <span className="h-2 w-2 animate-pulse rounded-full bg-blue-500 dark:bg-blue-400" />
+          <span className="h-2 w-2 animate-pulse rounded-full bg-blue-500 dark:bg-blue-400 max-md:!bg-[#d97757]" />
         )}
         {status === 'pending' && (
-          <svg className="h-3.5 w-3.5 text-muted-foreground/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="h-3.5 w-3.5 text-muted-foreground/50 max-md:h-[18px] max-md:w-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="9" strokeWidth={2} />
           </svg>
         )}
@@ -108,7 +108,7 @@ export const QueueItemContent = React.forwardRef<HTMLDivElement, React.HTMLAttri
         ref={ref}
         data-slot="queue-item-content"
         className={cn(
-          'min-w-0 flex-1 text-xs',
+          'min-w-0 flex-1 text-xs max-md:text-[15px] max-md:leading-snug',
           status === 'completed' && 'text-muted-foreground line-through',
           status === 'in_progress' && 'font-medium text-foreground',
           status === 'pending' && 'text-foreground',

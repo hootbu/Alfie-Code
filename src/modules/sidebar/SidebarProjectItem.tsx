@@ -237,6 +237,7 @@ function SidebarProjectItem({
                     label={t('tooltips.renameProject')}
                     icon={MoreHorizontal}
                     iconOnly
+                    portal
                     variant="ghost"
                     triggerClassName="h-11 w-11 rounded-full p-0 text-muted-foreground [&_svg]:h-5 [&_svg]:w-5"
                     items={[

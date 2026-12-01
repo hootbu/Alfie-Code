@@ -36,34 +36,34 @@ const MODE_APPEARANCE: Record<PermissionMode, ModeAppearance> = {
   default: {
     icon: Hand,
     label: 'Default Mode',
-    trigger: 'border-border/60 bg-muted/50 text-muted-foreground hover:bg-muted',
+    trigger: 'border-border/60 bg-muted/50 text-muted-foreground hover:bg-muted max-md:bg-foreground/[0.06] max-md:text-foreground',
     item: 'text-foreground',
   },
   auto: {
     icon: Bot,
     label: 'Auto Mode',
     trigger:
-      'border-blue-300/60 bg-blue-50 text-blue-700 hover:bg-blue-100 dark:border-blue-600/40 dark:bg-blue-900/15 dark:text-blue-300 dark:hover:bg-blue-900/25',
-    item: 'text-blue-700 dark:text-blue-300',
+      'border-blue-300/60 bg-blue-50 text-blue-700 hover:bg-blue-100 dark:border-blue-600/40 dark:bg-blue-900/15 dark:text-blue-300 dark:hover:bg-blue-900/25 max-md:bg-foreground/[0.06] max-md:text-foreground max-md:hover:bg-foreground/[0.1] dark:max-md:bg-foreground/[0.06] dark:max-md:text-foreground dark:max-md:hover:bg-foreground/[0.1]',
+    item: 'text-blue-700 dark:text-blue-300 max-md:text-foreground dark:max-md:text-foreground',
   },
   acceptEdits: {
     icon: Smile,
     label: 'Accept Edits',
     trigger:
-      'border-green-300/60 bg-green-50 text-green-700 hover:bg-green-100 dark:border-green-600/40 dark:bg-green-900/15 dark:text-green-300 dark:hover:bg-green-900/25',
-    item: 'text-green-700 dark:text-green-300',
+      'border-green-300/60 bg-green-50 text-green-700 hover:bg-green-100 dark:border-green-600/40 dark:bg-green-900/15 dark:text-green-300 dark:hover:bg-green-900/25 max-md:bg-foreground/[0.06] max-md:text-foreground max-md:hover:bg-foreground/[0.1] dark:max-md:bg-foreground/[0.06] dark:max-md:text-foreground dark:max-md:hover:bg-foreground/[0.1]',
+    item: 'text-green-700 dark:text-green-300 max-md:text-foreground dark:max-md:text-foreground',
   },
   bypassPermissions: {
     icon: AlertTriangle,
     label: 'Bypass Permissions',
     trigger:
-      'border-orange-300/60 bg-orange-50 text-orange-700 hover:bg-orange-100 dark:border-orange-600/40 dark:bg-orange-900/15 dark:text-orange-300 dark:hover:bg-orange-900/25',
-    item: 'text-orange-600 dark:text-orange-400',
+      'border-orange-300/60 bg-orange-50 text-orange-700 hover:bg-orange-100 dark:border-orange-600/40 dark:bg-orange-900/15 dark:text-orange-300 dark:hover:bg-orange-900/25 max-md:bg-[#d97757]/10 max-md:text-[#d97757] max-md:hover:bg-[#d97757]/15 dark:max-md:bg-[#d97757]/10 dark:max-md:text-[#d97757] dark:max-md:hover:bg-[#d97757]/15',
+    item: 'text-orange-600 dark:text-orange-400 max-md:text-[#d97757] dark:max-md:text-[#d97757]',
   },
   plan: {
     icon: ClipboardList,
     label: 'Plan Mode',
-    trigger: 'border-primary/20 bg-primary/5 text-primary hover:bg-primary/10',
+    trigger: 'border-primary/20 bg-primary/5 text-primary hover:bg-primary/10 max-md:bg-foreground/[0.06] max-md:text-foreground',
     item: 'text-primary',
   },
 };
@@ -71,7 +71,7 @@ const MODE_APPEARANCE: Record<PermissionMode, ModeAppearance> = {
 const UNKNOWN_MODE: ModeAppearance = {
   icon: ShieldQuestion,
   label: '',
-  trigger: 'border-border/60 bg-muted/50 text-muted-foreground hover:bg-muted',
+  trigger: 'border-border/60 bg-muted/50 text-muted-foreground hover:bg-muted max-md:bg-foreground/[0.06] max-md:text-foreground',
   item: 'text-foreground',
 };
 
@@ -133,7 +133,7 @@ function ComposerPermissionMenu({
           updateAnchor();
           setIsOpen((current) => !current);
         }}
-        className={`flex h-8 min-w-8 max-w-40 shrink-0 items-center justify-center gap-1.5 rounded-lg border text-xs font-medium transition-colors sm:max-w-48 ${isNameShown ? 'px-2' : 'w-8'} ${activeAppearance.trigger}`}
+        className={`flex h-8 min-w-8 max-w-40 shrink-0 items-center justify-center gap-1.5 rounded-lg border text-xs font-medium transition-colors sm:max-w-48 max-md:h-11 max-md:min-w-11 max-md:rounded-full max-md:border-0 max-md:text-[13px] ${isNameShown ? 'px-2 max-md:px-3.5' : 'w-8 max-md:w-11'} ${activeAppearance.trigger}`}
         aria-haspopup="menu"
         aria-expanded={isOpen}
         // The mode name leads the accessible name, so what a screen reader
@@ -145,7 +145,7 @@ function ComposerPermissionMenu({
         })}
         title={t('input.clickToChangeMode')}
       >
-        <ActiveIcon className="h-4 w-4 shrink-0" />
+        <ActiveIcon className="h-4 w-4 shrink-0 max-md:h-[18px] max-md:w-[18px]" />
         {/* Named, not just drawn: the mode decides what the next message may change. */}
         {isNameShown && <span className="truncate">{activeModeLabel}</span>}
       </button>

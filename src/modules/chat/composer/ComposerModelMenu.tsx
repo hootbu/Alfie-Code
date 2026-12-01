@@ -87,7 +87,7 @@ function ComposerModelMenu({
           updateAnchor();
           setIsOpen((current) => !current);
         }}
-        className="flex h-8 max-w-20 shrink-0 items-center gap-1 rounded-lg border border-border/60 bg-muted/40 px-2 text-xs font-medium text-foreground transition-colors hover:bg-muted sm:max-w-56"
+        className="flex h-8 max-w-20 shrink-0 items-center gap-1 rounded-lg border border-border/60 bg-muted/40 px-2 text-xs font-medium text-foreground transition-colors hover:bg-muted sm:max-w-56 max-md:h-11 max-md:max-w-28 max-md:rounded-full max-md:border-0 max-md:bg-foreground/[0.06] max-md:px-3.5 max-md:text-[13px]"
         aria-haspopup="menu"
         aria-expanded={isOpen}
         aria-label={ariaLabel}
@@ -144,7 +144,7 @@ function ComposerModelMenu({
                     {t('composer.model', { defaultValue: 'Model' })}
                   </ComposerMenuHeading>
                   {modelOptions.length === 0 && modelsLoading && (
-                    <p className="px-2.5 py-1.5 text-sm text-muted-foreground">
+                    <p className="px-2.5 py-1.5 text-sm text-muted-foreground max-md:px-3 max-md:py-3 max-md:text-[13px]">
                       {t('composer.loadingModels', { defaultValue: 'Loading models…' })}
                     </p>
                   )}

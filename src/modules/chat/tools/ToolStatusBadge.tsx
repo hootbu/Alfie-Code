@@ -7,11 +7,11 @@ import type { ToolStatus } from '@/shared/types';
 const STATUS_CONFIG: Record<ToolStatus, { label: string; className: string }> = {
   running: {
     label: 'Running',
-    className: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300',
+    className: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 max-md:!bg-foreground/[0.06] max-md:!text-foreground',
   },
   completed: {
     label: 'Completed',
-    className: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300',
+    className: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300 max-md:!bg-foreground/[0.06] max-md:!text-muted-foreground',
   },
   error: {
     label: 'Error',
@@ -19,7 +19,7 @@ const STATUS_CONFIG: Record<ToolStatus, { label: string; className: string }> = 
   },
   denied: {
     label: 'Denied',
-    className: 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300',
+    className: 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300 max-md:!bg-foreground/[0.06] max-md:!text-muted-foreground',
   },
 };
 
@@ -38,7 +38,7 @@ export function ToolStatusBadge({ status, className }: ToolStatusBadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded px-1.5 py-px text-[10px] font-medium',
+        'inline-flex items-center rounded px-1.5 py-px text-[10px] font-medium max-md:rounded-full max-md:px-2 max-md:py-0.5 max-md:text-[12px]',
         config.className,
         className,
       )}

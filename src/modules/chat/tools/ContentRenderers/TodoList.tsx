@@ -42,15 +42,15 @@ const TodoList = memo(
     return (
       <div>
         {isResult && (
-          <div className="mb-1.5 text-xs font-medium text-muted-foreground">
+          <div className="mb-1.5 text-xs font-medium text-muted-foreground max-md:mb-2 max-md:text-[13px]">
             {t('chat:toolUi.todoListCount', { count: normalized.length, defaultValue: 'Todo List ({{count}} items)' })}
           </div>
         )}
         {/* The count lives in the row header; this only draws the shape of it. */}
         {normalized.length > 1 && (
-          <div className="mb-1.5 h-0.5 overflow-hidden rounded-full bg-muted">
+          <div className="mb-1.5 h-0.5 overflow-hidden rounded-full bg-muted max-md:mb-2 max-md:h-1 max-md:bg-foreground/[0.08]">
             <div
-              className="h-full rounded-full bg-green-500 transition-all dark:bg-green-400"
+              className="h-full rounded-full bg-green-500 transition-all dark:bg-green-400 max-md:!bg-foreground"
               style={{ width: `${(completed / normalized.length) * 100}%` }}
             />
           </div>

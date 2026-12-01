@@ -277,10 +277,10 @@ function ChatMessagesPane({
       )}
       <div className="mx-auto w-full chat-content-width space-y-3 px-2 sm:space-y-4 sm:px-4">
       {(isLoadingSessionMessages || isProcessing) && chatMessages.length === 0 ? (
-        <div className="mt-8 text-center text-gray-500 dark:text-gray-400">
+        <div className="mt-8 text-center text-gray-500 dark:text-gray-400 max-md:text-muted-foreground dark:max-md:text-muted-foreground">
           <div className="flex items-center justify-center space-x-2">
-            <div className="h-4 w-4 animate-spin rounded-full border-b-2 border-gray-400" />
-            <p>{t('session.loading.sessionMessages')}</p>
+            <div className="h-4 w-4 animate-spin rounded-full border-b-2 border-gray-400 max-md:h-[18px] max-md:w-[18px] max-md:border-2 max-md:border-muted-foreground/25 max-md:border-t-muted-foreground" />
+            <p className="max-md:text-[13px]">{t('session.loading.sessionMessages')}</p>
           </div>
         </div>
       ) : chatMessages.length === 0 ? (
@@ -304,17 +304,17 @@ function ChatMessagesPane({
         <>
           {/* Loading indicator for older messages (hide when load-all is active) */}
           {isLoadingMoreMessages && !isLoadingAllMessages && !allMessagesLoaded && (
-            <div className="py-3 text-center text-gray-500 dark:text-gray-400">
+            <div className="py-3 text-center text-gray-500 dark:text-gray-400 max-md:text-muted-foreground dark:max-md:text-muted-foreground">
               <div className="flex items-center justify-center space-x-2">
-                <div className="h-4 w-4 animate-spin rounded-full border-b-2 border-gray-400" />
-                <p className="text-sm">{t('session.loading.olderMessages')}</p>
+                <div className="h-4 w-4 animate-spin rounded-full border-b-2 border-gray-400 max-md:h-[18px] max-md:w-[18px] max-md:border-2 max-md:border-muted-foreground/25 max-md:border-t-muted-foreground" />
+                <p className="text-sm max-md:text-[13px]">{t('session.loading.olderMessages')}</p>
               </div>
             </div>
           )}
 
           {/* Indicator showing there are more messages to load (hide when all loaded) */}
           {hasMoreMessages && !isLoadingMoreMessages && !allMessagesLoaded && (
-            <div className="border-b border-gray-200 py-2 text-center text-sm text-gray-500 dark:border-gray-700 dark:text-gray-400">
+            <div className="border-b border-gray-200 py-2 text-center text-sm text-gray-500 dark:border-gray-700 dark:text-gray-400 max-md:border-0 max-md:py-3 max-md:text-[13px]">
               {totalMessages > 0 && (
                 <span>
                   {t('session.messages.showingOf', { shown: sessionMessagesCount, total: totalMessages })}{' '}
@@ -336,12 +336,12 @@ function ChatMessagesPane({
           {!hasMoreMessages && chatMessages.length > visibleMessageCount && (
             <div className="border-b border-gray-200 py-2 text-center text-sm text-gray-500 dark:border-gray-700 dark:text-gray-400">
               {t('session.messages.showingLast', { count: visibleMessageCount, total: chatMessages.length })} |
-              <button className="ml-1 text-blue-600 underline hover:text-blue-700" onClick={loadEarlierMessages}>
+              <button className="ml-1 text-blue-600 underline hover:text-blue-700 max-md:text-foreground" onClick={loadEarlierMessages}>
                 {t('session.messages.loadEarlier')}
               </button>
               {' | '}
               <button
-                className="text-blue-600 underline hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+                className="text-blue-600 underline hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 max-md:text-foreground dark:max-md:text-foreground"
                 onClick={loadAllMessages}
               >
                 {t('session.messages.loadAll')}

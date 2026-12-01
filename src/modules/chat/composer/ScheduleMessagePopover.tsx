@@ -75,12 +75,12 @@ export function ScheduleMessagePopover({ disabled, onSchedule }: ScheduleMessage
         aria-label={ariaLabel}
         title={ariaLabel}
         className={cn(
-          'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-muted/40 text-muted-foreground transition-colors',
+          'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-muted/40 text-muted-foreground transition-colors max-md:h-11 max-md:w-11 max-md:rounded-full max-md:border-0 max-md:bg-foreground/[0.06]',
           disabled ? 'cursor-not-allowed opacity-40' : 'hover:bg-muted hover:text-foreground',
           isOpen && 'text-foreground',
         )}
       >
-        <Clock className="h-4 w-4" />
+        <Clock className="h-4 w-4 max-md:h-[18px] max-md:w-[18px]" />
       </button>
 
       {isOpen && anchor && createPortal(
@@ -100,8 +100,8 @@ export function ScheduleMessagePopover({ disabled, onSchedule }: ScheduleMessage
           ))}
 
           <ComposerMenuSeparator />
-          <div className="px-2.5 pb-1.5">
-            <label className="block text-[11px] font-medium text-muted-foreground" htmlFor="schedule-at">
+          <div className="px-2.5 pb-1.5 max-md:px-3 max-md:pb-2 max-md:pt-1">
+            <label className="block text-[11px] font-medium text-muted-foreground max-md:text-[13px] max-md:font-normal" htmlFor="schedule-at">
               {t('schedule.customLabel')}
             </label>
             <input
@@ -109,7 +109,7 @@ export function ScheduleMessagePopover({ disabled, onSchedule }: ScheduleMessage
               type="datetime-local"
               value={customValue}
               onChange={(event) => setCustomValue(event.target.value)}
-              className="mt-1 w-full rounded-md border border-border/60 bg-background px-2 py-1 text-xs text-foreground"
+              className="mt-1 w-full rounded-md border border-border/60 bg-background px-2 py-1 text-xs text-foreground max-md:mt-2 max-md:h-12 max-md:rounded-2xl max-md:border-foreground/[0.08] max-md:px-4 max-md:text-[15px]"
             />
             <button
               type="button"
@@ -117,7 +117,7 @@ export function ScheduleMessagePopover({ disabled, onSchedule }: ScheduleMessage
                 const parsed = readLocalDateTime(customValue);
                 if (parsed) commit(parsed);
               }}
-              className="mt-2 w-full rounded-md bg-primary px-2 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
+              className="mt-2 w-full rounded-md bg-primary px-2 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 max-md:mt-3 max-md:h-12 max-md:rounded-full max-md:bg-foreground max-md:py-0 max-md:text-[15px] max-md:font-semibold max-md:text-background"
             >
               {t('schedule.confirm')}
             </button>

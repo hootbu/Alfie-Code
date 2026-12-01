@@ -28,8 +28,8 @@ export const ToolDiffViewer: React.FC<ToolDiffViewerProps> = ({
   badgeColor = 'gray'
 }) => {
   const badgeClasses = badgeColor === 'green'
-    ? 'bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400'
-    : 'bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400';
+    ? 'bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 max-md:!bg-foreground/[0.06] max-md:!text-foreground'
+    : 'bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 max-md:!bg-foreground/[0.06] max-md:!text-muted-foreground';
 
   const diffLines = useMemo(
     () => {
@@ -42,32 +42,32 @@ export const ToolDiffViewer: React.FC<ToolDiffViewerProps> = ({
   );
 
   return (
-    <div className="overflow-hidden rounded border border-gray-200/60 dark:border-gray-700/50">
+    <div className="overflow-hidden rounded border border-gray-200/60 dark:border-gray-700/50 max-md:!rounded-2xl max-md:!border-foreground/[0.08]">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-gray-200/60 bg-gray-50/80 px-2.5 py-1 dark:border-gray-700/50 dark:bg-gray-800/40">
+      <div className="flex items-center justify-between border-b border-gray-200/60 bg-gray-50/80 px-2.5 py-1 dark:border-gray-700/50 dark:bg-gray-800/40 max-md:min-h-[44px] max-md:!border-foreground/[0.08] max-md:!bg-foreground/[0.03] max-md:px-3.5 max-md:py-2">
         {onFileClick ? (
           <button
             onClick={onFileClick}
-            className="cursor-pointer truncate font-mono text-[11px] text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+            className="cursor-pointer truncate font-mono text-[11px] text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 max-md:text-left max-md:text-[13px] max-md:!text-foreground"
           >
             {filePath}
           </button>
         ) : (
-          <span className="truncate font-mono text-[11px] text-gray-600 dark:text-gray-400">
+          <span className="truncate font-mono text-[11px] text-gray-600 dark:text-gray-400 max-md:text-[13px] max-md:!text-foreground">
             {filePath}
           </span>
         )}
-        <span className={`rounded px-1.5 py-px text-[10px] font-medium ${badgeClasses} ml-2 flex-shrink-0`}>
+        <span className={`rounded px-1.5 py-px text-[10px] font-medium max-md:rounded-full max-md:px-2 max-md:py-0.5 max-md:text-[12px] ${badgeClasses} ml-2 flex-shrink-0`}>
           {badge}
         </span>
       </div>
 
       {/* Diff lines */}
-      <div className="font-mono text-[11px] leading-[18px]">
+      <div className="font-mono text-[11px] leading-[18px] max-md:text-[12px] max-md:leading-5">
         {diffLines.map((diffLine, i) => (
           <div key={i} className="flex">
             <span
-              className={`w-6 flex-shrink-0 select-none text-center ${
+              className={`w-6 flex-shrink-0 select-none text-center max-md:w-7 ${
                 diffLine.type === 'removed'
                   ? 'bg-red-50 text-red-400 dark:bg-red-950/30 dark:text-red-500'
                   : 'bg-green-50 text-green-400 dark:bg-green-950/30 dark:text-green-500'
@@ -76,7 +76,7 @@ export const ToolDiffViewer: React.FC<ToolDiffViewerProps> = ({
               {diffLine.type === 'removed' ? '-' : '+'}
             </span>
             <span
-              className={`flex-1 whitespace-pre-wrap px-2 ${
+              className={`flex-1 whitespace-pre-wrap px-2 max-md:break-all max-md:px-2.5 ${
                 diffLine.type === 'removed'
                   ? 'bg-red-50/50 text-red-800 dark:bg-red-950/20 dark:text-red-200'
                   : 'bg-green-50/50 text-green-800 dark:bg-green-950/20 dark:text-green-200'

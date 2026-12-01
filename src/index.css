@@ -120,6 +120,28 @@
 }
 
 @layer base {
+  @media (max-width: 767px) {
+    :root {
+      --primary: 36 25% 4%;
+      --primary-foreground: 44 22% 96%;
+      --ring: 36 25% 4%;
+      --nav-tab-glow: 36 25% 4% / 0.12;
+      --nav-tab-ring: 36 25% 4% / 0.08;
+      --nav-input-focus-ring: 36 25% 4% / 0.12;
+    }
+
+    .dark {
+      --primary: 40 8% 93%;
+      --primary-foreground: 0 0% 8%;
+      --ring: 40 8% 93%;
+      --nav-tab-glow: 40 8% 93% / 0.12;
+      --nav-tab-ring: 40 8% 93% / 0.08;
+      --nav-input-focus-ring: 40 8% 93% / 0.12;
+    }
+  }
+}
+
+@layer base {
   * {
     @apply border-border;
     box-sizing: border-box;
