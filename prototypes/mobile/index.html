@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobil uygulama · baştan sona</title>
+<style>
+:root {
+  --s: 1; --hl: 38 92% 55%;
+  --ui-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --ui-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --font-sans: "Encode Sans", Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-serif: Merriweather, Georgia, Cambria, "Times New Roman", serif;
+  --font-app: Roboto, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --blue: #2563eb; --claude: #d97757;
+}
+html[data-theme="dark"] {
+  --ui-bg: #07080b; --ui-fg: #e9edf3; --ui-muted: #98a1b0; --ui-line: rgba(255,255,255,.07);
+  --ui-hover: rgba(255,255,255,.035); --ui-active: rgba(255,255,255,.055); --ui-chip: rgba(255,255,255,.07);
+  --ui-accent: hsl(38 92% 62%); --ui-warn-bg: hsl(38 55% 16% / .55); --ui-warn-fg: hsl(38 95% 66%);
+}
+html[data-theme="light"] {
+  --ui-bg: #dde2e9; --ui-fg: #111722; --ui-muted: #4f5868; --ui-line: rgba(12,24,48,.1);
+  --ui-hover: rgba(12,24,48,.04); --ui-active: rgba(255,255,255,.7); --ui-chip: rgba(12,24,48,.07);
+  --ui-accent: hsl(30 99% 30%); --ui-warn-bg: hsl(42 95% 91%); --ui-warn-fg: hsl(30 95% 30%);
+}
+html[data-theme="dark"] {
+  --background: hsl(0 0% 8%); --foreground: hsl(40 8% 93%); --card: hsl(0 0% 12%); --border: hsl(0 0% 17%);
+  --muted: hsl(0 0% 17%); --muted-foreground: hsl(0 0% 60%); --primary: hsl(217.2 91.2% 59.8%);
+  --glass: rgba(44,44,48,.42); --glass-line: rgba(255,255,255,.13); --glass-hi: rgba(255,255,255,.2); --glass-shadow: 0 10px 30px rgba(0,0,0,.5);
+  --f6: rgba(255,255,255,.06); --f4: rgba(255,255,255,.04);
+  --surface: hsl(0 0% 13%); --surface-2: hsl(0 0% 17%); --hair: rgba(255,255,255,.08);
+  --on: hsl(40 8% 93%); --on-fg: hsl(0 0% 8%);
+}
+html[data-theme="light"] {
+  --background: hsl(44 22% 96%); --foreground: hsl(36 25% 4%); --card: #ffffff; --border: hsl(44 14% 87%);
+  --muted: hsl(44 15% 91%); --muted-foreground: hsl(40 5% 44%); --primary: hsl(221.2 83.2% 53.3%);
+  --glass: rgba(255,255,255,.55); --glass-line: rgba(255,255,255,.75); --glass-hi: rgba(255,255,255,.95); --glass-shadow: 0 8px 26px rgba(40,30,10,.12);
+  --f6: rgba(30,20,0,.06); --f4: rgba(30,20,0,.04);
+  --surface: #ffffff; --surface-2: hsl(44 15% 91%); --hair: rgba(30,20,0,.09);
+  --on: hsl(36 25% 4%); --on-fg: hsl(44 22% 96%);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: var(--ui-font); -webkit-font-smoothing: antialiased; background: var(--ui-bg); color: var(--ui-fg); overflow: hidden; }
+::selection { background: hsl(var(--hl) / .35); }
+button { font: inherit; color: inherit; }
+p, h1, h2, h3, h4 { margin: 0; }
+
+.topbar { height: 60px; display: flex; align-items: center; gap: 20px; padding: 0 28px; border-bottom: 1px solid var(--ui-line); }
+.tb-title { display: flex; flex-direction: column; gap: 4px; }
+.tb-title b { font-size: 15px; font-weight: 700; line-height: 1.1; letter-spacing: -.2px; }
+.tb-title span { font-size: 12px; color: var(--ui-muted); }
+.tb-spacer { flex: 1; }
+.seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--ui-chip); }
+.seg button { border: 0; background: none; cursor: pointer; padding: 7px 13px; border-radius: 7px; font-size: 12.5px; font-weight: 600; color: var(--ui-muted); transition: background-color .15s, color .15s; }
+.seg button[aria-pressed="true"] { background: var(--ui-active); color: var(--ui-fg); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.keys { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ui-muted); white-space: nowrap; }
+kbd { font: 600 11px/1 var(--ui-mono); padding: 3px 6px; border-radius: 5px; border: 1px solid var(--ui-line); background: var(--ui-chip); color: var(--ui-fg); }
+
+.stage { height: calc(100% - 60px); display: flex; gap: 28px; padding: 16px 28px 18px; }
+.phones { flex: 1; min-width: 0; display: flex; justify-content: center; gap: 40px; }
+.col { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.col-label { height: 18px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ui-muted); }
+.col-label.is-new { color: var(--ui-accent); }
+.col-label i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.device-wrap { position: relative; width: calc(var(--w) * var(--s)); height: calc(var(--h) * var(--s)); flex: none; }
+
+.notes { width: 380px; flex: none; overflow-y: auto; padding: 2px 6px 28px 0; scrollbar-width: thin; }
+.notes-intro { margin: 0 0 14px; font-size: 13px; line-height: 1.55; color: var(--ui-muted); }
+.grp { margin: 16px 0 4px 14px; font-size: 11.5px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--ui-muted); }
+.note { display: grid; grid-template-columns: 26px 1fr; gap: 12px; width: 100%; padding: 13px 14px 14px; border: 1px solid transparent; border-radius: 14px; background: none; text-align: left; cursor: pointer; transition: background-color .15s, border-color .15s; }
+.note:hover { background: var(--ui-hover); }
+.note[aria-pressed="true"] { background: var(--ui-hover); border-color: hsl(var(--hl) / .5); }
+.note:focus-visible { outline: 2px solid hsl(var(--hl)); outline-offset: 2px; }
+.note .num { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--ui-chip); color: var(--ui-fg); transition: background-color .15s, color .15s; }
+.note[aria-pressed="true"] .num { background: hsl(var(--hl)); color: hsl(222 47% 6%); }
+.note .h { display: block; margin: 4px 0 5px; font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--ui-fg); }
+.note .b { display: block; font-size: 13px; line-height: 1.55; color: var(--ui-muted); }
+.note .w { display: block; margin-top: 9px; padding: 8px 10px; border-radius: 9px; background: var(--ui-warn-bg); color: var(--ui-warn-fg); font-size: 12.5px; line-height: 1.5; }
+.note .m { color: var(--ui-fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+.keep { margin-top: 12px; padding: 13px 14px; border-radius: 14px; border: 1px dashed var(--ui-line); font-size: 12.5px; line-height: 1.55; color: var(--ui-muted); }
+.keep b { color: var(--ui-fg); font-weight: 600; }
+
+.device {
+  position: absolute; top: 0; left: 0; width: var(--w); height: var(--h);
+  transform: scale(var(--s)); transform-origin: 0 0;
+  border-radius: 40px; overflow: hidden; isolation: isolate;
+  background: var(--background); color: var(--foreground); font-family: var(--font-sans);
+  box-shadow: 0 0 0 9px #141519, 0 0 0 10px #2c2e35, 0 40px 80px -24px rgba(0,0,0,.55);
+}
+.scroller { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: none; }
+.scroller::-webkit-scrollbar { display: none; }
+.content { position: relative; min-height: 100%; display: flex; flex-direction: column; }
+.sb { position: absolute; top: 0; left: 0; right: 0; height: 36px; z-index: 40; pointer-events: none; font: 500 14px/36px Roboto, system-ui, sans-serif; }
+.sb .t { position: absolute; left: 26px; }
+.sb .cam { position: absolute; top: 11px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #000; box-shadow: 0 0 0 2px #111; }
+.sb .r { position: absolute; right: 24px; top: 0; }
+.hi { position: absolute; left: 50%; bottom: 7px; width: 108px; height: 4px; margin-left: -54px; border-radius: 2px; background: var(--foreground); opacity: .7; z-index: 60; pointer-events: none; }
+.ring { position: absolute; z-index: 35; pointer-events: none; border-radius: 13px; border: 2px solid hsl(var(--hl)); box-shadow: 0 0 0 5px hsl(var(--hl) / .16); animation: ring-in .32s cubic-bezier(.23,1,.32,1) both; }
+.ring i { position: absolute; top: -12px; left: -12px; width: 22px; height: 22px; border-radius: 50%; background: hsl(var(--hl)); color: hsl(222 47% 6%); font: 700 11px/22px var(--ui-font); font-style: normal; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+@keyframes ring-in { from { opacity: 0; transform: scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { .ring { animation: none; } .note, .seg button { transition: none; } }
+svg { display: block; flex: none; }
+.ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.mut { color: var(--muted-foreground); }
+
+.glass { background: var(--glass); -webkit-backdrop-filter: blur(22px) saturate(1.8); backdrop-filter: blur(22px) saturate(1.8); border: .5px solid var(--glass-line); box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow); }
+.circ { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.edge { position: absolute; right: 0; top: 410px; width: 38px; height: 40px; border-radius: 8px 0 0 8px; background: hsl(215 25% 18%); border: 1px solid hsl(215 20% 28%); border-right: 0; display: grid; place-items: center; color: var(--foreground); z-index: 30; }
+
+.o-login { flex: 1; position: relative; overflow: hidden; display: flex; align-items: center; padding: 60px 16px 32px; }
+.o-blob1 { position: absolute; inset: 0; background: radial-gradient(288px 288px at 50% 128px, color-mix(in srgb, var(--primary) 10%, transparent), transparent); }
+.o-dots { position: absolute; inset: 0; opacity: .6; background-image: radial-gradient(color-mix(in srgb, var(--foreground) 4%, transparent) 1px, transparent 1px); background-size: 22px 22px; }
+.o-card { position: relative; width: 100%; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--border) 70%, transparent); background: color-mix(in srgb, var(--card) 90%, transparent); padding: 32px; box-shadow: 0 24px 60px -20px color-mix(in srgb, var(--foreground) 18%, transparent); }
+.o-logo { width: 64px; height: 64px; margin: 0 auto 20px; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 80%, transparent)); box-shadow: 0 10px 15px -3px color-mix(in srgb, var(--primary) 25%, transparent); }
+.o-card h1 { text-align: center; font: 700 30px/1.2 var(--font-serif); letter-spacing: -.5px; }
+.o-desc { margin: 8px auto 0; max-width: 240px; text-align: center; font-size: 14px; line-height: 1.6; color: var(--muted-foreground); }
+.o-form { margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
+.o-lab { margin-bottom: 6px; font-size: 14px; font-weight: 500; }
+.o-in { height: 46px; border-radius: 12px; border: 1px solid var(--border); background: color-mix(in srgb, var(--background) 60%, transparent); display: flex; align-items: center; gap: 10px; padding: 0 12px; font-size: 16px; color: color-mix(in srgb, var(--muted-foreground) 60%, transparent); }
+.o-btn { height: 44px; border-radius: 12px; background: var(--primary); color: hsl(0 0% 8%); display: grid; place-items: center; font-weight: 500; box-shadow: 0 10px 15px -3px color-mix(in srgb, var(--primary) 25%, transparent); }
+.o-foot { margin-top: 24px; padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent); text-align: center; font-size: 12px; color: var(--muted-foreground); }
+.o-gh { margin-top: 16px; display: flex; justify-content: center; align-items: center; gap: 6px; font-size: 12px; color: color-mix(in srgb, var(--muted-foreground) 50%, transparent); }
+
+.o-side { padding: 52px 16px 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.o-shead { display: flex; justify-content: space-between; align-items: center; }
+.o-shead .r { display: flex; gap: 12px; }
+.o-big { font-size: 34px; font-weight: 700; letter-spacing: -.5px; margin-top: 4px; }
+.o-segw { display: flex; align-items: center; gap: 6px; padding: 4px; border-radius: 12px; background: var(--f6); }
+.o-seg { flex: 1; height: 36px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 9px; font-size: 14px; color: var(--muted-foreground); }
+.o-seg.on { background: var(--background); color: var(--foreground); font-weight: 500; }
+.o-segi { width: 28px; height: 36px; display: grid; place-items: center; position: relative; color: var(--muted-foreground); }
+.o-badge { position: absolute; top: 0; right: -4px; min-width: 16px; height: 16px; border-radius: 8px; background: #22c55e; color: #fff; font-size: 10px; font-weight: 700; display: grid; place-items: center; }
+.o-search { height: 44px; border-radius: 12px; background: var(--f6); display: flex; align-items: center; gap: 10px; padding: 0 12px; font-size: 16px; color: var(--muted-foreground); }
+.o-prow { min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 6px; border-bottom: 1px solid var(--f6); }
+.o-prow .t { flex: 1; min-width: 0; }
+.o-prow .t b { display: block; font-size: 17px; font-weight: 500; }
+.o-prow .t span { font-size: 13px; color: var(--muted-foreground); }
+.o-newss { height: 44px; border-radius: 22px; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 15px; margin: 6px 0; }
+.o-srow { min-height: 60px; border-radius: 12px; display: flex; align-items: center; gap: 10px; padding: 0 12px; }
+.o-srow.sel { background: var(--f6); }
+.o-logo-s { width: 28px; height: 28px; border-radius: 7px; background: var(--f6); display: grid; place-items: center; flex: none; }
+.o-srow .t { flex: 1; min-width: 0; }
+.o-srow .t b { display: block; font-size: 15px; font-weight: 500; }
+.o-srow .t span { font-size: 12px; color: var(--muted-foreground); }
+.o-cap { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted-foreground); padding: 4px 0 0; }
+.o-footc { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-bottom: 20px; }
+.o-fbtn { height: 44px; border-radius: 12px; background: var(--f6); display: flex; align-items: center; gap: 12px; padding: 0 14px; font-size: 15px; }
+.o-fbtn i { width: 28px; height: 28px; border-radius: 8px; background: var(--f4); display: grid; place-items: center; font-style: normal; }
+
+.o-chead { position: sticky; top: 0; z-index: 20; padding: 46px 16px 12px; display: flex; align-items: center; gap: 10px; background: linear-gradient(var(--background) 55%, transparent); }
+.o-ct { flex: 1; min-width: 0; text-align: center; }
+.o-ct b { display: block; font-size: 15px; font-weight: 600; }
+.o-ct span { font-size: 12px; color: var(--muted-foreground); }
+.o-msgs { flex: 1; padding: 0 16px 12px; display: flex; flex-direction: column; gap: 14px; margin-top: -26px; }
+.o-ghost { font-size: 16px; line-height: 1.5; opacity: .5; }
+.o-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted-foreground); margin-top: -4px; }
+.o-meta span:first-child { display: flex; gap: 6px; align-items: center; }
+.o-ub { align-self: flex-end; max-width: 80%; padding: 8px 14px; border-radius: 20px 20px 6px 20px; background: var(--blue); color: #fff; font-size: 16px; line-height: 1.5; position: relative; }
+.o-ub .dl { position: absolute; right: -6px; top: 8px; width: 30px; height: 30px; border-radius: 8px; background: var(--card); display: grid; place-items: center; color: var(--foreground); }
+.o-tool { display: flex; align-items: center; gap: 10px; border-left: 2px solid #22c55e; padding: 8px 0 8px 14px; font-size: 14px; }
+.o-tool .x { font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--muted); color: var(--muted-foreground); }
+.o-at { font-size: 16px; line-height: 1.55; }
+.o-at code, .n-at code { font-family: var(--mono); font-size: 14px; padding: 2px 5px; border-radius: 5px; background: var(--muted); }
+.o-at ul, .n-at ul { margin: 6px 0 0; padding-left: 22px; }
+.o-at p + p, .n-at p + p { margin-top: 10px; }
+.o-run { align-self: flex-start; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); font-size: 12px; }
+.o-run i { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+.o-foot2 { position: sticky; bottom: 0; z-index: 20; padding: 10px 12px 26px; background: linear-gradient(transparent, var(--background) 30%); }
+.o-perm { border-radius: 26px; padding: 16px; margin-bottom: 10px; }
+.o-perm .tt { display: flex; gap: 8px; align-items: baseline; font-size: 15px; font-weight: 600; }
+.o-perm .tt span { font-size: 13px; font-weight: 400; color: var(--muted-foreground); }
+.o-perm .tt code { font-family: var(--mono); font-size: 12px; }
+.o-perm .v { margin-top: 6px; font-size: 13px; color: var(--muted-foreground); }
+.o-perm .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.o-pill { height: 44px; border-radius: 22px; display: grid; place-items: center; font-size: 15px; font-weight: 600; }
+.o-pill.neu { background: var(--f6); }
+.o-pill.pri { background: var(--blue); color: #fff; }
+.o-link { height: 40px; display: grid; place-items: center; font-size: 14px; color: var(--primary); }
+.o-bar { display: flex; align-items: flex-end; gap: 8px; }
+.o-cap2 { flex: 1; min-height: 56px; border-radius: 22px; display: flex; align-items: center; padding: 0 10px 0 16px; font-size: 16px; color: var(--muted-foreground); }
+.o-stop { margin-left: auto; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; }
+.o-stop i { width: 14px; height: 14px; border-radius: 3px; background: var(--foreground); }
+
+.n { font-family: var(--font-app); }
+.n-login { flex: 1; display: flex; flex-direction: column; padding: 88px 24px 34px; }
+.n-mark { width: 48px; height: 48px; border-radius: 14px; overflow: hidden; }
+.n-login h1 { margin-top: 28px; font-size: 32px; font-weight: 600; letter-spacing: -.6px; line-height: 1.15; }
+.n-login .d { margin-top: 8px; font-size: 16px; line-height: 1.45; color: var(--muted-foreground); }
+.n-form { margin-top: 36px; display: flex; flex-direction: column; gap: 18px; }
+.n-lab { margin: 0 0 8px 2px; font-size: 13px; font-weight: 500; color: var(--muted-foreground); }
+.n-in { height: 54px; border-radius: 16px; background: var(--surface); border: 1px solid var(--hair); display: flex; align-items: center; padding: 0 16px; font-size: 16px; color: color-mix(in srgb, var(--muted-foreground) 70%, transparent); }
+.n-in.f { border-color: color-mix(in srgb, var(--foreground) 35%, transparent); color: var(--foreground); }
+.n-in .eye { margin-left: auto; color: var(--muted-foreground); }
+.n-cta { height: 54px; border-radius: 27px; background: var(--on); color: var(--on-fg); display: grid; place-items: center; font-size: 16px; font-weight: 600; }
+.n-login .sp { flex: 1; }
+
+.n-side { flex: 1; display: flex; flex-direction: column; padding: 44px 0 0; }
+.n-top { height: 56px; display: flex; align-items: center; padding: 0 8px 0 20px; }
+.n-top h1 { flex: 1; font-size: 28px; font-weight: 600; letter-spacing: -.5px; }
+.n-ib { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 22px; color: var(--foreground); }
+.n-tabs { margin: 8px 20px 0; display: flex; gap: 24px; border-bottom: 1px solid var(--hair); }
+.n-tab { height: 40px; display: flex; align-items: center; font-size: 15px; font-weight: 500; color: var(--muted-foreground); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.n-tab.on { color: var(--foreground); border-color: var(--foreground); }
+.n-search { margin: 14px 20px 6px; height: 46px; border-radius: 23px; background: var(--surface); display: flex; align-items: center; gap: 10px; padding: 0 16px; font-size: 16px; color: var(--muted-foreground); }
+.n-list { padding: 4px 0 40px; }
+.n-row { min-height: 68px; display: flex; align-items: center; gap: 12px; padding: 0 12px 0 20px; }
+.n-row .t { flex: 1; min-width: 0; }
+.n-row .t b { display: flex; align-items: center; gap: 6px; font-size: 17px; font-weight: 500; letter-spacing: -.2px; }
+.n-row .t span { display: block; margin-top: 2px; font-size: 14px; color: var(--muted-foreground); }
+.n-row.open { min-height: 60px; }
+.n-row.open .t b { font-weight: 600; }
+.n-sub { margin: 0 12px 8px; border-radius: 20px; background: var(--surface); overflow: hidden; }
+.n-srow { min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px; }
+.n-srow + .n-srow { border-top: 1px solid var(--hair); }
+.n-srow .t { flex: 1; min-width: 0; font-size: 15px; }
+.n-srow .t span { display: block; font-size: 13px; color: var(--muted-foreground); margin-top: 1px; }
+.n-add { color: var(--claude); font-weight: 500; font-size: 15px; gap: 10px; }
+.n-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--claude); flex: none; }
+.n-sec { padding: 14px 20px 4px; font-size: 13px; font-weight: 500; color: var(--muted-foreground); }
+.n-crow { min-height: 72px; display: flex; align-items: center; gap: 12px; padding: 0 20px; }
+.n-crow.sel { background: var(--f4); }
+.n-crow .t { flex: 1; min-width: 0; }
+.n-crow .t b { display: block; font-size: 16px; font-weight: 500; letter-spacing: -.1px; }
+.n-crow .t span { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 14px; color: var(--muted-foreground); }
+
+.n-chead { position: sticky; top: 0; z-index: 20; padding: 40px 8px 6px 4px; display: flex; align-items: center; gap: 2px; background: color-mix(in srgb, var(--background) 88%, transparent); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-bottom: 1px solid var(--hair); }
+.n-ct { flex: 1; min-width: 0; }
+.n-ct b { display: block; font-size: 16px; font-weight: 600; letter-spacing: -.2px; }
+.n-ct span { display: block; font-size: 13px; color: var(--muted-foreground); }
+.n-msgs { flex: 1; padding: 14px 18px 12px; display: flex; flex-direction: column; gap: 18px; }
+.n-ub { align-self: flex-end; max-width: 80%; padding: 10px 16px; border-radius: 22px 22px 6px 22px; background: var(--surface-2); font-size: 16px; line-height: 1.45; }
+.n-at { font-size: 16px; line-height: 1.6; letter-spacing: -.1px; }
+.n-tool { align-self: flex-start; max-width: 100%; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-radius: 17px; background: var(--surface); font-size: 13px; color: var(--muted-foreground); }
+.n-tool b { color: var(--foreground); font-weight: 500; }
+.n-tool code { font-family: var(--mono); font-size: 12px; }
+.n-run { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted-foreground); }
+.n-foot { position: sticky; bottom: 0; z-index: 20; padding: 8px 12px 24px; background: linear-gradient(transparent, var(--background) 22%); }
+.n-perm { border-radius: 24px; background: var(--surface); border: 1px solid var(--hair); padding: 18px 16px 8px; margin-bottom: 10px; }
+.n-perm h3 { font-size: 16px; font-weight: 600; }
+.n-perm .cmd { margin: 10px 0 14px; padding: 11px 12px; border-radius: 12px; background: var(--background); font: 13px/1.4 var(--mono); }
+.n-perm .acts { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; }
+.n-pill { height: 48px; border-radius: 24px; display: grid; place-items: center; font-size: 15px; font-weight: 600; }
+.n-pill.neu { background: var(--surface-2); }
+.n-pill.pri { background: var(--on); color: var(--on-fg); }
+.n-link { height: 44px; display: grid; place-items: center; font-size: 14px; font-weight: 500; color: var(--muted-foreground); }
+.n-cap { min-height: 56px; border-radius: 28px; background: var(--surface); border: 1px solid var(--hair); display: flex; align-items: center; gap: 4px; padding: 0 6px; }
+.n-cap .ph { flex: 1; font-size: 16px; color: var(--muted-foreground); padding-left: 4px; }
+.n-send { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--on); color: var(--on-fg); }
+.n-send i { width: 13px; height: 13px; border-radius: 3px; background: currentColor; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="tb-title">
+    <b>Mobil uygulama · baştan sona</b>
+    <span>claudecodeui APK · 412×915 dp · Galaxy A35 · gerçek veri</span>
+  </div>
+  <div class="tb-spacer"></div>
+  <div class="seg" role="group" aria-label="Ekran" id="scr"></div>
+  <div class="keys"><kbd>1</kbd>–<kbd id="kmax"></kbd> madde <kbd>T</kbd> tema</div>
+  <div class="seg" role="group" aria-label="Tema">
+    <button type="button" data-theme-btn="dark" aria-pressed="true">Koyu</button>
+    <button type="button" data-theme-btn="light" aria-pressed="false">Açık</button>
+  </div>
+</header>
+<main class="stage">
+  <div class="phones">
+    <figure class="col"><figcaption class="col-label"><i></i>Şimdiki</figcaption><div class="device-wrap"><div class="device" id="dev-now"></div></div></figure>
+    <figure class="col"><figcaption class="col-label is-new"><i></i>Önerilen</figcaption><div class="device-wrap"><div class="device" id="dev-new"></div></div></figure>
+  </div>
+  <aside class="notes" id="notes" aria-label="Öneriler"></aside>
+</main>
+<script>
+(function () {
+  var W = 412, H = 915;
+
+  var DATA = {
+    projects: [
+      { n: "BogaGunlugu", c: 7 },
+      { n: "ClaudeDashboard", c: 1, open: true, fav: true, sessions: [{ t: "Telefondan proje yönetimi uygulaması", a: "şimdi", run: true }] },
+      { n: "Ecem", c: 3 },
+      { n: "FreudAI", c: 36, fav: true },
+      { n: "hootbu", c: 2 },
+      { n: "QadaTracker", c: 14 }
+    ],
+    convos: [
+      { t: "Telefondan proje yönetimi uygulaması", p: "ClaudeDashboard", a: "", run: true, sel: true },
+      { t: "B15 rapor bilgileri toplama", p: "FreudAI", a: "20m" },
+      { t: "B15 rapor bilgileri toplama", p: "FreudAI", a: "16hr" },
+      { t: "App Store rejection: forced ads", p: "QadaTracker", a: "16hr" },
+      { t: "B15 rapor bilgileri toplama", p: "FreudAI", a: "17hr" },
+      { t: "B15 rapor bilgileri toplama", p: "Zikirmatik", a: "17hr" },
+      { t: "TurkDili sınav notları", p: "StudyNoteCreator", a: "1d" },
+      { t: "Abonelik ücretleri özellikleri", p: "scratch-2026-11-25-0d6255", a: "3d" },
+      { t: "Untitled Claude Session", p: "BogaGunlugu", a: "3d" }
+    ],
+    total: 141,
+    chat: {
+      title: "Telefondan proje yönetimi uygulaması", project: "ClaudeDashboard",
+      prev: "Mac tarafında artık bir şey yapmana gerek yok.",
+      user1: "Şimdi kabloyla gözüküyo mu",
+      tool: { n: "Bash", x: 2, cmd: "ADB=~/Library/Android/sdk/platform-tools/adb; $ADB devices" },
+      a1: "<p>Evet, telefon kabloyla göründü. Uygulamayı kurdum ve açtım. Ana ekranında \"Claude\" adıyla duruyor.</p><p>Uygulamanın çalışması için üç şey gerekiyor:</p><ul><li>Telefonda Tailscale açık olmalı.</li><li>Mac uyanık olmalı.</li><li>Mac'te Tailscale açık olmalı.</li></ul>",
+      user2: "Nabersin",
+      a2: "<p>İyiyim, sağ ol. Bu mesaj uygulamadan geldiyse kurulum çalışıyor demektir.</p>",
+      run: "1046m 59s",
+      perm: { tool: "Bash", cmd: "npm run build" }
+    }
+  };
+
+  var I = {
+    back: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+    fwd: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
+    arrowL: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>',
+    chevR: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted-foreground)"><path d="m9 18 6-6-6-6"/></svg>',
+    chevD: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted-foreground)"><path d="m6 9 6 6 6-6"/></svg>',
+    more: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>',
+    moreV: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg>',
+    refresh: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>',
+    fplus: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10v6M9 13h6"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>',
+    plus: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    plusS: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    gear: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>',
+    gearS: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>',
+    bug: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M12 20v-9M3 13h5M16 13h5M4 7l4 2M20 7l-4 2M4 19l4-2M20 19l-4-2M9 3l1.5 2M15 3l-1.5 2"/></svg>',
+    disc: '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20 5.3A19 19 0 0 0 15.4 4l-.6 1.2a17 17 0 0 0-5.6 0L8.6 4A19 19 0 0 0 4 5.3C1.2 9.6.4 13.7.8 17.8a19 19 0 0 0 5.7 2.9l1.2-2a12 12 0 0 1-1.9-.9l.5-.4a13.5 13.5 0 0 0 11.4 0l.5.4-1.9.9 1.2 2a19 19 0 0 0 5.7-2.9c.5-4.8-.8-8.9-3.2-12.5ZM8.7 15.3c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Zm6.6 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Z"/></svg>',
+    star: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" style="color:var(--muted-foreground)"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg>',
+    starF: '<svg width="14" height="14" viewBox="0 0 24 24" fill="#eab308"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg>',
+    pin: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted-foreground)"><path d="M12 17v5M9 10.8a2 2 0 0 1-1.1 1.8l-1.8.9A2 2 0 0 0 5 15.2V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.8a2 2 0 0 0-1.1-1.8l-1.8-.9A2 2 0 0 1 15 10.8V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>',
+    spin: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color:var(--muted-foreground)"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg>',
+    search: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+    folder: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>',
+    msg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    pulse: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
+    arch: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></svg>',
+    user: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+    lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+    eye: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
+    gh: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg>',
+    copy: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>',
+    dl: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>',
+    up: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+    logo: '<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><path d="M8 9a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H12l-4 4V9Z" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>',
+    logoFull: '<svg width="48" height="48" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="9" fill="hsl(221.2 83.2% 53.3%)"/><path d="M8 9a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H12l-4 4V9Z" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>',
+    claude: function (s) { return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="#D97757"><path d="M12 2l1.6 6.2L19 4.6l-3.6 5.4L22 12l-6.6 2 3.6 5.4-5.4-3.6L12 22l-1.6-6.2L5 19.4l3.6-5.4L2 12l6.6-2L5 4.6l5.4 3.6z"/></svg>'; }
+  };
+
+  function dn(k) { return ' data-n="' + k + '"'; }
+
+  var SCREENS = [
+    { k: "login", l: "Giriş" },
+    { k: "projects", l: "Projeler" },
+    { k: "convos", l: "Sohbetler" },
+    { k: "chat", l: "Chat" }
+  ];
+
+  function nowLogin() {
+    return '<div class="o-login"><div class="o-blob1"></div><div class="o-dots"></div><div class="o-card"' + dn(1) + '>' +
+      '<div class="o-logo">' + I.logo + '</div><h1' + dn(1) + '>Welcome Back</h1><p class="o-desc">Sign in to your CloudCLI self-hosted account</p>' +
+      '<div class="o-form"><div><div class="o-lab">Username</div><div class="o-in"' + dn(2) + '>' + I.user + 'Enter your username</div></div>' +
+      '<div><div class="o-lab">Password</div><div class="o-in"' + dn(2) + '>' + I.lock + 'Enter your password<span style="margin-left:auto">' + I.eye + '</span></div></div>' +
+      '<div class="o-btn"' + dn(2) + '>Sign In</div></div>' +
+      '<div class="o-foot"' + dn(1) + '>Enter your credentials to access CloudCLI</div><div class="o-gh"' + dn(1) + '>' + I.gh + 'CloudCLI is open source</div></div></div>';
+  }
+  function newLogin() {
+    return '<div class="n-login"><div class="n-mark"' + dn(1) + '>' + I.logoFull + '</div><h1' + dn(1) + '>Welcome Back</h1><p class="d">Sign in to your CloudCLI self-hosted account</p>' +
+      '<div class="n-form"><div><div class="n-lab">Username</div><div class="n-in f"' + dn(2) + '>hootbu</div></div>' +
+      '<div><div class="n-lab">Password</div><div class="n-in"' + dn(2) + '>Enter your password<span class="eye">' + I.eye + '</span></div></div></div>' +
+      '<div class="sp"></div><div class="n-cta"' + dn(2) + '>Sign In</div></div>';
+  }
+
+  function nowSideHead(conv) {
+    return '<div class="o-shead"><span class="circ glass"' + dn(5) + '>' + I.fwd + '</span><span class="r"><span class="circ glass"' + dn(4) + '>' + I.refresh + '</span><span class="circ glass">' + I.fplus + '</span></span></div>' +
+      '<div class="o-big">Projects</div>' +
+      '<div class="o-segw"' + dn(4) + '><span class="o-seg' + (conv ? '' : ' on') + '">' + I.folder + 'Projects</span><span class="o-seg' + (conv ? ' on' : '') + '">' + I.msg + 'Conversations</span>' +
+      '<span class="o-segi">' + I.pulse + '<span class="o-badge">1</span></span><span class="o-segi">' + I.arch + '</span></div>' +
+      '<div class="o-search">' + I.search + (conv ? 'Search in conversations...' : 'Search projects...') + '</div>';
+  }
+  function nowFoot() {
+    return '<div class="o-footc"' + dn(3) + '><div class="o-fbtn"><i>' + I.bug + '</i>Report Issue</div><div class="o-fbtn"><i>' + I.disc + '</i>Join Community</div><div class="o-fbtn"><i>' + I.gearS + '</i>Settings</div></div>';
+  }
+  function nowProjects() {
+    var rows = DATA.projects.map(function (p) {
+      var r = '<div class="o-prow"' + dn(4) + '>' + I.star + '<div class="t"><b' + (p.open ? ' style="font-weight:700"' : '') + '>' + p.n + '</b><span>' + p.c + ' session' + (p.c > 1 ? 's' : '') + '</span></div><span class="mut">' + I.more + '</span>' + (p.open ? I.chevD : I.chevR) + '</div>';
+      if (p.open) {
+        r += '<div class="o-newss"' + dn(5) + '>' + I.plusS + 'New Session</div>';
+        r += p.sessions.map(function (s) { return '<div class="o-srow sel"><span class="o-logo-s">' + I.claude(14) + '</span><div class="t"><b class="ell" style="font-weight:700">' + s.t + '</b></div>' + I.spin + I.pin + '<span class="mut">' + I.more + '</span></div>'; }).join("");
+      }
+      return r;
+    }).join("");
+    return '<div class="o-side">' + nowSideHead(false) + '<div>' + rows + '</div>' + nowFoot() + '</div><span class="edge"' + dn(5) + '>' + I.back + '</span>';
+  }
+  function nowConvos() {
+    var rows = DATA.convos.map(function (c) {
+      return '<div class="o-srow' + (c.sel ? ' sel' : '') + '"' + dn(6) + '><span class="o-logo-s">' + I.claude(14) + '</span><div class="t"><b class="ell">' + c.t + '</b><span>' + c.p + ' · ' + (c.run ? '' : c.a) + '</span></div>' + (c.run ? I.spin : '') + I.pin + '<span class="mut">' + I.more + '</span></div>';
+    }).join("");
+    return '<div class="o-side">' + nowSideHead(true) + '<div class="o-cap"><span>Recent conversations</span><span>' + DATA.total + '</span></div><div>' + rows + '</div>' + nowFoot() + '</div><span class="edge"' + dn(5) + '>' + I.back + '</span>';
+  }
+
+  function newSideHead(conv) {
+    return '<div class="n-top"' + dn(3) + '><h1>Projects</h1><span class="n-ib">' + I.fplus + '</span><span class="n-ib"' + dn(3) + '>' + I.gear + '</span></div>' +
+      '<div class="n-tabs"' + dn(4) + '><span class="n-tab' + (conv ? '' : ' on') + '">Projects</span><span class="n-tab' + (conv ? ' on' : '') + '">Conversations</span></div>' +
+      '<div class="n-search">' + I.search + (conv ? 'Search in conversations...' : 'Search projects...') + '</div>';
+  }
+  function newProjects() {
+    var rows = DATA.projects.map(function (p) {
+      var r = '<div class="n-row' + (p.open ? ' open' : '') + '"' + dn(4) + '><div class="t"><b>' + p.n + (p.fav ? I.starF : '') + '</b><span>' + p.c + ' session' + (p.c > 1 ? 's' : '') + '</span></div>' + (p.open ? '<span class="n-ib mut">' + I.more + '</span>' : I.chevR) + '</div>';
+      if (p.open) {
+        r += '<div class="n-sub">' + p.sessions.map(function (s) { return '<div class="n-srow"><span class="n-dot"></span><div class="t ell">' + s.t + '</div></div>'; }).join("") +
+          '<div class="n-srow n-add"' + dn(5) + '>' + I.plusS + 'New Session</div></div>';
+      }
+      return r;
+    }).join("");
+    return '<div class="n-side">' + newSideHead(false) + '<div class="n-list">' + rows + '</div></div>';
+  }
+  function newConvos() {
+    var rows = DATA.convos.map(function (c) {
+      return '<div class="n-crow' + (c.sel ? ' sel' : '') + '"' + dn(6) + '><div class="t"><b class="ell">' + c.t + '</b><span>' + (c.run ? '<span class="n-dot"></span>' : '') + c.p + (c.run ? '' : ' · ' + c.a) + '</span></div></div>';
+    }).join("");
+    return '<div class="n-side">' + newSideHead(true) + '<div class="n-sec">Recent conversations</div><div class="n-list" style="padding-top:0">' + rows + '</div></div>';
+  }
+
+  function nowChat() {
+    var c = DATA.chat;
+    var meta = '<div class="o-meta"' + dn(8) + '><span>' + I.copy + 'MD ' + I.chevD + '</span><span>Opus</span></div>';
+    var h = '<header class="o-chead"' + dn(7) + '><span class="circ glass">' + I.back + '</span><div class="o-ct"><b class="ell">' + c.title + '</b><span>' + c.project + '</span></div><span class="circ glass">' + I.more + '</span></header>';
+    var m = '<div class="o-msgs"><div class="o-ghost"' + dn(7) + '>' + c.prev + '</div>' + meta +
+      '<div class="o-ub"' + dn(8) + '>' + c.user1 + '<span class="dl">' + I.dl + '</span></div>' +
+      '<div class="o-tool"' + dn(8) + '>' + I.chevR + '<span style="color:#22c55e">$</span><b style="font-weight:500">' + c.tool.n + '</b><span class="x">x' + c.tool.x + '</span><span class="mut">/</span><span class="ell mut" style="font-family:var(--mono);font-size:13px">' + c.tool.cmd + '</span></div>' +
+      '<div class="o-at">' + c.a1 + '</div>' + meta +
+      '<div class="o-ub"' + dn(8) + '>' + c.user2 + '</div>' +
+      '<div class="o-at">' + c.a2 + '</div>' +
+      '<div class="o-run"' + dn(8) + '><i></i>Running in the Claude CLI...<span class="mut">' + c.run + '</span></div></div>';
+    var f = '<div class="o-foot2"><div class="o-perm glass"' + dn(9) + '><div class="tt">Permission required<span>Tool: <code>' + c.perm.tool + '</code></span></div><div class="v">View tool input</div>' +
+      '<div class="acts"><span class="o-pill neu">Deny</span><span class="o-pill pri">Allow once</span></div><div class="o-link">Allow &amp; remember</div></div>' +
+      '<div class="o-bar"' + dn(9) + '><span class="circ glass">' + I.plus + '</span><div class="o-cap2 glass">Write a message<span class="o-stop"><i></i></span></div></div></div>';
+    return h + m + f + '<span class="edge" style="top:420px"' + dn(5) + '>' + I.back + '</span>';
+  }
+  function newChat() {
+    var c = DATA.chat;
+    var h = '<header class="n-chead"' + dn(7) + '><span class="n-ib">' + I.arrowL + '</span><div class="n-ct"><b class="ell">' + c.title + '</b><span>' + c.project + '</span></div><span class="n-ib">' + I.moreV + '</span></header>';
+    var m = '<div class="n-msgs"><div class="n-at">' + '<p>' + c.prev + '</p></div>' +
+      '<div class="n-ub"' + dn(8) + '>' + c.user1 + '</div>' +
+      '<div class="n-tool"' + dn(8) + '><b>' + c.tool.n + '</b><span>×' + c.tool.x + '</span><code class="ell">' + c.tool.cmd + '</code></div>' +
+      '<div class="n-at">' + c.a1 + '</div>' +
+      '<div class="n-ub"' + dn(8) + '>' + c.user2 + '</div>' +
+      '<div class="n-at">' + c.a2 + '</div>' +
+      '<div class="n-run"' + dn(8) + '><span class="n-dot"></span>Running · ' + c.run + '</div></div>';
+    var f = '<div class="n-foot"><div class="n-perm"' + dn(9) + '><h3>Permission required</h3><div class="cmd">' + c.perm.cmd + '</div>' +
+      '<div class="acts"><span class="n-pill neu">Deny</span><span class="n-pill pri">Allow once</span></div><div class="n-link">Allow &amp; remember</div></div>' +
+      '<div class="n-cap"' + dn(9) + '><span class="n-ib">' + I.plus + '</span><span class="ph">Write a message</span><span class="n-send"><i></i></span></div></div>';
+    return h + m + f;
+  }
+
+  var PAGES = {
+    login: [nowLogin, newLogin], projects: [nowProjects, newProjects],
+    convos: [nowConvos, newConvos], chat: [nowChat, newChat]
+  };
+  var screen = "login";
+  function page(proposed) { return '<div class="' + (proposed ? "n" : "") + '" style="display:contents">' + PAGES[screen][proposed ? 1 : 0]() + '</div>'; }
+
+  var INTRO = "Solda telefondaki uygulamanın şu anki hâli, sağda öneri. Üstten ekran seçilir, bir maddeye tıklayınca ilgili ekran açılır. Yön: Claude ve ChatGPT uygulamalarındaki gibi sade, tek renkli ve sakin bir arayüz. Ana butonlar açık renkli, vurgu rengi olarak yalnız Claude turuncusu, düzen Android'e uygun.";
+  var NOTES = [
+    { s: "login", h: "Giriş: kart ve süsler kalktı", b: "Kartın içindeki kart, arkadaki renkli bulanık daireler, noktalı zemin, alt bilgi satırı ve GitHub linki kalktı. Alt bilgi satırı (\"Enter your credentials…\") açıklamanın tekrarıydı. Başlık serif <span class=\"m\">30</span> → sans <span class=\"m\">32</span>, sola hizalı. Kenar boşluğu <span class=\"m\">48</span> → <span class=\"m\">24</span>.", top: true },
+    { s: "login", h: "Giriş: büyük alanlar, buton altta", b: "Alanlar <span class=\"m\">46</span> → <span class=\"m\">54</span>, içlerindeki kişi ve kilit ikonları kalktı, etiket zaten var. Sign In <span class=\"m\">44</span> → <span class=\"m\">54</span>, ekranın altında, başparmağın yetiştiği yerde. Mavi yerine açık renkli dolgu." },
+    { s: "projects", h: "Alttaki 3 büyük kart kalktı", b: "Report Issue, Join Community ve Settings listenin altında <span class=\"m\">156</span> yer kaplıyordu. Ayarlar başlıktaki dişliye taşındı, diğer ikisi Ayarlar'ın içine. Yenile butonu da kalktı, liste zaten canlı güncelleniyor.", w: "Yenile butonu kalkarsa elle yenileme Ayarlar menüsüne taşınmalı. İstersen başlıkta bırakırım." },
+    { s: "projects", h: "Satırlar sadeleşti", b: "Her satırda yıldız, ⋯ ve ok vardı, 6 projede toplam 18 ikon. Artık sadece ok. Yıldız yalnızca favori projede, adın yanında küçük olarak. ⋯ yalnızca açık projede. Sekmelerin yanındaki aktivite ve arşiv ikonları ⋯ menüsüne taşındı, sekmeler alt çizgili oldu. Satır <span class=\"m\">64</span> → <span class=\"m\">68</span>." },
+    { s: "projects", h: "Dev mavi buton ve kenar sekmesi kalktı", b: "\"New Session\" <span class=\"m\">44</span> boyunda mavi bir butondu, artık açık projenin oturum kartında turuncu + satırı. Ekranın sağ kenarındaki yüzen \"‹\" sekmesi her ekranda içeriğin üstüne biniyordu, kalktı. Sol üstteki \"›\" kapatma butonu da kalktı, listeye Android'in geri hareketiyle dönülecek. Bunu şu an uygulama desteklemiyor, uygularken ekleyeceğim." },
+    { s: "convos", h: "Sohbet satırlarında tekrar kalktı", b: "Her satırda aynı Claude logosu kutu içinde, bir iğne ve ⋯ vardı. Hepsi kalktı, satırda başlık ve \"proje · süre\" kaldı. Başlık <span class=\"m\">15</span> → <span class=\"m\">16</span>, satır <span class=\"m\">60</span> → <span class=\"m\">72</span>. Çalışan oturum dönen simge yerine turuncu nokta ile gösteriliyor. İğneleme ve silme basılı tutunca açılan menüye taşınacak." },
+    { s: "chat", h: "Chat başlığı yazının üstüne binmiyor", b: "Şu an başlık saydam geçişli, kaydırınca mesajların üstüne biniyor (telefonda \"ClaudeDashboard\" yazısı metnin üstünde görünüyordu). Önerilende yarı saydam ve bulanık zeminli, altında ince çizgi var. Android düzeni: geri oku solda, başlık sola hizalı, menü dikey ⋮. Yuvarlak cam butonlar kalktı.", top: true },
+    { s: "chat", h: "Mesajlardaki gürültü kalktı", b: "Her cevabın altındaki \"MD ⌄ … Opus\" satırı, balonun üstüne binen indirme ikonu ve büyük \"Running in the Claude CLI…\" kutusu kalktı. Kullanıcı balonu maviden nötr griye döndü. Araç satırı yeşil çizgili terminal görünümünden tek satırlık sade bir hapa döndü. Çalışma durumu tek satır: turuncu nokta ve süre.", w: "Önceki turda seçtiğimiz mavi balon (#2563eb) burada griye dönüyor. Tüm uygulamada mavi yalnızca logoda kalıyor." },
+    { s: "chat", h: "İzin kartı ve mesaj kutusu", b: "Yazı kutusu ve + butonu tek kapsülde birleşti (<span class=\"m\">56</span>). Durdur ve gönder butonu açık renkli bir daire (<span class=\"m\">44</span>). İzin kartı saydam cam yerine opak, arkadaki mesajlar kartın içinden görünmüyor. \"View tool input\" yerine komutun kendisi görünüyor. \"Allow once\" maviden açık renge döndü, butonlar <span class=\"m\">44</span> → <span class=\"m\">48</span>." }
+  ];
+  var KEEP = "tüm metinler (uygulamanın İngilizce i18n metinleri), proje ve oturum adları, ekranların sırası ve akışı, koyu tema renkleri (background, foreground, muted), logo.";
+
+  var root = document.documentElement;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var scale = 1, active = 0;
+  root.style.setProperty("--w", W + "px");
+  root.style.setProperty("--h", H + "px");
+
+  var SB = '<div class="sb" aria-hidden="true"><span class="t">10:06</span><span class="cam"></span><span class="r">89%</span></div><div class="hi"></div>';
+  var devices = [{ el: document.getElementById("dev-now"), p: false }, { el: document.getElementById("dev-new"), p: true }];
+  function render() {
+    devices.forEach(function (d) {
+      d.el.innerHTML = '<div class="scroller"><div class="content">' + page(d.p) + "</div></div>" + SB;
+      d.scroller = d.el.querySelector(".scroller");
+      d.content = d.el.querySelector(".content");
+    });
+    scrEl.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-s") === screen)); });
+  }
+
+  var scrEl = document.getElementById("scr");
+  scrEl.innerHTML = SCREENS.map(function (s) { return '<button type="button" data-s="' + s.k + '" aria-pressed="false">' + s.l + '</button>'; }).join("");
+  scrEl.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    screen = b.getAttribute("data-s");
+    if (active && NOTES[active - 1].s !== screen) activate(active);
+    render();
+    devices.forEach(function (d) { rings(d, true); });
+  });
+
+  var notesEl = document.getElementById("notes");
+  var lastS = "";
+  notesEl.innerHTML = '<p class="notes-intro">' + INTRO + "</p>" +
+    NOTES.map(function (n, i) {
+      var g = n.s !== lastS ? '<div class="grp">' + SCREENS.filter(function (s) { return s.k === n.s; })[0].l + '</div>' : "";
+      lastS = n.s;
+      return g + '<button type="button" class="note" data-k="' + (i + 1) + '" aria-pressed="false"><span class="num">' + (i + 1) + "</span><span>" +
+        '<span class="h">' + n.h + '</span><span class="b">' + n.b + "</span>" + (n.w ? '<span class="w">' + n.w + "</span>" : "") + "</span></button>";
+    }).join("") +
+    '<div class="keep"><b>Değişmeyenler:</b> ' + KEEP + "</div>";
+  document.getElementById("kmax").textContent = NOTES.length;
+  notesEl.addEventListener("click", function (e) {
+    var b = e.target.closest(".note");
+    if (b) activate(+b.getAttribute("data-k"));
+  });
+
+  function activate(k) {
+    active = active === k ? 0 : k;
+    notesEl.querySelectorAll(".note").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-k") === active)); });
+    if (active && NOTES[active - 1].s !== screen) { screen = NOTES[active - 1].s; render(); }
+    devices.forEach(function (d) { rings(d, true); });
+    var btn = active && notesEl.querySelector('.note[data-k="' + active + '"]');
+    if (btn) btn.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+  }
+
+  function rings(d, scroll) {
+    d.content.querySelectorAll(".ring").forEach(function (r) { r.remove(); });
+    if (!active) return;
+    var cr = d.content.getBoundingClientRect(), minTop = Infinity;
+    d.content.querySelectorAll('[data-n~="' + active + '"]').forEach(function (el, i) {
+      var r = el.getBoundingClientRect(), top = (r.top - cr.top) / scale, left = (r.left - cr.left) / scale;
+      minTop = Math.min(minTop, top);
+      var ring = document.createElement("div");
+      ring.className = "ring";
+      ring.style.cssText = "top:" + (top - 5) + "px;left:" + (left - 5) + "px;width:" + (r.width / scale + 10) + "px;height:" + (r.height / scale + 10) + "px";
+      if (!i) ring.innerHTML = "<i>" + active + "</i>";
+      d.content.appendChild(ring);
+    });
+    if (scroll && minTop < Infinity) d.scroller.scrollTo({ top: NOTES[active - 1].top ? 0 : Math.max(0, minTop - 150), behavior: reduce ? "auto" : "smooth" });
+  }
+
+  function fit() {
+    var phones = document.querySelector(".phones");
+    scale = Math.min(1, (phones.clientHeight - 30) / H, (phones.clientWidth - 40) / 2 / W);
+    root.style.setProperty("--s", scale.toFixed(4));
+    devices.forEach(function (d) { rings(d, false); });
+  }
+
+  function setTheme(t) {
+    root.setAttribute("data-theme", t);
+    document.querySelectorAll("[data-theme-btn]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-theme-btn") === t)); });
+  }
+  document.querySelectorAll("[data-theme-btn]").forEach(function (b) {
+    b.addEventListener("click", function () { setTheme(b.getAttribute("data-theme-btn")); });
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "t" || e.key === "T") setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    else if (e.key === "Escape" && active) activate(active);
+    else if (/^[1-9]$/.test(e.key) && +e.key <= NOTES.length) activate(+e.key);
+  });
+
+  render();
+  window.addEventListener("resize", fit);
+  fit();
+  document.fonts.ready.then(fit);
+})();
+</script>
+</body>
+</html>

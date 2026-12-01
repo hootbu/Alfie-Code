@@ -1,0 +1,19 @@
+{
+  "appId": "com.hootbu.claudedashboard",
+  "appName": "Claude",
+  "webDir": "www",
+  "server": {
+    "url": "https://your-mac.your-tailnet.ts.net/",
+    "cleartext": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_notify",
+      "iconColor": "#D97757"
+    }
+  },
+  "backgroundColor": "#141414",
+  "android": {
+    "backgroundColor": "#141414"
+  }
+}

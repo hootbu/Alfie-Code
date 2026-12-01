@@ -1,0 +1,12 @@
+{
+  "name": "claude-dashboard-mobile",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/app": "^6.0.3",
+    "@capacitor/cli": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "@capacitor/local-notifications": "^6.1.3"
+  }
+}
