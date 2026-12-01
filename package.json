@@ -1,9 +1,9 @@
 {
-  "name": "@cloudcli-ai/cloudcli",
+  "name": "alfie-code",
   "version": "1.37.11",
   "productName": "CloudCLI",
   "desktopName": "ai.cloudcli.desktop.desktop",
-  "description": "A web-based UI for Claude Code CLI",
+  "description": "Claude Code sessions on your phone, in Turkish. Based on CloudCLI UI.",
   "type": "module",
   "main": "dist-server/server/index.js",
   "bin": {
@@ -19,13 +19,12 @@
     "scripts/",
     "README.md"
   ],
-  "homepage": "https://cloudcli.ai",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/siteboon/claudecodeui.git"
+    "url": "git+https://github.com/hootbu/Alfie-Code.git"
   },
   "bugs": {
-    "url": "https://github.com/siteboon/claudecodeui/issues"
+    "url": "https://github.com/hootbu/Alfie-Code/issues"
   },
   "scripts": {
     "dev": "concurrently --kill-others \"npm run server:dev\" \"npm run client\"",
@@ -58,7 +57,6 @@
     "lint:client": "oxlint src/",
     "lint:fix": "oxlint src/ server/ --fix",
     "start": "npm run build && npm run server",
-    "release": "./release.sh",
     "prepublishOnly": "npm run build",
     "postinstall": "node scripts/fix-node-pty.js",
     "prepare": "husky",
@@ -166,7 +164,7 @@
     "ui",
     "mobile IDE"
   ],
-  "author": "CloudCLI UI Contributors",
+  "author": "Emir Yorgun, CloudCLI UI Contributors",
   "license": "AGPL-3.0-or-later",
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "^0.3.311",
@@ -238,7 +236,6 @@
   "devDependencies": {
     "@commitlint/cli": "^20.5.0",
     "@commitlint/config-conventional": "^20.5.0",
-    "@release-it/conventional-changelog": "^10.0.5",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/react": "^16.3.2",
     "@types/better-sqlite3": "^7.6.13",
@@ -271,7 +268,6 @@
     "oxlint": "^1.79.0",
     "oxlint-tsgolint": "^7.0.2001",
     "postcss": "^8.4.32",
-    "release-it": "^19.0.5",
     "sharp": "^0.34.2",
     "tailwindcss": "^3.4.0",
     "tsc-alias": "^1.8.16",
