@@ -185,6 +185,21 @@ const useWebSocketProviderState = (): WebSocketContextType => {
     };
   }, [connect, isAuthLoading, user]); // reconnect after authentication or token refresh
 
+  useEffect(() => {
+    const reconnectOnResume = () => {
+      if (document.visibilityState !== 'visible' || unmountedRef.current) return;
+      const socket = wsRef.current;
+      if (socket && (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING)) return;
+      if (reconnectTimeoutRef.current) {
+        clearTimeout(reconnectTimeoutRef.current);
+        reconnectTimeoutRef.current = null;
+      }
+      connect();
+    };
+    document.addEventListener('visibilitychange', reconnectOnResume);
+    return () => document.removeEventListener('visibilitychange', reconnectOnResume);
+  }, [connect]);
+
   const sendMessage = useCallback((message: unknown) => {
     const socket = wsRef.current;
     if (socket && socket.readyState === WebSocket.OPEN) {

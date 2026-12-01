@@ -16,15 +16,25 @@ export default function WorkspaceConnectionStatus() {
   // Names the chat connection, since the Shell tab shows its own socket's state.
   const description = t('status.chatConnectionLost');
   const [isLongDisconnect, setIsLongDisconnect] = useState(false);
+  const [resumedAt, setResumedAt] = useState(0);
+
+  useEffect(() => {
+    const markResume = () => {
+      if (document.visibilityState === 'visible') setResumedAt(Date.now());
+    };
+    document.addEventListener('visibilitychange', markResume);
+    return () => document.removeEventListener('visibilitychange', markResume);
+  }, []);
 
   useEffect(() => {
     if (!isDisconnected) {
       setIsLongDisconnect(false);
       return;
     }
-    const timer = window.setTimeout(() => setIsLongDisconnect(true), 2000);
+    const graceMs = Math.max(2000, resumedAt + 8000 - Date.now());
+    const timer = window.setTimeout(() => setIsLongDisconnect(true), graceMs);
     return () => window.clearTimeout(timer);
-  }, [isDisconnected]);
+  }, [isDisconnected, resumedAt]);
 
   return (
     <>
