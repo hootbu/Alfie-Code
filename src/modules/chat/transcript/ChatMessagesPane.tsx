@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { memo, useCallback, useMemo } from 'react';
+import { memo, useCallback, useEffect, useMemo, useState } from 'react';
+import { Check } from 'lucide-react';
 import type { Dispatch, RefObject, SetStateAction } from 'react';
 
 import type { BackgroundTaskSummary,
@@ -19,6 +20,9 @@ import ToolGroupContainer from '@/modules/chat/transcript/ToolGroupContainer';
 import LoadAllMessagesOverlay from '@/modules/chat/transcript/LoadAllMessagesOverlay';
 import ChatExportMenu from '@/modules/chat/transcript/ChatExportMenu';
 import { BackgroundTasksStrip } from '@/modules/chat/transcript/BackgroundTasksStrip';
+import ShareSelectionBars from '@/modules/chat/share/ShareSelectionBars';
+import ShareSheet from '@/modules/chat/share/ShareSheet';
+import { cn } from '@/shared/utils';
 
 /**
  * How many of the newest rows mount with real content on the first commit,
@@ -92,6 +96,12 @@ type ChatMessagesPaneProps = {
  */
 const getGroupedMessageKey = (message: ChatMessage): string =>
   getIntrinsicMessageKey(message) ?? 'message-generated';
+
+const isShareableMessage = (message: ChatMessage): boolean =>
+  (message.type === 'user' || (message.type === 'assistant' && !message.isToolUse && !message.isThinking))
+  && typeof message.content === 'string'
+  && message.content.trim().length > 0;
+
 
 /**
  * Rendered by chat's ChatInterface as the scrolling transcript: the message
@@ -183,6 +193,52 @@ function ChatMessagesPane({
     (message: ChatMessage) =>
       messageKeyMap.get(message) ?? getIntrinsicMessageKey(message) ?? 'message-generated',
     [messageKeyMap],
+  );
+
+  const [shareSelection, setShareSelection] = useState<Set<ChatMessage> | null>(null);
+  const [isShareSheetOpen, setIsShareSheetOpen] = useState(false);
+  const isSelecting = shareSelection !== null;
+
+  useEffect(() => {
+    setShareSelection(null);
+    setIsShareSheetOpen(false);
+  }, [currentSessionId]);
+
+  useEffect(() => {
+    const startSelection = () => setShareSelection((previous) => previous ?? new Set());
+    window.addEventListener('chat-share-start', startSelection);
+    return () => window.removeEventListener('chat-share-start', startSelection);
+  }, []);
+
+  useEffect(() => {
+    if (!isSelecting) return;
+    const handleMobileBack = (event: Event) => {
+      event.preventDefault();
+      if (isShareSheetOpen) {
+        setIsShareSheetOpen(false);
+        return;
+      }
+      setShareSelection(null);
+    };
+    window.addEventListener('mobile-back', handleMobileBack);
+    return () => window.removeEventListener('mobile-back', handleMobileBack);
+  }, [isSelecting, isShareSheetOpen]);
+
+  const toggleShareMessage = useCallback((message: ChatMessage) => {
+    setShareSelection((previous) => {
+      const next = new Set(previous ?? []);
+      if (next.has(message)) {
+        next.delete(message);
+      } else {
+        next.add(message);
+      }
+      return next;
+    });
+  }, []);
+
+  const selectedShareMessages = useMemo(
+    () => (shareSelection ? visibleMessages.filter((message) => shareSelection.has(message)) : []),
+    [shareSelection, visibleMessages],
   );
 
   return (
@@ -333,6 +389,8 @@ function ChatMessagesPane({
 
               const messagePrevMessage = prevMessage;
               prevMessage = item;
+              const isShareable = isShareableMessage(item);
+              const isShareSelected = Boolean(shareSelection?.has(item));
 
               return (
                 <LazyMessageRow
@@ -344,20 +402,46 @@ function ChatMessagesPane({
                   // its question row starts, so the list's gap goes.
                   className={item.sideQuestion && item.type === 'assistant' ? '!mt-0' : undefined}
                 >
-                  <MessageComponent
-                    message={item}
-                    prevMessage={messagePrevMessage}
-                    createDiff={createDiff}
-                    onFileOpen={onFileOpen}
-                    onShowSettings={onShowSettings}
-                    onGrantToolPermission={onGrantToolPermission}
-                    showRawParameters={showRawParameters}
-                    showThinking={showThinking}
-                    selectedProject={selectedProject}
-                    provider={provider}
-                    onEditMessage={onEditMessage}
-                    onForkFromMessage={onForkFromMessage}
-                  />
+                  <div
+                    className={cn(
+                      isShareable && isSelecting && 'flex items-start gap-2 rounded-[18px] py-1.5 pl-1.5 select-none',
+                      isShareSelected && 'bg-[#d97757]/10',
+                      !isShareable && isSelecting && 'opacity-40',
+                    )}
+                    onClickCapture={isSelecting && isShareable ? (event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      toggleShareMessage(item);
+                    } : undefined}
+                  >
+                    {isShareable && isSelecting && (
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          'mt-2 flex h-[22px] w-[22px] flex-shrink-0 items-center justify-center rounded-full border-2',
+                          isShareSelected ? 'border-[#d97757] bg-[#d97757] text-[#141414]' : 'border-muted-foreground',
+                        )}
+                      >
+                        {isShareSelected && <Check className="h-3 w-3" strokeWidth={3.2} />}
+                      </span>
+                    )}
+                    <div className={cn(isShareable && isSelecting && 'pointer-events-none min-w-0 flex-1')}>
+                      <MessageComponent
+                        message={item}
+                        prevMessage={messagePrevMessage}
+                        createDiff={createDiff}
+                        onFileOpen={onFileOpen}
+                        onShowSettings={onShowSettings}
+                        onGrantToolPermission={onGrantToolPermission}
+                        showRawParameters={showRawParameters}
+                        showThinking={showThinking}
+                        selectedProject={selectedProject}
+                        provider={provider}
+                        onEditMessage={onEditMessage}
+                        onForkFromMessage={onForkFromMessage}
+                      />
+                    </div>
+                  </div>
                 </LazyMessageRow>
               );
             });
@@ -365,6 +449,22 @@ function ChatMessagesPane({
         </>
       )}
       </div>
+      {isSelecting && (
+        <ShareSelectionBars
+          selectedCount={selectedShareMessages.length}
+          onCancel={() => setShareSelection(null)}
+          onSelectAll={() => setShareSelection(new Set(visibleMessages.filter(isShareableMessage)))}
+          onShare={() => setIsShareSheetOpen(true)}
+        />
+      )}
+      {isSelecting && isShareSheetOpen && (
+        <ShareSheet
+          messages={selectedShareMessages}
+          projectName={selectedProject?.displayName ?? ''}
+          sessionName={selectedSession?.summary || selectedSession?.title || ''}
+          onClose={() => setIsShareSheetOpen(false)}
+        />
+      )}
     </div>
   );
 }
