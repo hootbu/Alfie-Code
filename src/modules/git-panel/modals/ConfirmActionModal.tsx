@@ -114,21 +114,21 @@ export default function ConfirmActionModal({ action, onCancel, onConfirm }: Conf
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={handleCancel} />
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 max-md:items-end max-md:p-0">
+      <div className="fixed inset-0 bg-black/60 backdrop-blur-sm max-md:backdrop-blur-none" onClick={handleCancel} />
       {/*
         Capped to the viewport with only the message scrolling, so a long body
         (a multi-paragraph commit message, a long file list) can never push the
         Cancel/Confirm buttons off screen.
       */}
       <div
-        className="relative flex max-h-[calc(100dvh-2rem)] w-full max-w-md flex-col overflow-hidden rounded-xl border border-border bg-card shadow-2xl"
+        className="relative flex max-h-[calc(100dvh-2rem)] w-full max-w-md flex-col overflow-hidden rounded-xl border border-border bg-card shadow-2xl max-md:max-h-[90dvh] max-md:max-w-none max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:bg-background max-md:pb-[env(safe-area-inset-bottom)] max-md:shadow-none"
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
       >
-        <div className="flex shrink-0 items-center px-6 pt-6">
-          <div className={`mr-3 rounded-full p-2 ${CONFIRMATION_ICON_CONTAINER_CLASSES[action.type]}`}>
+        <div className="flex shrink-0 items-center px-6 pt-6 max-md:px-5">
+          <div className={`mr-3 rounded-full p-2 max-md:hidden ${CONFIRMATION_ICON_CONTAINER_CLASSES[action.type]}`}>
             {renderConfirmActionIcon(action.type)}
           </div>
           <h3 id={titleId} className="text-lg font-semibold text-foreground">
@@ -141,12 +141,12 @@ export default function ConfirmActionModal({ action, onCancel, onConfirm }: Conf
           message intact — collapsing them turned the body into one unreadable
           paragraph. `break-words` handles long paths and URLs.
         */}
-        <p className="scrollbar-thin my-4 min-h-0 flex-1 overflow-y-auto overscroll-contain whitespace-pre-wrap break-words px-6 text-sm text-muted-foreground">
+        <p className="scrollbar-thin my-4 min-h-0 flex-1 overflow-y-auto overscroll-contain whitespace-pre-wrap break-words px-6 text-sm text-muted-foreground max-md:px-5 max-md:text-[15px]">
           {action.message}
         </p>
 
         {action.alternateConfirmation && (
-          <label className="mx-6 mb-5 flex cursor-pointer items-start gap-3 rounded-lg border border-destructive/30 bg-destructive/5 p-3 transition-colors hover:bg-destructive/10">
+          <label className="mx-6 mb-5 flex cursor-pointer items-start gap-3 rounded-lg border border-destructive/30 bg-destructive/5 p-3 transition-colors hover:bg-destructive/10 max-md:mx-5 max-md:rounded-2xl max-md:p-4">
             <input
               type="checkbox"
               checked={useAlternateConfirmation}
@@ -165,16 +165,16 @@ export default function ConfirmActionModal({ action, onCancel, onConfirm }: Conf
           </label>
         )}
 
-        <div className="flex shrink-0 justify-end space-x-3 px-6 pb-6">
+        <div className="flex shrink-0 justify-end space-x-3 px-6 pb-6 max-md:px-5 max-md:pb-4 max-md:grid max-md:grid-cols-2 max-md:gap-3 max-md:space-x-0">
           <button
             onClick={handleCancel}
-            className="rounded-lg px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+            className="rounded-lg px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground max-md:h-11 max-md:rounded-full max-md:bg-muted max-md:text-[15px] max-md:font-semibold max-md:text-foreground max-md:hover:bg-muted"
           >
             {t('git:confirm.cancel')}
           </button>
           <button
             onClick={handleConfirm}
-            className={`flex items-center space-x-2 rounded-lg px-4 py-2 text-sm text-white transition-colors ${CONFIRMATION_BUTTON_CLASSES[action.type]}`}
+            className={`flex items-center space-x-2 rounded-lg px-4 py-2 text-sm text-white transition-colors max-md:h-11 max-md:justify-center max-md:gap-2 max-md:space-x-0 max-md:rounded-full max-md:!bg-foreground max-md:text-[15px] max-md:font-semibold max-md:!text-background ${CONFIRMATION_BUTTON_CLASSES[action.type]}`}
           >
             {renderConfirmActionIcon(action.type)}
             <span>

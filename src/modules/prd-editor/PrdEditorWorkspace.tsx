@@ -61,13 +61,14 @@ export default function PrdEditorWorkspace({
         className={cn(
           'bg-white dark:bg-gray-900 shadow-2xl flex flex-col',
           'w-full h-full md:rounded-lg md:shadow-2xl',
+          'max-md:bg-background max-md:pt-[env(safe-area-inset-top)] max-md:shadow-none dark:max-md:bg-background',
           isFullscreen
             ? 'md:w-full md:h-full md:rounded-none'
             : 'md:w-full md:max-w-6xl md:h-[85vh] md:max-h-[85vh]',
         )}
       >
         {loadError && (
-          <div className="border-b border-yellow-200 bg-yellow-50 px-4 py-3 text-sm text-yellow-800 dark:border-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-200">
+          <div className="border-b border-yellow-200 bg-yellow-50 px-4 py-3 text-sm text-yellow-800 dark:border-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-200 max-md:order-1 max-md:border-0 max-md:bg-card max-md:text-[13px] max-md:text-foreground dark:max-md:bg-card dark:max-md:text-foreground">
             {loadError}
           </div>
         )}
@@ -93,7 +94,7 @@ export default function PrdEditorWorkspace({
           onClose={onClose}
         />
 
-        <div className="flex-1 overflow-hidden">
+        <div className="flex-1 overflow-hidden max-md:order-2">
           <PrdEditorBody
             content={content}
             onContentChange={onContentChange}

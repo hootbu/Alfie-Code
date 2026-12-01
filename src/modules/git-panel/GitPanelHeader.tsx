@@ -1,8 +1,9 @@
-import { AlertCircle, Check, ChevronDown, Download, GitBranch, Plus, RefreshCw, RotateCcw, Search, Upload, X } from 'lucide-react';
+import { AlertCircle, Check, ChevronDown, Download, GitBranch, MoreHorizontal, Plus, RefreshCw, RotateCcw, Search, Upload, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { ConfirmationRequest, GitRemoteStatus } from '@/shared/types';
+import { ActionMenu } from '@/shared/ui';
 import NewBranchModal from '@/modules/git-panel/modals/NewBranchModal';
 
 type GitPanelHeaderProps = {
@@ -139,25 +140,25 @@ export default function GitPanelHeader({
   return (
     <>
       {/* Branch row + action buttons */}
-      <div className={`flex items-center justify-between border-b border-border/60 ${isMobile ? 'px-3 py-2' : 'px-4 py-3'}`}>
+      <div className="flex items-center justify-between border-b border-border/60 max-md:gap-2 max-md:border-b-0 max-md:px-3 max-md:py-2 px-4 py-3">
         {/* Branch selector */}
-        <div className="relative" ref={dropdownRef}>
+        <div className="relative max-md:min-w-0" ref={dropdownRef}>
           <button
             onClick={() => setShowBranchDropdown((prev) => !prev)}
-            className={`flex items-center rounded-lg transition-colors hover:bg-accent ${isMobile ? 'space-x-1 px-2 py-1' : 'space-x-2 px-3 py-1.5'}`}
+            className="flex items-center space-x-2 rounded-lg px-3 py-1.5 transition-colors hover:bg-accent max-md:h-11 max-md:max-w-full max-md:gap-2 max-md:space-x-0 max-md:rounded-full max-md:bg-card max-md:px-4 max-md:hover:bg-card max-md:active:bg-foreground/10"
           >
-            <GitBranch className={`text-muted-foreground ${isMobile ? 'h-3 w-3' : 'h-4 w-4'}`} />
-            <span className="flex items-center gap-1">
-              <span className={`font-medium ${isMobile ? 'text-xs' : 'text-sm'}`}>{currentBranch}</span>
+            <GitBranch className="h-4 w-4 shrink-0 text-muted-foreground" />
+            <span className="flex items-center gap-1 max-md:min-w-0">
+              <span className="text-sm font-medium max-md:truncate max-md:text-[15px]">{currentBranch}</span>
               {remoteStatus?.hasRemote && (
-                <span className="flex items-center gap-0.5 text-xs">
+                <span className="flex items-center gap-0.5 text-xs max-md:shrink-0 max-md:text-[13px] max-md:text-muted-foreground">
                   {aheadCount > 0 && (
-                    <span className="text-green-600 dark:text-green-400" title={t('git:header.aheadTitle', { n: aheadCount })}>
+                    <span className="text-green-600 dark:text-green-400 max-md:!text-muted-foreground" title={t('git:header.aheadTitle', { n: aheadCount })}>
                       ↑{aheadCount}
                     </span>
                   )}
                   {behindCount > 0 && (
-                    <span className="text-primary" title={t('git:header.behindTitle', { n: behindCount })}>
+                    <span className="text-primary max-md:text-muted-foreground" title={t('git:header.behindTitle', { n: behindCount })}>
                       ↓{behindCount}
                     </span>
                   )}
@@ -167,32 +168,32 @@ export default function GitPanelHeader({
                 </span>
               )}
             </span>
-            <ChevronDown className={`h-3 w-3 text-muted-foreground transition-transform ${showBranchDropdown ? 'rotate-180' : ''}`} />
+            <ChevronDown className={`h-3 w-3 shrink-0 text-muted-foreground transition-transform max-md:h-4 max-md:w-4 ${showBranchDropdown ? 'rotate-180' : ''}`} />
           </button>
 
           {showBranchDropdown && (
-            <div className="absolute left-0 top-full z-50 mt-1 w-64 overflow-hidden rounded-xl border border-border bg-card shadow-lg">
-              <div className="flex items-center gap-2 border-b border-border px-3 py-2">
-                <Search className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+            <div className="absolute left-0 top-full z-50 mt-1 w-64 overflow-hidden rounded-xl border border-border bg-card shadow-lg max-md:mt-2 max-md:w-[calc(100vw-1.5rem)] max-md:rounded-[20px] max-md:border-foreground/[0.08]">
+              <div className="flex items-center gap-2 border-b border-border px-3 py-2 max-md:h-12 max-md:gap-3 max-md:border-foreground/[0.08] max-md:px-4 max-md:py-0">
+                <Search className="h-3.5 w-3.5 shrink-0 text-muted-foreground max-md:h-4 max-md:w-4" />
                 <input
                   ref={branchSearchInputRef}
                   type="text"
                   value={branchSearchQuery}
                   onChange={(event) => setBranchSearchQuery(event.target.value)}
                   placeholder={t('git:header.searchBranches')}
-                  className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+                  className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none max-md:text-base"
                 />
                 {branchSearchQuery && (
                   <button
                     onClick={() => setBranchSearchQuery('')}
-                    className="shrink-0 text-muted-foreground transition-colors hover:text-foreground"
+                    className="shrink-0 text-muted-foreground transition-colors hover:text-foreground max-md:-mr-2 max-md:flex max-md:h-11 max-md:w-11 max-md:items-center max-md:justify-center max-md:rounded-full max-md:active:bg-foreground/10"
                     title={t('git:header.clearSearch')}
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
                 )}
               </div>
-              <div className="max-h-64 overflow-y-auto py-1">
+              <div className="max-h-64 overflow-y-auto py-1 max-md:max-h-[50vh]">
                 {filteredBranches.length === 0 ? (
                   <div className="px-4 py-3 text-center text-sm text-muted-foreground">{t('git:header.noMatchingBranches')}</div>
                 ) : (
@@ -200,27 +201,27 @@ export default function GitPanelHeader({
                     <button
                       key={branch}
                       onClick={() => void handleSwitchBranch(branch)}
-                      className={`w-full px-4 py-2 text-left text-sm transition-colors hover:bg-accent ${
+                      className={`w-full px-4 py-2 text-left text-sm transition-colors hover:bg-accent max-md:min-h-[52px] max-md:text-[15px] max-md:active:bg-foreground/10 ${
                         branch === currentBranch ? 'bg-accent/50 text-foreground' : 'text-muted-foreground'
                       }`}
                     >
                       <span className="flex items-center space-x-2">
-                        {branch === currentBranch && <Check className="h-3 w-3 text-primary" />}
-                        <span className={branch === currentBranch ? 'font-medium' : ''}>{branch}</span>
+                        {branch === currentBranch && <Check className="h-3 w-3 shrink-0 text-primary max-md:h-4 max-md:w-4 max-md:text-foreground" />}
+                        <span className={`max-md:truncate ${branch === currentBranch ? 'font-medium' : ''}`}>{branch}</span>
                       </span>
                     </button>
                   ))
                 )}
               </div>
-              <div className="border-t border-border py-1">
+              <div className="border-t border-border py-1 max-md:border-foreground/[0.08]">
                 <button
                   onClick={() => {
                     setShowNewBranchModal(true);
                     setShowBranchDropdown(false);
                   }}
-                  className="flex w-full items-center space-x-2 px-4 py-2 text-left text-sm transition-colors hover:bg-accent"
+                  className="flex w-full items-center space-x-2 px-4 py-2 text-left text-sm transition-colors hover:bg-accent max-md:min-h-[52px] max-md:text-[15px] max-md:active:bg-foreground/10"
                 >
-                  <Plus className="h-3 w-3" />
+                  <Plus className="h-3 w-3 max-md:h-4 max-md:w-4" />
                   <span>{t('git:header.createNewBranch')}</span>
                 </button>
               </div>
@@ -229,17 +230,17 @@ export default function GitPanelHeader({
         </div>
 
         {/* Action buttons */}
-        <div className={`flex items-center ${isMobile ? 'gap-1' : 'gap-2'}`}>
+        <div className="flex shrink-0 items-center gap-2 max-md:gap-0">
           {remoteStatus?.hasRemote && (
             <>
               {!remoteStatus.hasUpstream ? (
                 <button
                   onClick={requestPublishConfirmation}
                   disabled={anyPending}
-                  className="flex items-center gap-1 rounded-lg bg-primary px-2.5 py-1 text-sm text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50"
+                  className="flex items-center gap-1 rounded-lg bg-primary px-2.5 py-1 text-sm text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50 max-md:h-11 max-md:w-11 max-md:justify-center max-md:rounded-full max-md:bg-transparent max-md:p-0 max-md:text-foreground max-md:hover:bg-transparent max-md:active:bg-foreground/10"
                   title={t('git:header.publishTitle', { branch: currentBranch, remote: remoteName })}
                 >
-                  <Upload className={`h-3 w-3 ${isPublishing ? 'animate-pulse' : ''}`} />
+                  <Upload className={`h-3 w-3 max-md:h-5 max-md:w-5 ${isPublishing ? 'animate-pulse' : ''}`} />
                   {!isMobile && <span>{isPublishing ? t('git:header.publishing') : t('git:header.publish')}</span>}
                 </button>
               ) : (
@@ -248,10 +249,10 @@ export default function GitPanelHeader({
                   <button
                     onClick={() => void onFetch()}
                     disabled={anyPending}
-                    className="flex items-center gap-1 rounded-lg bg-primary px-2.5 py-1 text-sm text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50"
+                    className="flex items-center gap-1 rounded-lg bg-primary px-2.5 py-1 text-sm text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50 max-md:h-11 max-md:w-11 max-md:justify-center max-md:rounded-full max-md:bg-transparent max-md:p-0 max-md:text-foreground max-md:hover:bg-transparent max-md:active:bg-foreground/10"
                     title={t('git:header.fetchTitle', { remote: remoteName })}
                   >
-                    <RefreshCw className={`h-3 w-3 ${isFetching ? 'animate-spin' : ''}`} />
+                    <RefreshCw className={`h-3 w-3 max-md:h-5 max-md:w-5 ${isFetching ? 'animate-spin' : ''}`} />
                     {!isMobile && <span>{isFetching ? t('git:header.fetching') : t('git:header.fetch')}</span>}
                   </button>
 
@@ -259,10 +260,10 @@ export default function GitPanelHeader({
                     <button
                       onClick={requestPullConfirmation}
                       disabled={anyPending}
-                      className="flex items-center gap-1 rounded-lg bg-green-600 px-2.5 py-1 text-sm text-white transition-colors hover:bg-green-700 disabled:opacity-50"
+                      className="flex items-center gap-1 rounded-lg bg-green-600 px-2.5 py-1 text-sm text-white transition-colors hover:bg-green-700 disabled:opacity-50 max-md:h-11 max-md:w-11 max-md:justify-center max-md:rounded-full max-md:bg-transparent max-md:p-0 max-md:text-foreground max-md:hover:bg-transparent max-md:active:bg-foreground/10"
                       title={t('git:header.pullTitle', { n: behindCount, remote: remoteName })}
                     >
-                      <Download className={`h-3 w-3 ${isPulling ? 'animate-pulse' : ''}`} />
+                      <Download className={`h-3 w-3 max-md:h-5 max-md:w-5 ${isPulling ? 'animate-pulse' : ''}`} />
                       {!isMobile && <span>{isPulling ? t('git:header.pulling') : t('git:header.pullCount', { n: behindCount })}</span>}
                     </button>
                   )}
@@ -271,10 +272,10 @@ export default function GitPanelHeader({
                     <button
                       onClick={requestPushConfirmation}
                       disabled={anyPending}
-                      className="flex items-center gap-1 rounded-lg bg-orange-600 px-2.5 py-1 text-sm text-white transition-colors hover:bg-orange-700 disabled:opacity-50"
+                      className="flex items-center gap-1 rounded-lg bg-orange-600 px-2.5 py-1 text-sm text-white transition-colors hover:bg-orange-700 disabled:opacity-50 max-md:h-11 max-md:w-11 max-md:justify-center max-md:rounded-full max-md:bg-transparent max-md:p-0 max-md:text-foreground max-md:hover:bg-transparent max-md:active:bg-foreground/10"
                       title={t('git:header.pushTitle', { n: aheadCount, remote: remoteName })}
                     >
-                      <Upload className={`h-3 w-3 ${isPushing ? 'animate-pulse' : ''}`} />
+                      <Upload className={`h-3 w-3 max-md:h-5 max-md:w-5 ${isPushing ? 'animate-pulse' : ''}`} />
                       {!isMobile && <span>{isPushing ? t('git:header.pushing') : t('git:header.pushCount', { n: aheadCount })}</span>}
                     </button>
                   )}
@@ -286,33 +287,59 @@ export default function GitPanelHeader({
           <button
             onClick={requestRevertLocalCommitConfirmation}
             disabled={isRevertingLocalCommit}
-            className={`rounded-lg transition-colors hover:bg-accent disabled:opacity-50 ${isMobile ? 'p-1' : 'p-1.5'}`}
+            className="rounded-lg p-1.5 transition-colors hover:bg-accent disabled:opacity-50 max-md:hidden"
             title={t('git:header.revertTitle')}
           >
             <RotateCcw
-              className={`text-muted-foreground ${isRevertingLocalCommit ? 'animate-pulse' : ''} ${isMobile ? 'h-3 w-3' : 'h-4 w-4'}`}
+              className={`h-4 w-4 text-muted-foreground ${isRevertingLocalCommit ? 'animate-pulse' : ''}`}
             />
           </button>
 
           <button
             onClick={onRefresh}
             disabled={isLoading}
-            className={`rounded-lg transition-colors hover:bg-accent ${isMobile ? 'p-1' : 'p-1.5'}`}
+            className="rounded-lg p-1.5 transition-colors hover:bg-accent max-md:hidden"
             title={t('git:header.refreshTitle')}
           >
-            <RefreshCw className={`text-muted-foreground ${isLoading ? 'animate-spin' : ''} ${isMobile ? 'h-3 w-3' : 'h-4 w-4'}`} />
+            <RefreshCw className={`h-4 w-4 text-muted-foreground ${isLoading ? 'animate-spin' : ''}`} />
           </button>
+
+          <ActionMenu
+            label={t('chat:input.moreOptions')}
+            icon={MoreHorizontal}
+            iconOnly
+            variant="ghost"
+            className="md:hidden"
+            triggerClassName="h-11 w-11 rounded-full p-0 text-foreground active:bg-foreground/10 [&_svg]:h-5 [&_svg]:w-5"
+            menuClassName="rounded-[20px] border-foreground/[0.08] shadow-none [&_[role=menuitem]]:min-h-[52px] [&_[role=menuitem]]:items-center [&_[role=menuitem]]:text-[15px]"
+            items={[
+              {
+                key: 'refresh',
+                label: t('git:header.refreshTitle'),
+                icon: RefreshCw,
+                disabled: isLoading,
+                onSelect: onRefresh,
+              },
+              {
+                key: 'revert',
+                label: t('git:header.revertTitle'),
+                icon: RotateCcw,
+                disabled: isRevertingLocalCommit,
+                onSelect: requestRevertLocalCommitConfirmation,
+              },
+            ]}
+          />
         </div>
       </div>
 
       {/* Inline error banner */}
       {operationError && (
-        <div className="flex items-start gap-2 border-b border-destructive/20 bg-destructive/10 px-4 py-2.5 text-sm text-destructive">
+        <div className="flex items-start gap-2 border-b border-destructive/20 bg-destructive/10 px-4 py-2.5 text-sm text-destructive max-md:mx-3 max-md:mb-2 max-md:items-center max-md:rounded-2xl max-md:border-0 max-md:py-1 max-md:pr-1 max-md:text-[13px]">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span className="flex-1 leading-snug">{operationError}</span>
           <button
             onClick={onClearError}
-            className="shrink-0 rounded p-0.5 hover:bg-destructive/20"
+            className="shrink-0 rounded p-0.5 hover:bg-destructive/20 max-md:flex max-md:h-11 max-md:w-11 max-md:items-center max-md:justify-center max-md:rounded-full max-md:p-0"
             aria-label={t('git:header.dismissError')}
           >
             <X className="h-3.5 w-3.5" />

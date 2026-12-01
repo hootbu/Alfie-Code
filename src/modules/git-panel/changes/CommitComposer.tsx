@@ -80,10 +80,10 @@ export default function CommitComposer({
       }`}
     >
       {isMobile && isCollapsed ? (
-        <div className="border-b border-border/60 px-4 py-2">
+        <div className="border-b border-border/60 px-4 py-2 max-md:border-b-0 max-md:px-3">
           <button
             onClick={() => setIsCollapsed(false)}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2 text-sm text-primary-foreground transition-colors hover:bg-primary/90"
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2 text-sm text-primary-foreground transition-colors hover:bg-primary/90 max-md:h-11 max-md:rounded-full max-md:bg-foreground max-md:font-semibold max-md:text-background max-md:hover:bg-foreground max-md:active:opacity-80 max-md:text-[15px]"
           >
             <GitCommit className="h-4 w-4" />
             <span>{t('git:composer.commitFiles', { count: selectedFileCount })}</span>
@@ -91,13 +91,13 @@ export default function CommitComposer({
           </button>
         </div>
       ) : (
-        <div className="border-b border-border/60 px-4 py-3">
+        <div className="border-b border-border/60 px-4 py-3 max-md:mx-3 max-md:mb-2 max-md:rounded-[20px] max-md:border-b-0 max-md:bg-card max-md:p-3">
           {isMobile && (
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-sm font-medium text-foreground">{t('git:composer.title')}</span>
+              <span className="text-sm font-medium text-foreground max-md:pl-1 max-md:text-[15px] max-md:font-semibold">{t('git:composer.title')}</span>
               <button
                 onClick={() => setIsCollapsed(true)}
-                className="rounded-lg p-1 transition-colors hover:bg-accent"
+                className="rounded-lg p-1 transition-colors hover:bg-accent max-md:-my-2 max-md:-mr-1 max-md:flex max-md:h-11 max-md:w-11 max-md:items-center max-md:justify-center max-md:rounded-full max-md:p-0 max-md:hover:bg-transparent max-md:active:bg-foreground/10"
               >
                 <ChevronDown className="h-4 w-4 rotate-180" />
               </button>
@@ -108,7 +108,7 @@ export default function CommitComposer({
             value={commitMessage}
             onChange={(event) => setCommitMessage(event.target.value)}
             placeholder={t('git:composer.placeholder')}
-            className="w-full resize-none rounded-xl border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary/30 focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="w-full resize-none rounded-xl border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary/30 focus:outline-none focus:ring-2 focus:ring-primary/20 max-md:rounded-2xl max-md:border-foreground/[0.08] max-md:px-4 max-md:py-3 max-md:text-base max-md:focus:border-foreground/20 max-md:focus:ring-0"
             rows={3}
             onKeyDown={(event) => {
               if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
@@ -118,16 +118,16 @@ export default function CommitComposer({
             }}
           />
 
-          <div className="mt-2 flex items-center justify-between">
-            <span className="text-sm text-muted-foreground">
+          <div className="mt-2 flex items-center justify-between max-md:mt-3 max-md:gap-3">
+            <span className="text-sm text-muted-foreground max-md:pl-1 max-md:text-[13px]">
               {t('git:composer.filesSelected', { count: selectedFileCount })}
             </span>
             <button
               onClick={requestCommitConfirmation}
               disabled={!commitMessage.trim() || selectedFileCount === 0 || isCommitting}
-              className="flex items-center space-x-1 rounded-lg bg-primary px-3 py-1.5 text-sm text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex items-center space-x-1 rounded-lg bg-primary px-3 py-1.5 text-sm text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50 max-md:h-11 max-md:rounded-full max-md:bg-foreground max-md:font-semibold max-md:text-background max-md:hover:bg-foreground max-md:active:opacity-80 max-md:gap-2 max-md:space-x-0 max-md:px-5 max-md:text-[15px]"
             >
-              <Check className="h-3 w-3" />
+              <Check className="h-3 w-3 max-md:h-4 max-md:w-4" />
               <span>{isCommitting ? t('git:composer.committing') : t('git:composer.commit')}</span>
             </button>
           </div>

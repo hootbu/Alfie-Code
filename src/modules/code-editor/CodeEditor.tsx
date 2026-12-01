@@ -333,6 +333,7 @@ export default function CodeEditor({
               exitFullscreen: t('actions.exitFullscreen'),
               close: t('actions.close'),
               unsavedChanges: t('unsavedChanges.indicator', 'Unsaved changes'),
+              moreOptions: t('chat:input.moreOptions', 'More options'),
             }}
           />
 

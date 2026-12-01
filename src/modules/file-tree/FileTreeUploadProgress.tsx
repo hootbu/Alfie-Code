@@ -50,7 +50,7 @@ export default function FileTreeUploadProgress({ upload }: FileTreeUploadProgres
   return (
     <div
       className={cn(
-        'border-b px-3 py-2 transition-colors',
+        'border-b px-3 py-2 transition-colors max-md:mx-4 max-md:mb-2 max-md:rounded-2xl max-md:border-0 max-md:bg-card max-md:px-4 max-md:py-3 max-md:text-foreground',
         isError
           ? 'border-red-500/20 bg-red-500/10 text-red-700 dark:text-red-300'
           : isComplete

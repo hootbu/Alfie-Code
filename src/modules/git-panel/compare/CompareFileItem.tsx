@@ -40,23 +40,23 @@ export default function CompareFileItem({
   const isRenameOnly = file.status === 'R' && diff === '';
 
   return (
-    <div className="border-b border-border last:border-0">
-      <div className={`flex items-center transition-colors hover:bg-accent/50 ${isMobile ? 'px-2 py-1.5' : 'px-3 py-2'}`}>
+    <div className="border-b border-border last:border-0 max-md:border-foreground/[0.08]">
+      <div className="flex items-center px-3 py-2 transition-colors hover:bg-accent/50 max-md:min-h-14 max-md:py-1.5 max-md:pl-4 max-md:pr-3 max-md:hover:bg-transparent">
         <div className="flex min-w-0 flex-1 items-center">
           <button
             onClick={(event) => {
               event.stopPropagation();
               onToggleExpanded(file);
             }}
-            className={`cursor-pointer rounded p-0.5 hover:bg-accent ${isMobile ? 'mr-1' : 'mr-2'}`}
+            className="mr-2 cursor-pointer rounded p-0.5 hover:bg-accent max-md:-ml-2 max-md:mr-0 max-md:flex max-md:h-11 max-md:w-11 max-md:shrink-0 max-md:items-center max-md:justify-center max-md:rounded-full max-md:p-0 max-md:hover:bg-transparent max-md:active:bg-foreground/10"
             title={isExpanded ? t('git:item.collapseDiff') : t('git:item.expandDiff')}
             aria-expanded={isExpanded}
           >
-            <ChevronRight className={`h-3 w-3 transition-transform duration-200 ease-in-out ${isExpanded ? 'rotate-90' : 'rotate-0'}`} />
+            <ChevronRight className={`h-3 w-3 transition-transform max-md:h-4 max-md:w-4 max-md:text-muted-foreground duration-200 ease-in-out ${isExpanded ? 'rotate-90' : 'rotate-0'}`} />
           </button>
 
           <span
-            className={`flex min-w-0 flex-1 flex-col ${isMobile ? 'text-xs' : 'text-sm'} cursor-pointer hover:text-primary hover:underline`}
+            className="flex min-w-0 flex-1 cursor-pointer flex-col text-sm hover:text-primary hover:underline max-md:text-[15px] max-md:hover:text-foreground max-md:hover:no-underline"
             onClick={(event) => {
               event.stopPropagation();
               onOpenFile(file.path);
@@ -65,12 +65,12 @@ export default function CompareFileItem({
           >
             <span className="truncate">{file.path}</span>
             {renamedFrom && (
-              <span className="truncate text-[11px] italic text-muted-foreground">{renamedFrom}</span>
+              <span className="truncate text-[11px] italic text-muted-foreground max-md:text-[13px] max-md:not-italic">{renamedFrom}</span>
             )}
           </span>
 
           <span
-            className={`ml-2 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border text-[10px] font-bold ${badgeClass}`}
+            className={`ml-2 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border text-[10px] font-bold ${badgeClass} max-md:h-6 max-md:w-6 max-md:rounded-full max-md:!border-0 max-md:!bg-muted max-md:text-[11px] max-md:!text-muted-foreground`}
             title={statusLabel}
           >
             {file.status}
@@ -81,16 +81,16 @@ export default function CompareFileItem({
       {/* No translate here: a transform transition on the last row leaves its
           nested diff scroller unpainted in Chromium once the animation ends. */}
       <div
-        className={`overflow-hidden bg-muted/50 transition-all duration-300 ease-in-out ${
+        className={`overflow-hidden bg-muted/50 transition-all max-md:bg-background duration-300 ease-in-out ${
           isExpanded ? 'max-h-[600px] opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
-        <div className="flex items-center justify-between border-b border-border p-2">
+        <div className="flex items-center justify-between border-b border-border p-2 max-md:border-foreground/[0.08] max-md:px-4">
           <span className="flex items-center gap-2">
-            <span className={`inline-flex h-5 w-5 items-center justify-center rounded border text-[10px] font-bold ${badgeClass}`}>
+            <span className={`inline-flex h-5 w-5 items-center justify-center rounded border text-[10px] font-bold ${badgeClass} max-md:h-6 max-md:w-6 max-md:rounded-full max-md:!border-0 max-md:!bg-muted max-md:text-[11px] max-md:!text-muted-foreground`}>
               {file.status}
             </span>
-            <span className="text-sm font-medium text-foreground">{statusLabel}</span>
+            <span className="text-sm font-medium text-foreground max-md:text-[13px] max-md:text-muted-foreground">{statusLabel}</span>
           </span>
           {isMobile && (
             <button
@@ -98,7 +98,7 @@ export default function CompareFileItem({
                 event.stopPropagation();
                 onToggleWrapText();
               }}
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="text-sm text-muted-foreground transition-colors hover:text-foreground max-md:-my-1.5 max-md:h-11 max-md:rounded-full max-md:px-3 max-md:active:bg-foreground/10"
               title={wrapText ? t('git:item.switchToScroll') : t('git:item.switchToWrap')}
             >
               {wrapText ? t('git:item.scroll') : t('git:item.wrap')}

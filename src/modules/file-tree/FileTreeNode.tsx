@@ -56,14 +56,14 @@ function TreeItemIcon({ item, isOpen, renderFileIcon }: TreeItemIconProps) {
       <span className="flex flex-shrink-0 items-center gap-0.5">
         <ChevronRight
           className={cn(
-            'w-3.5 h-3.5 text-muted-foreground/70 transition-transform duration-150',
+            'w-3.5 h-3.5 text-muted-foreground/70 transition-transform duration-150 max-md:h-4 max-md:w-4',
             isOpen && 'rotate-90',
           )}
         />
         {isOpen ? (
-          <FolderOpen className="h-4 w-4 flex-shrink-0 text-blue-500" />
+          <FolderOpen className="h-4 w-4 flex-shrink-0 text-blue-500 max-md:h-5 max-md:w-5 max-md:text-foreground" />
         ) : (
-          <Folder className="h-4 w-4 flex-shrink-0 text-muted-foreground" />
+          <Folder className="h-4 w-4 flex-shrink-0 text-muted-foreground max-md:h-5 max-md:w-5" />
         )}
       </span>
     );
@@ -109,7 +109,7 @@ export default function FileTreeNode({
   const isDropTarget = isDirectory && dropTarget === item.path;
 
   const nameClassName = cn(
-    'text-[13px] leading-tight truncate',
+    'text-[13px] leading-tight truncate max-md:text-[15px]',
     isDirectory ? 'font-medium text-foreground' : 'text-foreground/90',
   );
 
@@ -122,7 +122,8 @@ export default function FileTreeNode({
       : 'group flex items-center gap-1.5 py-[3px] pr-2 cursor-pointer rounded-sm hover:bg-accent/60 transition-colors duration-100',
     isDirectory && isOpen && 'border-l-2 border-primary/30',
     (isDirectory && !isOpen) || !isDirectory ? 'border-l-2 border-transparent' : '',
-    'relative',
+    'relative max-md:min-h-[52px] max-md:gap-2.5 max-md:rounded-none max-md:pr-3 max-md:active:bg-foreground/[0.06] max-md:hover:bg-transparent',
+    isDirectory && isOpen && 'max-md:border-transparent',
     isDropTarget && 'bg-blue-500/10 ring-1 ring-inset ring-blue-500/40',
   );
 
@@ -150,7 +151,7 @@ export default function FileTreeNode({
               handleConfirmRename();
             }, 100);
           }}
-          className="h-6 flex-1 text-sm"
+          className="h-6 flex-1 text-sm max-md:h-10 max-md:rounded-xl max-md:border-foreground/[0.08] max-md:bg-background max-md:text-base"
           disabled={operationLoading}
         />
       </div>
@@ -169,7 +170,7 @@ export default function FileTreeNode({
       className={cn(
         'absolute right-1 top-1/2 -translate-y-1/2 rounded p-1',
         'bg-background/80 text-muted-foreground opacity-0 transition-opacity',
-        'group-hover:opacity-100 focus-visible:opacity-100 hover:bg-accent hover:text-foreground',
+        'group-hover:opacity-100 focus-visible:opacity-100 hover:bg-accent hover:text-foreground max-md:hidden',
       )}
     >
       <Upload className="h-3.5 w-3.5" />
@@ -201,7 +202,7 @@ export default function FileTreeNode({
             <TreeItemIcon item={item} isOpen={isOpen} renderFileIcon={renderFileIcon} />
             <span className={nameClassName}>{item.name}</span>
           </div>
-          <div className="ml-2 flex flex-shrink-0 items-center gap-3 text-sm text-muted-foreground">
+          <div className="ml-2 flex flex-shrink-0 items-center gap-3 text-sm text-muted-foreground max-md:text-[13px] max-md:[&>span:last-child]:hidden">
             {item.type === 'file' && (
               <>
                 <span className="tabular-nums">{formatFileSize(item.size)}</span>
@@ -246,7 +247,7 @@ export default function FileTreeNode({
       {isDirectory && isOpen && hasChildren && (
         <div className="relative">
           <span
-            className="absolute bottom-0 top-0 border-l border-border/40"
+            className="absolute bottom-0 top-0 border-l border-border/40 max-md:border-foreground/[0.06]"
             style={{ left: `${level * 16 + 14}px` }}
             aria-hidden="true"
           />

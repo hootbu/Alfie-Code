@@ -144,6 +144,7 @@ function TaskCard({ task, onClick = null, showParent = false, className = '' }: 
         'hover:shadow-md hover:border-blue-300 dark:hover:border-blue-600 transition-all duration-200',
         onClick ? 'cursor-pointer hover:-translate-y-0.5' : 'cursor-default',
         className,
+        'max-md:space-y-2.5 max-md:rounded-[20px] max-md:border-foreground/[0.08] max-md:bg-card max-md:p-4 max-md:shadow-none max-md:hover:translate-y-0 max-md:hover:border-foreground/[0.08] max-md:hover:shadow-none max-md:active:bg-foreground/[0.04] dark:max-md:border-foreground/[0.08] dark:max-md:bg-card',
       )}
       onClick={onClick ?? undefined}
     >
@@ -151,51 +152,51 @@ function TaskCard({ task, onClick = null, showParent = false, className = '' }: 
         <div className="min-w-0 flex-1">
           <div className="mb-1 flex items-center gap-2">
             <Tooltip content={`Task ID: ${task.id}`}>
-              <span className="rounded bg-gray-100 px-2 py-0.5 font-mono text-xs text-gray-500 dark:bg-gray-700 dark:text-gray-400">
+              <span className="rounded bg-gray-100 px-2 py-0.5 font-mono text-xs text-gray-500 dark:bg-gray-700 dark:text-gray-400 max-md:bg-transparent max-md:px-0 max-md:text-[13px] max-md:text-muted-foreground dark:max-md:bg-transparent">
                 {task.id}
               </span>
             </Tooltip>
           </div>
 
-          <h3 className="line-clamp-2 text-sm font-medium leading-tight text-gray-900 dark:text-white">
+          <h3 className="line-clamp-2 text-sm font-medium leading-tight text-gray-900 dark:text-white max-md:text-[15px] max-md:leading-snug max-md:text-foreground dark:max-md:text-foreground">
             {task.title}
           </h3>
 
           {showParent && task.parentId && (
-            <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Task {task.parentId}</span>
+            <span className="text-xs font-medium text-gray-500 dark:text-gray-400 max-md:text-[13px]">Task {task.parentId}</span>
           )}
         </div>
 
         <div className="flex-shrink-0">{renderPriorityIcon(task.priority)}</div>
       </div>
 
-      <div className="flex items-center justify-between">
-        <div className="flex items-center">
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center">
           {Array.isArray(task.dependencies) && task.dependencies.length > 0 && (
             <Tooltip content={`Depends on: ${task.dependencies.map((dependency) => `Task ${dependency}`).join(', ')}`}>
-              <div className="flex items-center gap-1 text-xs text-amber-600 dark:text-amber-400">
+              <div className="flex min-w-0 items-center gap-1 text-xs text-amber-600 dark:text-amber-400 max-md:text-[13px] max-md:text-muted-foreground dark:max-md:text-muted-foreground">
                 <ArrowRight className="h-3 w-3" />
-                <span>Depends on: {task.dependencies.join(', ')}</span>
+                <span className="truncate">Depends on: {task.dependencies.join(', ')}</span>
               </div>
             </Tooltip>
           )}
         </div>
 
         <Tooltip content={`Status: ${statusStyle.statusText}`}>
-          <div className="flex items-center gap-1">
-            <div className={cn('w-2 h-2 rounded-full', statusStyle.iconColor.replace('text-', 'bg-'))} />
-            <span className={cn('text-xs font-medium', statusStyle.textColor)}>{statusStyle.statusText}</span>
+          <div className="flex shrink-0 items-center gap-1 max-md:gap-1.5">
+            <div className={cn('w-2 h-2 rounded-full', statusStyle.iconColor.replace('text-', 'bg-'), task.status === 'in-progress' ? 'max-md:bg-[#d97757]' : 'max-md:bg-foreground/30')} />
+            <span className={cn('text-xs font-medium', statusStyle.textColor, 'max-md:text-[13px] max-md:text-muted-foreground dark:max-md:text-muted-foreground')}>{statusStyle.statusText}</span>
           </div>
         </Tooltip>
       </div>
 
       {progress.total > 0 && (
-        <div className="ml-3">
+        <div className="ml-3 max-md:ml-0">
           <div className="mb-1 flex items-center gap-2">
             <span className="text-xs text-gray-500 dark:text-gray-400">Progress:</span>
-            <div className="h-1.5 flex-1 rounded-full bg-gray-200 dark:bg-gray-700" title={`${progress.completed} of ${progress.total} subtasks completed`}>
+            <div className="h-1.5 flex-1 rounded-full bg-gray-200 dark:bg-gray-700 max-md:bg-foreground/10 dark:max-md:bg-foreground/10" title={`${progress.completed} of ${progress.total} subtasks completed`}>
               <div
-                className={cn('h-full rounded-full transition-all duration-300', task.status === 'done' ? 'bg-green-500' : 'bg-blue-500')}
+                className={cn('h-full rounded-full transition-all duration-300', task.status === 'done' ? 'bg-green-500' : 'bg-blue-500', 'max-md:bg-foreground')}
                 style={{ width: `${progress.percentage}%` }}
               />
             </div>

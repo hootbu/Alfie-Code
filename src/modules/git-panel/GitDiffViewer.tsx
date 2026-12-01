@@ -53,7 +53,7 @@ export default function GitDiffViewer({ diff, isMobile, wrapText }: GitDiffViewe
         className={`px-3 py-0.5 font-mono text-xs ${isMobile && wrapText ? 'whitespace-pre-wrap break-all' : 'overflow-x-auto whitespace-pre'
           } ${isAddition ? 'bg-green-50 text-green-700 dark:bg-green-950/50 dark:text-green-300' :
             isDeletion ? 'bg-red-50 text-red-700 dark:bg-red-950/50 dark:text-red-300' :
-              isHeader ? 'bg-primary/5 text-primary' :
+              isHeader ? 'bg-primary/5 text-primary max-md:bg-muted max-md:text-muted-foreground' :
                 'text-muted-foreground/70'
           }`}
       >
@@ -65,7 +65,7 @@ export default function GitDiffViewer({ diff, isMobile, wrapText }: GitDiffViewe
   return (
     <div className="diff-viewer">
       {isPreviewTruncated && (
-        <div className="mb-2 rounded-md border border-border bg-card px-3 py-2 text-xs text-muted-foreground">
+        <div className="mb-2 rounded-md border border-border bg-card px-3 py-2 text-xs text-muted-foreground max-md:mx-3 max-md:mt-2 max-md:rounded-2xl max-md:border-0 max-md:text-[13px]">
           Large diff preview: rendering is limited to keep the tab responsive.
         </div>
       )}

@@ -61,7 +61,7 @@ export default function HistoryView({
   );
 
   return (
-    <div className="flex-1 overflow-y-auto">
+    <div className="flex-1 overflow-y-auto max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)] max-md:pt-1">
       {isLoading ? (
         <div className="flex h-32 items-center justify-center">
           <RefreshCw className="h-5 w-5 animate-spin text-muted-foreground" />
@@ -72,7 +72,7 @@ export default function HistoryView({
           <p className="text-sm">{t('git:history.noCommits')}</p>
         </div>
       ) : (
-        <div className={isMobile ? 'pb-4' : ''}>
+        <div className="max-md:mx-3 max-md:overflow-hidden max-md:rounded-[20px] max-md:bg-card">
           {recentCommits.map((commit, index) => (
             <CommitHistoryItem
               key={commit.hash}

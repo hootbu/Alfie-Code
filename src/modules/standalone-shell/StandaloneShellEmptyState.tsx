@@ -9,8 +9,8 @@ export default function StandaloneShellEmptyState({ className }: StandaloneShell
   const { t } = useTranslation();
   return (
     <div className={`flex h-full items-center justify-center ${className}`}>
-      <div className="text-center text-gray-500 dark:text-gray-400">
-        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800">
+      <div className="text-center text-gray-500 dark:text-gray-400 max-md:px-8 max-md:text-muted-foreground max-md:dark:text-muted-foreground">
+        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800 max-md:bg-card max-md:dark:bg-card">
           <svg className="h-8 w-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
               strokeLinecap="round"
@@ -20,8 +20,8 @@ export default function StandaloneShellEmptyState({ className }: StandaloneShell
             />
           </svg>
         </div>
-        <h3 className="mb-2 text-lg font-semibold">{t('misc.noProjectSelected')}</h3>
-        <p>{t('misc.projectRequiredForShell')}</p>
+        <h3 className="mb-2 text-lg font-semibold max-md:text-[17px] max-md:text-foreground">{t('misc.noProjectSelected')}</h3>
+        <p className="max-md:text-[15px]">{t('misc.projectRequiredForShell')}</p>
       </div>
     </div>
   );

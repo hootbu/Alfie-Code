@@ -70,16 +70,16 @@ export default function CommitHistoryItem({
   const badgeColor = graphRow ? laneColor(graphRow.nodeLane) : '#0ea5e9';
 
   return (
-    <div className="flex border-b border-border last:border-0">
+    <div className="flex border-b border-border last:border-0 max-md:border-foreground/[0.08] max-md:pl-2">
       {graphRow && <CommitGraphStrip row={graphRow} />}
       <div className="min-w-0 flex-1">
       <button
         type="button"
         aria-expanded={isExpanded}
-        className="flex w-full cursor-pointer items-start border-0 bg-transparent p-3 text-left transition-colors hover:bg-accent/50"
+        className="flex w-full cursor-pointer items-start border-0 bg-transparent p-3 text-left transition-colors hover:bg-accent/50 max-md:min-h-14 max-md:pr-4 max-md:hover:bg-transparent max-md:active:bg-foreground/[0.04]"
         onClick={onToggle}
       >
-        <span className="mr-2 mt-1 rounded p-0.5 hover:bg-accent">
+        <span className="mr-2 mt-1 rounded p-0.5 hover:bg-accent max-md:text-muted-foreground max-md:hover:bg-transparent">
           {isExpanded ? <ChevronDown className="h-3 w-3" /> : <ChevronRight className="h-3 w-3" />}
         </span>
         <div className="min-w-0 flex-1">
@@ -92,14 +92,14 @@ export default function CommitHistoryItem({
                   ))}
                 </span>
               )}
-              <p className="truncate text-sm font-medium text-foreground">{commit.message}</p>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <p className="truncate text-sm font-medium text-foreground max-md:text-[15px]">{commit.message}</p>
+              <p className="mt-1 text-sm text-muted-foreground max-md:mt-0.5 max-md:truncate max-md:text-[13px]">
                 {commit.author}
                 {' \u2022 '}
                 {formatDate(commit.date, i18n.language)}
               </p>
             </div>
-            <span className="flex-shrink-0 font-mono text-sm text-muted-foreground/60">
+            <span className="flex-shrink-0 font-mono text-sm text-muted-foreground/60 max-md:text-[12px]">
               {commit.hash.substring(0, 7)}
             </span>
           </div>
@@ -107,15 +107,15 @@ export default function CommitHistoryItem({
       </button>
 
       {isExpanded && diff && (
-        <div className="bg-muted/50">
-          <div className="max-h-[32rem] overflow-y-auto p-3">
+        <div className="bg-muted/50 max-md:bg-background">
+          <div className="max-h-[32rem] overflow-y-auto p-3 max-md:max-h-[60vh]">
             {/* Full hash */}
-            <p className="mb-2 select-all font-mono text-xs text-muted-foreground/70">
+            <p className="mb-2 select-all break-all font-mono text-xs text-muted-foreground/70">
               {commit.hash}
             </p>
 
             {/* Author + Date */}
-            <div className="mb-3 flex gap-4 text-xs text-muted-foreground">
+            <div className="mb-3 flex gap-4 text-xs text-muted-foreground max-md:flex-wrap max-md:gap-x-4 max-md:gap-y-1">
               <span>
                 <span className="text-muted-foreground/60">
                   {t('git:history.author', { author: commit.author })}
@@ -130,7 +130,7 @@ export default function CommitHistoryItem({
 
             {/* Stats card */}
             {fileSummary && (
-              <div className="mb-3 flex gap-4 rounded-md bg-muted/80 px-4 py-2 text-center text-xs">
+              <div className="mb-3 flex gap-4 rounded-md bg-muted/80 px-4 py-2 text-center text-xs max-md:rounded-2xl max-md:bg-card max-md:py-3 max-md:text-[13px]">
                 <div>
                   <div className="text-muted-foreground/60">{t('git:history.files')}</div>
                   <div className="font-semibold text-foreground">{fileSummary.totalFiles}</div>
@@ -152,16 +152,16 @@ export default function CommitHistoryItem({
                 <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground/60">
                   {t('git:history.changedFiles')}
                 </p>
-                <div className="rounded-md border border-border/60">
+                <div className="rounded-md border border-border/60 max-md:overflow-hidden max-md:rounded-2xl max-md:border-0 max-md:bg-card">
                   {fileSummary.files.map((file, idx) => (
                     <div
                       key={file.path}
-                      className={`flex items-center gap-2 px-2.5 py-1.5 text-xs ${
-                        idx < fileSummary.files.length - 1 ? 'border-b border-border/40' : ''
+                      className={`flex items-center gap-2 px-2.5 py-1.5 text-xs max-md:min-h-11 max-md:px-3 max-md:text-[13px] ${
+                        idx < fileSummary.files.length - 1 ? 'border-b border-border/40 max-md:border-foreground/[0.08]' : ''
                       }`}
                     >
                       <span
-                        className={`inline-flex h-4 w-4 flex-shrink-0 items-center justify-center rounded border text-[9px] font-bold ${getStatusBadgeClass(file.status)}`}
+                        className={`inline-flex h-4 w-4 flex-shrink-0 items-center justify-center rounded border text-[9px] font-bold ${getStatusBadgeClass(file.status)} max-md:h-5 max-md:w-5 max-md:rounded-full max-md:!border-0 max-md:!bg-muted max-md:text-[10px] max-md:!text-muted-foreground`}
                       >
                         {file.status}
                       </span>

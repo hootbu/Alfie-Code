@@ -26,19 +26,19 @@ export default function GitRepositoryErrorState({
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center px-6 py-12 text-muted-foreground">
-      <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-muted/50">
+      <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-muted/50 max-md:bg-transparent">
         <GitBranch className="h-8 w-8 opacity-40" />
       </div>
       {showInitAction ? (
         <>
           <h3 className="mb-3 text-center text-lg font-medium text-foreground">{t('git:errorState.noRepoTitle')}</h3>
-          <p className="mb-6 max-w-md text-center text-sm leading-relaxed">
+          <p className="mb-6 max-w-md text-center text-sm leading-relaxed max-md:text-[15px]">
             {t('git:errorState.noRepoDescription')}
           </p>
           <button
             onClick={onInitRepository}
             disabled={isInitializingRepository}
-            className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60 max-md:h-11 max-md:rounded-full max-md:bg-foreground max-md:px-6 max-md:text-[15px] max-md:font-semibold max-md:text-background max-md:hover:bg-foreground"
           >
             {isInitializingRepository ? (
               <>

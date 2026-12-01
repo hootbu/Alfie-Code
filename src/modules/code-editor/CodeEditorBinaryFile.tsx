@@ -62,7 +62,7 @@ export default function CodeEditorBinaryFile({
       type="button"
       onClick={() => void startDownload()}
       disabled={isDownloading}
-      className="flex items-center justify-center rounded-md p-1.5 text-gray-600 hover:bg-gray-100 hover:text-gray-900 disabled:opacity-50 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+      className="flex items-center justify-center rounded-md p-1.5 max-md:h-11 max-md:w-11 max-md:rounded-full max-md:text-foreground max-md:active:bg-foreground/10 text-gray-600 hover:bg-gray-100 hover:text-gray-900 disabled:opacity-50 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
       title={labels.download}
       aria-label={labels.download}
     >
@@ -87,7 +87,7 @@ export default function CodeEditorBinaryFile({
             type="button"
             onClick={() => void startDownload()}
             disabled={isDownloading}
-            className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
+            className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60 max-md:h-11 max-md:rounded-full max-md:bg-foreground max-md:px-5 max-md:text-[15px] max-md:font-semibold max-md:text-background"
           >
             {isDownloading
               ? <Loader2 className="h-4 w-4 animate-spin" />
@@ -97,7 +97,7 @@ export default function CodeEditorBinaryFile({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md border border-border px-4 py-2 text-sm text-foreground transition-colors hover:bg-muted"
+            className="rounded-md border border-border px-4 py-2 text-sm text-foreground transition-colors hover:bg-muted max-md:h-11 max-md:rounded-full max-md:border-0 max-md:bg-muted max-md:px-5 max-md:text-[15px] max-md:font-semibold"
           >
             {labels.close}
           </button>
@@ -114,16 +114,16 @@ export default function CodeEditorBinaryFile({
   if (isSidebar) {
     return (
       <div className="flex h-full w-full flex-col bg-background">
-        <div className="flex flex-shrink-0 items-center justify-between border-b border-border px-3 py-1.5">
+        <div className="flex flex-shrink-0 items-center justify-between border-b border-border px-3 py-1.5 max-md:min-h-14 max-md:border-foreground/[0.08] max-md:py-0 max-md:pl-4 max-md:pr-1 max-md:pt-[env(safe-area-inset-top)]">
           <div className="flex min-w-0 flex-1 items-center gap-2">
-            <h3 className="truncate text-sm font-medium text-gray-900 dark:text-white">{file.name}</h3>
+            <h3 className="truncate text-sm font-medium text-gray-900 dark:text-white max-md:text-[17px] max-md:font-semibold max-md:text-foreground">{file.name}</h3>
           </div>
           <div className="flex shrink-0 items-center gap-0.5">
             {headerDownloadButton}
             <button
               type="button"
               onClick={onClose}
-              className="flex items-center justify-center rounded-md p-1.5 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+              className="flex items-center justify-center rounded-md p-1.5 max-md:h-11 max-md:w-11 max-md:rounded-full max-md:text-foreground max-md:active:bg-foreground/10 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
               title={labels.close}
             >
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -148,16 +148,16 @@ export default function CodeEditorBinaryFile({
   return (
     <div className={containerClassName}>
       <div className={innerClassName}>
-        <div className="flex flex-shrink-0 items-center justify-between border-b border-border px-3 py-1.5">
+        <div className="flex flex-shrink-0 items-center justify-between border-b border-border px-3 py-1.5 max-md:min-h-14 max-md:border-foreground/[0.08] max-md:py-0 max-md:pl-4 max-md:pr-1 max-md:pt-[env(safe-area-inset-top)]">
           <div className="flex min-w-0 flex-1 items-center gap-2">
-            <h3 className="truncate text-sm font-medium text-gray-900 dark:text-white">{file.name}</h3>
+            <h3 className="truncate text-sm font-medium text-gray-900 dark:text-white max-md:text-[17px] max-md:font-semibold max-md:text-foreground">{file.name}</h3>
           </div>
           <div className="flex shrink-0 items-center gap-0.5">
             {headerDownloadButton}
             <button
               type="button"
               onClick={onToggleFullscreen}
-              className="flex items-center justify-center rounded-md p-1.5 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+              className="max-md:!hidden flex items-center justify-center rounded-md p-1.5 max-md:h-11 max-md:w-11 max-md:rounded-full max-md:text-foreground max-md:active:bg-foreground/10 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
               title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
             >
               {isFullscreen ? (
@@ -173,7 +173,7 @@ export default function CodeEditorBinaryFile({
             <button
               type="button"
               onClick={onClose}
-              className="flex items-center justify-center rounded-md p-1.5 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+              className="flex items-center justify-center rounded-md p-1.5 max-md:h-11 max-md:w-11 max-md:rounded-full max-md:text-foreground max-md:active:bg-foreground/10 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
               title={labels.close}
             >
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

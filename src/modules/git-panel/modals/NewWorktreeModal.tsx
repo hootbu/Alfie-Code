@@ -85,15 +85,15 @@ export default function NewWorktreeModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 max-md:items-end max-md:p-0">
+      <div className="fixed inset-0 bg-black/60 backdrop-blur-sm max-md:backdrop-blur-none" onClick={onClose} />
       <div
-        className="relative w-full max-w-md overflow-hidden rounded-xl border border-border bg-card shadow-2xl"
+        className="relative w-full max-w-md overflow-hidden rounded-xl border border-border bg-card shadow-2xl max-md:overflow-y-auto max-md:max-h-[90dvh] max-md:max-w-none max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:bg-background max-md:pb-[env(safe-area-inset-bottom)] max-md:shadow-none"
         role="dialog"
         aria-modal="true"
         aria-labelledby="new-worktree-title"
       >
-        <div className="p-6">
+        <div className="p-6 max-md:px-5 max-md:pb-4">
           <h3 id="new-worktree-title" className="mb-1 text-lg font-semibold text-foreground">
             {t('git:newWorktree.title')}
           </h3>
@@ -125,7 +125,7 @@ export default function NewWorktreeModal({
                 }
               }}
               placeholder="feature/new-feature"
-              className="w-full rounded-xl border border-border bg-background px-3 py-2 text-foreground placeholder:text-muted-foreground focus:border-primary/30 focus:outline-none focus:ring-2 focus:ring-primary/20"
+              className="w-full rounded-xl border border-border bg-background px-3 py-2 text-foreground placeholder:text-muted-foreground focus:border-primary/30 focus:outline-none focus:ring-2 focus:ring-primary/20 max-md:h-12 max-md:rounded-2xl max-md:border-foreground/[0.08] max-md:bg-card max-md:px-4 max-md:text-base max-md:focus:border-foreground/20 max-md:focus:ring-0"
               autoFocus
             />
             {branchExists && (
@@ -144,7 +144,7 @@ export default function NewWorktreeModal({
                 id="worktree-base-branch"
                 value={selectedBaseBranch}
                 onChange={(event) => setSelectedBaseBranch(event.target.value)}
-                className="w-full rounded-xl border border-border bg-background px-3 py-2 text-foreground focus:border-primary/30 focus:outline-none focus:ring-2 focus:ring-primary/20"
+                className="w-full rounded-xl border border-border bg-background px-3 py-2 text-foreground focus:border-primary/30 focus:outline-none focus:ring-2 focus:ring-primary/20 max-md:h-12 max-md:rounded-2xl max-md:border-foreground/[0.08] max-md:bg-card max-md:px-4 max-md:text-base max-md:focus:border-foreground/20 max-md:focus:ring-0"
               >
                 {localBranches.map((branch) => (
                   <option key={branch} value={branch}>
@@ -166,22 +166,22 @@ export default function NewWorktreeModal({
               type="checkbox"
               checked={openAfterCreate}
               onChange={(event) => setOpenAfterCreate(event.target.checked)}
-              className="h-4 w-4 rounded border-border accent-primary"
+              className="h-4 w-4 rounded border-border accent-primary max-md:h-5 max-md:w-5 max-md:shrink-0 max-md:accent-foreground"
             />
             {t('git:newWorktree.openAfterCreate')}
           </label>
 
-          <div className="flex justify-end space-x-3">
+          <div className="flex justify-end space-x-3 max-md:grid max-md:grid-cols-2 max-md:gap-3 max-md:space-x-0">
             <button
               onClick={onClose}
-              className="rounded-lg px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              className="rounded-lg px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground max-md:h-11 max-md:rounded-full max-md:bg-muted max-md:text-[15px] max-md:font-semibold max-md:text-foreground max-md:hover:bg-muted"
             >
               {t('git:confirm.cancel')}
             </button>
             <button
               onClick={() => void handleCreate()}
               disabled={!trimmedBranch || isCreating}
-              className="flex items-center space-x-2 rounded-lg bg-primary px-4 py-2 text-sm text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex items-center space-x-2 rounded-lg bg-primary px-4 py-2 text-sm text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50 max-md:h-11 max-md:justify-center max-md:gap-2 max-md:space-x-0 max-md:rounded-full max-md:!bg-foreground max-md:text-[15px] max-md:font-semibold max-md:!text-background"
             >
               {isCreating ? (
                 <>

@@ -60,15 +60,15 @@ export default function ImageViewer({ file, onClose }: ImageViewerProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-      <div className="mx-4 max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-lg bg-white shadow-xl dark:bg-gray-800">
-        <div className="flex items-center justify-between border-b p-4">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{file.name}</h3>
-          <Button variant="ghost" size="sm" onClick={onClose} className="h-8 w-8 p-0">
+      <div className="mx-4 max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-lg bg-white shadow-xl dark:bg-gray-800 max-md:mx-0 max-md:flex max-md:h-full max-md:max-h-none max-md:flex-col max-md:rounded-none max-md:bg-background max-md:shadow-none max-md:dark:bg-background">
+        <div className="flex items-center justify-between border-b p-4 max-md:min-h-14 max-md:flex-row-reverse max-md:justify-end max-md:gap-1 max-md:border-foreground/[0.08] max-md:py-0 max-md:pl-1 max-md:pr-4 max-md:pt-[env(safe-area-inset-top)]">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white max-md:min-w-0 max-md:truncate max-md:text-[17px] max-md:text-foreground">{file.name}</h3>
+          <Button variant="ghost" size="sm" onClick={onClose} className="h-8 w-8 p-0 max-md:h-11 max-md:w-11 max-md:rounded-full max-md:active:bg-foreground/10 max-md:[&_svg]:h-[22px] max-md:[&_svg]:w-[22px]">
             <X className="h-4 w-4" />
           </Button>
         </div>
 
-        <div className="flex min-h-[400px] items-center justify-center bg-gray-50 p-4 dark:bg-gray-900">
+        <div className="flex min-h-[400px] items-center justify-center bg-gray-50 p-4 dark:bg-gray-900 max-md:min-h-0 max-md:flex-1 max-md:bg-background max-md:dark:bg-background">
           {loading && (
             <div className="text-center text-gray-500 dark:text-gray-400">
               <p>Loading image...</p>
@@ -78,7 +78,7 @@ export default function ImageViewer({ file, onClose }: ImageViewerProps) {
             <img
               src={imageUrl}
               alt={file.name}
-              className="max-h-[70vh] max-w-full rounded-lg object-contain shadow-md"
+              className="max-h-[70vh] max-w-full rounded-lg object-contain shadow-md max-md:max-h-full max-md:shadow-none"
             />
           )}
           {!loading && !imageUrl && (
@@ -89,8 +89,8 @@ export default function ImageViewer({ file, onClose }: ImageViewerProps) {
           )}
         </div>
 
-        <div className="border-t bg-gray-50 p-4 dark:bg-gray-800">
-          <p className="text-sm text-gray-600 dark:text-gray-400">{file.path}</p>
+        <div className="border-t bg-gray-50 p-4 dark:bg-gray-800 max-md:border-foreground/[0.08] max-md:bg-background max-md:px-4 max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)] max-md:dark:bg-background">
+          <p className="text-sm text-gray-600 dark:text-gray-400 max-md:break-all max-md:text-[13px] max-md:text-muted-foreground">{file.path}</p>
         </div>
       </div>
     </div>

@@ -4,6 +4,8 @@ import {
   Download,
   Eye,
   FileText,
+  MoreVertical,
+  WrapText,
   Maximize2,
   Minimize2,
   Moon,
@@ -14,6 +16,7 @@ import {
 } from 'lucide-react';
 
 import { cn } from '@/shared/utils';
+import { ActionMenu } from '@/shared/ui';
 
 type PrdEditorHeaderProps = {
   fileName: string;
@@ -84,7 +87,64 @@ export default function PrdEditorHeader({
   const fileNameInputRef = useRef<HTMLInputElement | null>(null);
 
   return (
-    <div className="flex min-w-0 flex-shrink-0 items-center justify-between border-b border-gray-200 p-4 dark:border-gray-700">
+    <>
+    <div className="flex h-14 flex-shrink-0 items-center gap-1 border-b border-foreground/[0.08] bg-background px-1 md:hidden">
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Close"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground active:bg-foreground/10"
+      >
+        <X className="h-[22px] w-[22px]" />
+      </button>
+
+      <div className="flex h-11 min-w-0 flex-1 items-center rounded-2xl border border-foreground/[0.08] bg-card px-3">
+        <input
+          type="text"
+          value={fileName}
+          onChange={(event) => onFileNameChange(event.target.value)}
+          className="min-w-0 flex-1 border-none bg-transparent text-base font-medium text-foreground outline-none placeholder:text-muted-foreground"
+          placeholder="Enter PRD filename"
+          maxLength={100}
+        />
+        <span className="ml-1 shrink-0 text-[13px] text-muted-foreground">.txt</span>
+      </div>
+
+      <button
+        type="button"
+        onClick={onSave}
+        disabled={saving}
+        aria-label={saveSuccess ? 'Saved!' : 'Save PRD'}
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-foreground text-background disabled:opacity-50"
+      >
+        {saveSuccess ? (
+          <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+          </svg>
+        ) : (
+          <Save className="h-5 w-5" />
+        )}
+      </button>
+
+      <ActionMenu
+        label="More options"
+        icon={MoreVertical}
+        iconOnly
+        variant="ghost"
+        className="shrink-0"
+        triggerClassName="h-11 w-11 rounded-full p-0 text-foreground active:bg-foreground/10 [&_svg]:h-5 [&_svg]:w-5"
+        menuClassName="rounded-2xl"
+        items={[
+          { key: 'preview', label: previewMode ? 'Switch to edit mode' : 'Preview markdown', icon: Eye, onSelect: onTogglePreview },
+          { key: 'wrap', label: wordWrap ? 'Disable word wrap' : 'Enable word wrap', icon: WrapText, onSelect: onToggleWordWrap },
+          { key: 'theme', label: 'Toggle theme', icon: isDarkMode ? Sun : Moon, onSelect: onToggleTheme },
+          { key: 'download', label: 'Download PRD', icon: Download, onSelect: onDownload },
+          { key: 'generate', label: 'Generate Tasks', icon: Sparkles, disabled: !canGenerateTasks, showDividerBefore: true, onSelect: onOpenGenerateTasks },
+        ]}
+      />
+    </div>
+
+    <div className="flex min-w-0 flex-shrink-0 items-center justify-between border-b border-gray-200 p-4 dark:border-gray-700 max-md:hidden">
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded bg-purple-600">
           <FileText className="h-4 w-4 text-white" />
@@ -226,5 +286,6 @@ export default function PrdEditorHeader({
         />
       </div>
     </div>
+    </>
   );
 }

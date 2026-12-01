@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Code2, Copy, Download, Eye, Maximize2, Minimize2, Save, Settings as SettingsIcon, X } from 'lucide-react';
+import { ArrowLeft, Check, Code2, Copy, Download, Eye, Maximize2, Minimize2, MoreVertical, Save, Settings as SettingsIcon, X } from 'lucide-react';
 
+import { ActionMenu } from '@/shared/ui';
 import { copyTextToClipboard } from '@/shared/utils';
 import type { CodeEditorFile } from '@/shared/types';
 
@@ -37,6 +38,7 @@ type CodeEditorHeaderProps = {
     exitFullscreen: string;
     close: string;
     unsavedChanges: string;
+    moreOptions: string;
   };
 };
 
@@ -83,32 +85,40 @@ export default function CodeEditorHeader({
   };
 
   return (
-    <div className="flex min-w-0 flex-shrink-0 items-center justify-between gap-2 border-b border-border px-3 py-1.5">
+    <div className="flex min-w-0 flex-shrink-0 items-center justify-between gap-2 border-b border-border px-3 py-1.5 max-md:min-h-14 max-md:gap-0.5 max-md:border-foreground/[0.08] max-md:pb-0 max-md:pl-1 max-md:pr-1 max-md:pt-[env(safe-area-inset-top)]">
+      <button
+        type="button"
+        onClick={onClose}
+        className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground active:bg-foreground/10 max-md:flex"
+        aria-label={labels.close}
+      >
+        <ArrowLeft className="h-[22px] w-[22px]" />
+      </button>
       {/* File info - can shrink */}
       <div className="flex min-w-0 flex-1 shrink items-center gap-2">
         <div className="min-w-0 shrink">
           <div className="flex min-w-0 items-center gap-2">
-            <h3 className="truncate text-sm font-medium text-gray-900 dark:text-white">{file.name}</h3>
+            <h3 className="truncate text-sm font-medium text-gray-900 dark:text-white max-md:text-[17px] max-md:font-semibold max-md:text-foreground">{file.name}</h3>
             {hasUnsavedChanges && (
               <span
                 role="img"
                 aria-label={labels.unsavedChanges}
                 title={labels.unsavedChanges}
-                className="h-2 w-2 shrink-0 rounded-full bg-amber-500"
+                className="h-2 w-2 shrink-0 rounded-full bg-amber-500 max-md:bg-[#d97757]"
               />
             )}
             {file.diffInfo && (
-              <span className="shrink-0 whitespace-nowrap rounded bg-blue-100 px-1.5 py-0.5 text-[10px] text-blue-600 dark:bg-blue-900 dark:text-blue-300">
+              <span className="shrink-0 whitespace-nowrap rounded bg-blue-100 px-1.5 py-0.5 text-[10px] text-blue-600 dark:bg-blue-900 dark:text-blue-300 max-md:rounded-full max-md:bg-muted max-md:px-2 max-md:text-[11px] max-md:text-muted-foreground max-md:dark:bg-muted max-md:dark:text-muted-foreground">
                 {labels.showingChanges}
               </span>
             )}
           </div>
           <div className="flex min-w-0 items-center gap-1">
-            <p className="truncate text-xs text-gray-500 dark:text-gray-400" title={file.path}>{file.path}</p>
+            <p className="truncate text-xs text-gray-500 dark:text-gray-400 max-md:text-[13px] max-md:text-muted-foreground max-md:dark:text-muted-foreground" title={file.path}>{file.path}</p>
             <button
               type="button"
               onClick={handleCopyPath}
-              className={`flex shrink-0 items-center justify-center rounded p-0.5 transition-colors ${
+              className={`flex shrink-0 max-md:hidden items-center justify-center rounded p-0.5 transition-colors ${
                 pathCopied
                   ? 'text-green-600 dark:text-green-400'
                   : 'text-gray-400 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-500 dark:hover:bg-gray-800 dark:hover:text-gray-200'
@@ -128,7 +138,7 @@ export default function CodeEditorHeader({
           <button
             type="button"
             onClick={onToggleMarkdownPreview}
-            className={`flex items-center justify-center rounded-md p-1.5 transition-colors ${
+            className={`flex items-center max-md:hidden justify-center rounded-md p-1.5 transition-colors ${
               markdownPreview
                 ? 'bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400'
                 : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white'
@@ -143,7 +153,7 @@ export default function CodeEditorHeader({
           <button
             type="button"
             onClick={onOpenHtmlPreview}
-            className="flex items-center justify-center rounded-md p-1.5 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+            className="flex items-center max-md:hidden justify-center rounded-md p-1.5 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
             title={labels.previewHtml}
           >
             <Eye className="h-4 w-4" />
@@ -153,7 +163,7 @@ export default function CodeEditorHeader({
         <button
           type="button"
           onClick={onOpenSettings}
-          className="flex items-center justify-center rounded-md p-1.5 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+          className="flex items-center max-md:hidden justify-center rounded-md p-1.5 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
           title={labels.settings}
         >
           <SettingsIcon className="h-4 w-4" />
@@ -162,7 +172,7 @@ export default function CodeEditorHeader({
         <button
           type="button"
           onClick={onDownload}
-          className="flex items-center justify-center rounded-md p-1.5 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+          className="flex items-center max-md:hidden justify-center rounded-md p-1.5 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
           title={labels.download}
         >
           <Download className="h-4 w-4" />
@@ -172,7 +182,7 @@ export default function CodeEditorHeader({
           type="button"
           onClick={onSave}
           disabled={saving}
-          className={`flex items-center justify-center rounded-md p-1.5 transition-colors disabled:opacity-50 ${
+          className={`flex items-center justify-center rounded-md p-1.5 transition-colors disabled:opacity-50 max-md:h-11 max-md:w-11 max-md:rounded-full max-md:active:bg-foreground/10 ${
             saveSuccess
               ? 'bg-green-50 text-green-600 dark:bg-green-900/30 dark:text-green-400'
               : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white'
@@ -192,7 +202,7 @@ export default function CodeEditorHeader({
           <button
             type="button"
             onClick={onToggleFullscreen}
-            className="flex items-center justify-center rounded-md p-1.5 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+            className="flex items-center max-md:hidden justify-center rounded-md p-1.5 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
             title={isFullscreen ? labels.exitFullscreen : labels.fullscreen}
           >
             {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
@@ -202,11 +212,42 @@ export default function CodeEditorHeader({
         <button
           type="button"
           onClick={onClose}
-          className="flex items-center justify-center rounded-md p-1.5 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+          className="flex items-center justify-center rounded-md p-1.5 max-md:hidden text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
           title={labels.close}
         >
           <X className="h-4 w-4" />
         </button>
+
+        <ActionMenu
+          label={labels.moreOptions}
+          icon={MoreVertical}
+          iconOnly
+          variant="ghost"
+          className="md:hidden"
+          triggerClassName="h-11 w-11 rounded-full p-0 text-foreground active:bg-foreground/10 [&_svg]:h-[22px] [&_svg]:w-[22px]"
+          items={[
+            ...(isMarkdownFile ? [{
+              key: 'markdown-preview',
+              label: markdownPreview ? labels.editMarkdown : labels.previewMarkdown,
+              icon: markdownPreview ? Code2 : Eye,
+              onSelect: onToggleMarkdownPreview,
+            }] : []),
+            ...(isHtmlPreviewFile ? [{
+              key: 'html-preview',
+              label: labels.previewHtml,
+              icon: Eye,
+              onSelect: onOpenHtmlPreview,
+            }] : []),
+            {
+              key: 'copy-path',
+              label: pathCopied ? labels.pathCopied : labels.copyPath,
+              icon: pathCopied ? Check : Copy,
+              onSelect: () => { void handleCopyPath(); },
+            },
+            { key: 'download', label: labels.download, icon: Download, onSelect: onDownload },
+            { key: 'settings', label: labels.settings, icon: SettingsIcon, onSelect: onOpenSettings },
+          ]}
+        />
       </div>
     </div>
   );

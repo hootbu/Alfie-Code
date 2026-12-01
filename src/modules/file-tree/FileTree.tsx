@@ -136,7 +136,7 @@ export default function FileTree({ selectedProject, onFileOpen, revealDirectory 
 
   const renderFileIcon = useCallback((filename: string) => {
     const { icon: Icon, color } = getFileIconData(filename);
-    return <Icon className={cn(ICON_SIZE_CLASS, color)} />;
+    return <Icon className={cn(ICON_SIZE_CLASS, color, 'max-md:h-5 max-md:w-5 max-md:text-muted-foreground')} />;
   }, []);
 
   // Centralized click behavior keeps file actions identical across all presentation modes.
@@ -229,15 +229,16 @@ export default function FileTree({ selectedProject, onFileOpen, revealDirectory 
 
       {viewMode === 'detailed' && filteredFiles.length > 0 && <FileTreeDetailedColumns />}
 
-      <ScrollArea className="flex-1 px-2 py-1">
+      <ScrollArea className="flex-1 px-2 py-1 max-md:px-4 max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)] max-md:pt-1">
+        <div className="max-md:overflow-hidden max-md:rounded-[20px] max-md:bg-card max-md:px-2 max-md:py-1.5">
         {/* New item input */}
         {operations.isCreating && (
           <div
-            className="mb-1 flex items-center gap-1.5 py-[3px] pr-2"
+            className="mb-1 flex items-center gap-1.5 py-[3px] pr-2 max-md:mb-0 max-md:min-h-[52px] max-md:gap-2.5 max-md:pr-3"
             style={{ paddingLeft: `${(operations.newItemParent.split('/').length - 1) * 16 + 4}px` }}
           >
             {operations.newItemType === 'directory' ? (
-              <Folder className={cn(ICON_SIZE_CLASS, 'text-blue-500')} />
+              <Folder className={cn(ICON_SIZE_CLASS, 'text-blue-500 max-md:h-5 max-md:w-5 max-md:text-muted-foreground')} />
             ) : (
               <span className="ml-[18px]">{renderFileIcon(operations.newItemName)}</span>
             )}
@@ -256,7 +257,7 @@ export default function FileTree({ selectedProject, onFileOpen, revealDirectory 
                   if (operations.isCreating) operations.handleConfirmCreate();
                 }, 100);
               }}
-              className="h-6 flex-1 text-sm"
+              className="h-6 flex-1 text-sm max-md:h-10 max-md:rounded-xl max-md:border-foreground/[0.08] max-md:bg-background max-md:text-base"
               disabled={operationLoading}
             />
           </div>
@@ -292,6 +293,7 @@ export default function FileTree({ selectedProject, onFileOpen, revealDirectory 
           renameInputRef={renameInputRef}
           operationLoading={operationLoading}
         />
+        </div>
       </ScrollArea>
 
       {selectedImage && (
@@ -303,40 +305,40 @@ export default function FileTree({ selectedProject, onFileOpen, revealDirectory 
 
       {/* Delete Confirmation Dialog */}
       {operations.deleteConfirmation.isOpen && operations.deleteConfirmation.item && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50">
-          <div className="mx-4 max-w-sm rounded-lg border border-border bg-background p-4 shadow-lg">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 max-md:items-end">
+          <div className="mx-4 max-w-sm rounded-lg border border-border bg-background p-4 shadow-lg max-md:mx-0 max-md:w-full max-md:max-w-none max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:px-5 max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)] max-md:pt-6 max-md:shadow-none">
             <div className="mb-4 flex items-center gap-3">
-              <div className="rounded-full bg-red-100 p-2 dark:bg-red-900/30">
+              <div className="rounded-full bg-red-100 p-2 dark:bg-red-900/30 max-md:hidden">
                 <AlertTriangle className="h-5 w-5 text-red-600 dark:text-red-400" />
               </div>
               <div>
-                <h3 className="font-medium text-foreground">
+                <h3 className="font-medium text-foreground max-md:text-[17px] max-md:font-semibold">
                   {t('fileTree.delete.title', 'Delete {{type}}', {
                     type: operations.deleteConfirmation.item.type === 'directory' ? 'Folder' : 'File'
                   })}
                 </h3>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-muted-foreground max-md:break-all max-md:text-[13px]">
                   {operations.deleteConfirmation.item.name}
                 </p>
               </div>
             </div>
-            <p className="mb-4 text-sm text-muted-foreground">
+            <p className="mb-4 text-sm text-muted-foreground max-md:mb-6 max-md:text-[15px]">
               {operations.deleteConfirmation.item.type === 'directory'
                 ? t('fileTree.delete.folderWarning', 'This folder and all its contents will be permanently deleted.')
                 : t('fileTree.delete.fileWarning', 'This file will be permanently deleted.')}
             </p>
-            <div className="flex justify-end gap-2">
+            <div className="flex justify-end gap-2 max-md:grid max-md:grid-cols-2">
               <button
                 onClick={operations.handleCancelDelete}
                 disabled={operationLoading}
-                className="rounded-md px-3 py-1.5 text-sm transition-colors hover:bg-accent"
+                className="rounded-md px-3 py-1.5 text-sm transition-colors hover:bg-accent max-md:h-11 max-md:rounded-full max-md:bg-muted max-md:text-[15px] max-md:font-semibold"
               >
                 {t('common.cancel', 'Cancel')}
               </button>
               <button
                 onClick={operations.handleConfirmDelete}
                 disabled={operationLoading}
-                className="flex items-center gap-2 rounded-md bg-red-600 px-3 py-1.5 text-sm text-white transition-colors hover:bg-red-700 disabled:opacity-50"
+                className="flex items-center gap-2 rounded-md bg-red-600 px-3 py-1.5 text-sm text-white transition-colors hover:bg-red-700 disabled:opacity-50 max-md:h-11 max-md:justify-center max-md:rounded-full max-md:bg-foreground max-md:text-[15px] max-md:font-semibold max-md:text-background"
               >
                 {operationLoading && <Loader2 className="h-4 w-4 animate-spin" />}
                 {t('fileTree.delete.confirm', 'Delete')}
@@ -351,9 +353,10 @@ export default function FileTree({ selectedProject, onFileOpen, revealDirectory 
         <div
           className={cn(
             'fixed bottom-4 right-4 z-[9999] px-4 py-2 rounded-lg shadow-lg flex items-center gap-2 animate-in slide-in-from-bottom-2',
+            'max-md:bottom-[calc(env(safe-area-inset-bottom)+1rem)] max-md:left-4 max-md:right-4 max-md:min-h-12 max-md:rounded-full max-md:px-5 max-md:shadow-none',
             toast.type === 'success'
-              ? 'bg-green-600 text-white'
-              : 'bg-red-600 text-white'
+              ? 'bg-green-600 text-white max-md:bg-foreground max-md:text-background'
+              : 'bg-red-600 text-white max-md:bg-foreground max-md:text-background'
           )}
         >
           {toast.type === 'success' ? (
@@ -361,7 +364,7 @@ export default function FileTree({ selectedProject, onFileOpen, revealDirectory 
           ) : (
             <X className="h-4 w-4" />
           )}
-          <span className="text-sm">{toast.message}</span>
+          <span className="text-sm max-md:min-w-0 max-md:truncate max-md:text-[15px]">{toast.message}</span>
         </div>
       )}
     </div>

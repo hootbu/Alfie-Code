@@ -283,7 +283,7 @@ export default function FileContextMenu({
           aria-label={t('fileTree.context.menuLabel', 'File context menu')}
           style={{ position: 'fixed', left: menuPosition.x, top: menuPosition.y, zIndex: 9999 }}
           className={cn(
-            'min-w-[180px] py-1 px-1',
+            'min-w-[180px] py-1 px-1 max-md:min-w-[220px] max-md:rounded-2xl max-md:p-1.5',
             'bg-popover border border-border rounded-lg shadow-lg',
             'animate-in fade-in-0 zoom-in-95',
             'data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95',
@@ -304,7 +304,7 @@ export default function FileContextMenu({
                   disabled={isLoading || action.isDisabled}
                   onClick={() => runMenuActionAndClose(action.onSelect)}
                   className={cn(
-                    'w-full flex items-center gap-3 px-3 py-2 text-sm text-left rounded-md transition-colors',
+                    'w-full flex items-center gap-3 px-3 py-2 text-sm text-left rounded-md transition-colors max-md:min-h-12 max-md:rounded-xl max-md:text-[15px]',
                     'focus:outline-none focus:bg-accent',
                     action.isDisabled
                       ? 'opacity-50 cursor-not-allowed'
@@ -316,7 +316,7 @@ export default function FileContextMenu({
                 >
                   {action.icon && <action.icon className="h-4 w-4 flex-shrink-0" />}
                   <span className="flex-1">{action.label}</span>
-                  {action.shortcut && <span className="font-mono text-xs text-muted-foreground">{action.shortcut}</span>}
+                  {action.shortcut && <span className="font-mono text-xs text-muted-foreground max-md:hidden">{action.shortcut}</span>}
                 </button>
               </Fragment>
             ))

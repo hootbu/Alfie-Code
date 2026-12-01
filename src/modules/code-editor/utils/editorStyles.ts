@@ -75,5 +75,19 @@ export const getEditorStyles = (isDarkMode: boolean) => {
       opacity: 0.5;
       cursor: not-allowed;
     }
+
+    @media (max-width: 767px) {
+      .cm-editor-toolbar-panel {
+        padding: 2px 8px;
+        font-size: 13px;
+      }
+
+      .cm-diff-nav-btn,
+      .cm-toolbar-btn {
+        min-width: 44px;
+        min-height: 44px;
+        border-radius: 9999px;
+      }
+    }
   `;
 };

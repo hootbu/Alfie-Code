@@ -7,12 +7,15 @@ import {
   Grid,
   HelpCircle,
   List,
+  MoreVertical,
   Plus,
   Search,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/shared/utils';
+import { ActionMenu } from '@/shared/ui';
+import type { ActionMenuItem } from '@/shared/ui';
 import type { PrdFile, TaskBoardSortField, TaskBoardSortOrder, TaskBoardView } from '@/shared/types';
 import TaskFiltersPanel from '@/modules/task-master/TaskFiltersPanel';
 import TaskQuickSortBar from '@/modules/task-master/TaskQuickSortBar';
@@ -78,6 +81,20 @@ export default function TaskBoardToolbar({
   const { t } = useTranslation('tasks');
   const [isPrdDropdownOpen, setIsPrdDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const canCreateTask = hasTaskMasterConfigured || totalTaskCount > 0;
+
+  const mobileMenuItems: ActionMenuItem[] = [
+    { key: 'view-kanban', label: t('views.kanban'), icon: Columns, disabled: viewMode === 'kanban', onSelect: () => onViewModeChange('kanban') },
+    { key: 'view-list', label: t('views.list'), icon: List, disabled: viewMode === 'list', onSelect: () => onViewModeChange('list') },
+    { key: 'view-grid', label: t('views.grid'), icon: Grid, disabled: viewMode === 'grid', onSelect: () => onViewModeChange('grid') },
+    ...(hasProject
+      ? [
+          { key: 'create-prd', label: existingPrds.length > 0 ? t('buttons.createNewPRD') : t('buttons.addPRD'), icon: FileText, showDividerBefore: true, onSelect: onCreatePrd },
+          ...existingPrds.map((prd) => ({ key: `prd-${prd.name}`, label: prd.name, icon: FileText, onSelect: () => onOpenPrd(prd) })),
+          { key: 'help', label: t('buttons.help'), icon: HelpCircle, showDividerBefore: true, onSelect: onOpenHelp },
+        ]
+      : []),
+  ];
 
   useEffect(() => {
     const handleMouseDown = (event: MouseEvent) => {
@@ -92,19 +109,55 @@ export default function TaskBoardToolbar({
 
   return (
     <>
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="relative max-w-md flex-1">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between max-md:flex-row max-md:items-center max-md:gap-1">
+        <div className="relative max-w-md flex-1 max-md:min-w-0 max-md:max-w-none">
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 max-md:left-4 max-md:text-muted-foreground" />
           <input
             type="text"
             value={searchTerm}
             onChange={(event) => onSearchTermChange(event.target.value)}
             placeholder={t('search.placeholder')}
-            className="w-full rounded-lg border border-gray-300 bg-white py-2 pl-10 pr-4 text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
+            className="w-full rounded-lg border border-gray-300 bg-white py-2 pl-10 pr-4 text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-white max-md:h-12 max-md:rounded-2xl max-md:border-foreground/[0.08] max-md:bg-card max-md:pl-11 max-md:text-base max-md:text-foreground max-md:focus:outline-none dark:max-md:border-foreground/[0.08] dark:max-md:bg-card"
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex shrink-0 items-center md:hidden">
+          <button
+            type="button"
+            onClick={onToggleFilters}
+            aria-label={t('filters.button')}
+            aria-pressed={showFilters}
+            className={cn(
+              'flex h-11 w-11 items-center justify-center rounded-full text-foreground active:bg-foreground/10',
+              showFilters && 'bg-foreground/10',
+            )}
+          >
+            <Filter className="h-5 w-5" />
+          </button>
+
+          {hasProject && canCreateTask && (
+            <button
+              type="button"
+              onClick={onOpenCreateTask}
+              aria-label={t('buttons.addTask')}
+              className="flex h-11 w-11 items-center justify-center rounded-full text-foreground active:bg-foreground/10"
+            >
+              <Plus className="h-[22px] w-[22px]" />
+            </button>
+          )}
+
+          <ActionMenu
+            label={t('chat:input.moreOptions')}
+            icon={MoreVertical}
+            iconOnly
+            variant="ghost"
+            triggerClassName="h-11 w-11 rounded-full p-0 text-foreground active:bg-foreground/10 [&_svg]:h-5 [&_svg]:w-5"
+            menuClassName="max-h-[60vh] overflow-y-auto rounded-2xl"
+            items={mobileMenuItems}
+          />
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 max-md:hidden">
           <div className="flex rounded-lg bg-gray-100 p-1 dark:bg-gray-800">
             <button
               onClick={() => onViewModeChange('kanban')}
@@ -231,7 +284,7 @@ export default function TaskBoardToolbar({
                 )}
               </div>
 
-              {(hasTaskMasterConfigured || totalTaskCount > 0) && (
+              {canCreateTask && (
                 <button
                   onClick={onOpenCreateTask}
                   className="flex items-center gap-2 rounded-lg bg-blue-600 px-3 py-2 font-medium text-white hover:bg-blue-700"
@@ -262,7 +315,9 @@ export default function TaskBoardToolbar({
         onClearFilters={onClearFilters}
       />
 
-      <TaskQuickSortBar sortField={sortField} sortOrder={sortOrder} onSortChange={onSortChange} />
+      <div className="max-md:hidden">
+        <TaskQuickSortBar sortField={sortField} sortOrder={sortOrder} onSortChange={onSortChange} />
+      </div>
     </>
   );
 }

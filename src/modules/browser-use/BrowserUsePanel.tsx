@@ -362,17 +362,17 @@ export default function BrowserUsePanel({ isVisible, onShowSettings }: BrowserUs
   };
 
   const renderEmptyState = () => (
-    <div className="flex min-h-0 flex-1 items-center justify-center p-6">
-      <div className="w-full max-w-2xl rounded-md border border-border bg-card/40 p-5 shadow-sm">
+    <div className="flex min-h-0 flex-1 items-center justify-center p-6 max-md:items-start max-md:overflow-y-auto max-md:px-4 max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)] max-md:pt-4">
+      <div className="w-full max-w-2xl rounded-md border border-border bg-card/40 p-5 shadow-sm max-md:border-0 max-md:bg-transparent max-md:p-0 max-md:shadow-none">
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-background">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-background max-md:hidden">
             <MonitorPlay className="h-5 w-5 text-primary" />
           </div>
           <div className="min-w-0">
-            <div className="text-sm font-semibold text-foreground">
+            <div className="text-sm font-semibold text-foreground max-md:text-[17px]">
               {status?.enabled ? t('browserUse.emptyTitleEnabled') : t('browserUse.emptyTitleDisabled')}
             </div>
-            <p className="mt-1 max-w-xl text-sm leading-6 text-muted-foreground">
+            <p className="mt-1 max-w-xl text-sm leading-6 text-muted-foreground max-md:text-[15px]">
               {status?.enabled
                 ? t('browserUse.emptyDescEnabled')
                 : t('browserUse.emptyDescDisabled')}
@@ -381,13 +381,13 @@ export default function BrowserUsePanel({ isVisible, onShowSettings }: BrowserUs
         </div>
 
         {needsBrowserBinaries && (
-          <div className="mt-4 rounded-md border border-border bg-muted/30 p-3">
+          <div className="mt-4 rounded-md border border-border bg-muted/30 p-3 max-md:rounded-[20px] max-md:border-foreground/[0.08] max-md:bg-card max-md:p-4">
             <div className="text-sm font-medium text-foreground">{t('browserUse.runtimeSetupTitle')}</div>
             <p className="mt-1 text-sm text-muted-foreground">{status?.message}</p>
             <Button
               type="button"
               size="sm"
-              className="mt-3"
+              className="mt-3 max-md:h-11 max-md:rounded-full max-md:bg-foreground max-md:px-5 max-md:font-semibold max-md:text-background"
               onClick={installBrowserBinaries}
               disabled={isBusy || isInstalling || status?.installInProgress}
             >
@@ -401,14 +401,14 @@ export default function BrowserUsePanel({ isVisible, onShowSettings }: BrowserUs
           </div>
         )}
 
-        <div className="mt-5 grid gap-2 sm:grid-cols-2">
+        <div className="mt-5 grid gap-2 sm:grid-cols-2 max-md:grid-cols-1">
           {PROMPT_KEYS.map((promptKey) => (
-            <div key={promptKey} className="rounded-md border border-border/70 bg-background/70 p-3">
+            <div key={promptKey} className="rounded-md border border-border/70 bg-background/70 p-3 max-md:rounded-[20px] max-md:border-foreground/[0.08] max-md:bg-card max-md:p-4">
               <div className="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
                 <Bot className="h-3.5 w-3.5" />
                 {t('browserUse.promptLabel')}
               </div>
-              <p className="text-sm leading-6 text-foreground">{t(promptKey)}</p>
+              <p className="text-sm leading-6 text-foreground max-md:text-[15px]">{t(promptKey)}</p>
             </div>
           ))}
         </div>
@@ -417,7 +417,7 @@ export default function BrowserUsePanel({ isVisible, onShowSettings }: BrowserUs
   );
 
   const renderBrowserScreen = (fullscreen = false) => (
-    <div className={cn('flex flex-1 items-center justify-center bg-neutral-950', fullscreen ? 'min-h-[80vh]' : 'min-h-[420px]')}>
+    <div className={cn('flex flex-1 items-center justify-center bg-neutral-950', fullscreen ? 'min-h-[80vh]' : 'min-h-[420px]', 'max-md:min-h-[240px]')}>
       {selectedSession?.screenshotDataUrl ? (
         <div
           className={cn(
@@ -470,7 +470,7 @@ export default function BrowserUsePanel({ isVisible, onShowSettings }: BrowserUs
     <div className="flex flex-1 flex-col">
       {renderBrowserScreen(fullscreen)}
       {selectedSession?.status === 'ready' && (
-        <div className="flex flex-wrap items-center gap-2 border-t border-border/60 bg-background px-3 py-2">
+        <div className="flex flex-wrap items-center gap-2 border-t border-border/60 bg-background px-3 py-2 max-md:grid max-md:grid-cols-3 max-md:border-foreground/[0.08] max-md:p-3 max-md:pb-[calc(env(safe-area-inset-bottom)+0.75rem)]">
           <Input
             value={inputText}
             onChange={(event) => setInputText(event.target.value)}
@@ -483,13 +483,13 @@ export default function BrowserUsePanel({ isVisible, onShowSettings }: BrowserUs
             disabled={isInputPending || isRefreshing}
             placeholder={t('browserUse.inputPlaceholder')}
             aria-label={t('browserUse.inputPlaceholder')}
-            className="min-w-[200px] flex-1"
+            className="min-w-[200px] flex-1 max-md:col-span-2 max-md:h-12 max-md:min-w-0 max-md:rounded-2xl max-md:border-foreground/[0.08] max-md:bg-card max-md:text-base"
           />
-          <Button variant="outline" size="sm" onClick={() => void submitInputText()} disabled={!inputText || isInputPending || isRefreshing}>{t('browserUse.inputSend')}</Button>
-          <Button variant="outline" size="sm" onClick={() => void sendInput({ type: 'key', key: 'Backspace' })} disabled={isInputPending || isRefreshing}>{t('browserUse.inputBackspace')}</Button>
-          <Button variant="outline" size="sm" onClick={() => void sendInput({ type: 'key', key: 'Tab' })} disabled={isInputPending || isRefreshing}>{t('browserUse.inputTab')}</Button>
-          <Button variant="outline" size="sm" onClick={() => void sendInput({ type: 'key', key: 'Enter' })} disabled={isInputPending || isRefreshing}>{t('browserUse.inputEnter')}</Button>
-          <span className="w-full text-xs text-muted-foreground">{t('browserUse.inputHint')}</span>
+          <Button variant="outline" size="sm" className="max-md:h-12 max-md:rounded-full max-md:border-0 max-md:bg-foreground max-md:font-semibold max-md:text-background" onClick={() => void submitInputText()} disabled={!inputText || isInputPending || isRefreshing}>{t('browserUse.inputSend')}</Button>
+          <Button variant="outline" size="sm" className="max-md:h-11 max-md:rounded-full max-md:border-0 max-md:bg-muted max-md:px-2" onClick={() => void sendInput({ type: 'key', key: 'Backspace' })} disabled={isInputPending || isRefreshing}>{t('browserUse.inputBackspace')}</Button>
+          <Button variant="outline" size="sm" className="max-md:h-11 max-md:rounded-full max-md:border-0 max-md:bg-muted max-md:px-2" onClick={() => void sendInput({ type: 'key', key: 'Tab' })} disabled={isInputPending || isRefreshing}>{t('browserUse.inputTab')}</Button>
+          <Button variant="outline" size="sm" className="max-md:h-11 max-md:rounded-full max-md:border-0 max-md:bg-muted max-md:px-2" onClick={() => void sendInput({ type: 'key', key: 'Enter' })} disabled={isInputPending || isRefreshing}>{t('browserUse.inputEnter')}</Button>
+          <span className="w-full text-xs text-muted-foreground max-md:col-span-3 max-md:text-[13px]">{t('browserUse.inputHint')}</span>
         </div>
       )}
     </div>
@@ -497,23 +497,23 @@ export default function BrowserUsePanel({ isVisible, onShowSettings }: BrowserUs
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-background">
-      <div className="flex items-center justify-between gap-3 border-b border-border/60 px-4 py-3">
+      <div className="flex items-center justify-between gap-3 border-b border-border/60 px-4 py-3 max-md:border-foreground/[0.08] max-md:py-2 max-md:pr-2">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <MonitorPlay className="h-4 w-4 text-primary" />
-            <h3 className="text-sm font-semibold text-foreground">{t('browserUse.title')}</h3>
+            <MonitorPlay className="h-4 w-4 text-primary max-md:hidden" />
+            <h3 className="text-sm font-semibold text-foreground max-md:text-[15px]">{t('browserUse.title')}</h3>
             <Badge variant="outline" className={cn('text-[10px]', getRuntimeTone(status, isInstalling))}>
               {runtimeLabel}
             </Badge>
           </div>
-          <p className="mt-0.5 text-xs text-muted-foreground">{t('browserUse.subtitle')}</p>
+          <p className="mt-0.5 text-xs text-muted-foreground max-md:truncate max-md:text-[13px]">{t('browserUse.subtitle')}</p>
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 max-md:shrink-0 max-md:gap-0">
           {onShowSettings && (
             <Button
               variant="ghost"
               size="sm"
-              className="h-7 w-7 p-0"
+              className="h-7 w-7 p-0 max-md:h-11 max-md:w-11 max-md:rounded-full max-md:active:bg-foreground/10 max-md:[&_svg]:h-5 max-md:[&_svg]:w-5"
               onClick={() => onShowSettings('browser')}
               title={t('browserUse.openSettings')}
               aria-label={t('browserUse.openSettings')}
@@ -524,7 +524,7 @@ export default function BrowserUsePanel({ isVisible, onShowSettings }: BrowserUs
           <Button
             variant="ghost"
             size="sm"
-            className="h-7 w-7 p-0"
+            className="h-7 w-7 p-0 max-md:h-11 max-md:w-11 max-md:rounded-full max-md:active:bg-foreground/10 max-md:[&_svg]:h-5 max-md:[&_svg]:w-5"
             onClick={() => void refresh()}
             disabled={isRefreshing || isBusy || isInputPending}
             title={t('browserUse.refreshSessions')}
@@ -536,28 +536,28 @@ export default function BrowserUsePanel({ isVisible, onShowSettings }: BrowserUs
       </div>
 
       {error && (
-        <div className="border-b border-destructive/20 bg-destructive/10 px-4 py-2 text-sm text-destructive">
+        <div className="border-b border-destructive/20 bg-destructive/10 px-4 py-2 text-sm text-destructive max-md:text-[13px]">
           {error}
         </div>
       )}
 
       {sessions.length > 0 && (
-        <div className="border-b border-border/60 bg-muted/20 px-3 py-2 lg:hidden">
-          <div className="flex gap-2 overflow-x-auto">
+        <div className="border-b border-border/60 bg-muted/20 px-3 py-2 lg:hidden max-md:border-0 max-md:bg-background max-md:px-0">
+          <div className="flex gap-2 overflow-x-auto max-md:px-4 max-md:[scrollbar-width:none]">
             {sessions.map((session) => (
               <button
                 key={session.id}
                 type="button"
                 onClick={() => setSelectedSessionId(session.id)}
                 className={cn(
-                  'flex min-w-[180px] items-center gap-2 rounded-md border px-2.5 py-2 text-left',
+                  'flex min-w-[180px] items-center gap-2 rounded-md border px-2.5 py-2 text-left max-md:h-10 max-md:min-w-0 max-md:max-w-[220px] max-md:shrink-0 max-md:rounded-full max-md:border-0 max-md:px-4',
                   selectedSession?.id === session.id
-                    ? 'border-primary/40 bg-primary/5'
-                    : 'border-border bg-background',
+                    ? 'border-primary/40 bg-primary/5 max-md:bg-foreground max-md:text-background'
+                    : 'border-border bg-background max-md:bg-card',
                 )}
               >
                 <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', getStatusDot(session.status))} />
-                <span className="min-w-0 flex-1 truncate text-xs font-medium text-foreground">
+                <span className="min-w-0 flex-1 truncate text-xs font-medium text-foreground max-md:text-[13px] max-md:text-inherit">
                   {session.title || getDomain(session.url, t)}
                 </span>
               </button>
@@ -568,7 +568,7 @@ export default function BrowserUsePanel({ isVisible, onShowSettings }: BrowserUs
 
       <div className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px]">
         <main className="flex min-h-0 flex-col overflow-hidden">
-          <div className="flex items-center justify-between gap-3 border-b border-border/60 bg-muted/20 px-4 py-2.5 text-xs text-muted-foreground">
+          <div className="flex items-center justify-between gap-3 border-b border-border/60 bg-muted/20 px-4 py-2.5 text-xs text-muted-foreground max-md:hidden">
             <div className="min-w-0 truncate">
               {t('browserUse.activeCount', { n: activeSessions.length })}
               <span className="px-1.5">/</span>
@@ -582,17 +582,17 @@ export default function BrowserUsePanel({ isVisible, onShowSettings }: BrowserUs
           {sessions.length === 0 ? (
             renderEmptyState()
           ) : (
-            <div className="min-h-0 flex-1 overflow-auto bg-muted/20 p-4">
-              <div className="mx-auto flex min-h-[500px] max-w-7xl flex-col overflow-hidden rounded-md border border-border bg-background shadow-sm">
-                <div className="flex flex-wrap items-center gap-2 border-b border-border/60 px-3 py-2">
-                  <Badge variant="outline" className={selectedSession ? cn('text-[10px]', getStatusTone(selectedSession.status)) : 'text-[10px]'}>
+            <div className="min-h-0 flex-1 overflow-auto bg-muted/20 p-4 max-md:overflow-x-hidden max-md:bg-background max-md:p-0">
+              <div className="mx-auto flex min-h-[500px] max-w-7xl flex-col overflow-hidden rounded-md border border-border bg-background shadow-sm max-md:min-h-full max-md:rounded-none max-md:border-0 max-md:shadow-none">
+                <div className="flex flex-wrap items-center gap-2 border-b border-border/60 px-3 py-2 max-md:flex-nowrap max-md:gap-1 max-md:border-foreground/[0.08] max-md:py-1.5 max-md:pl-4 max-md:pr-1">
+                  <Badge variant="outline" className={cn('text-[10px] max-md:hidden', selectedSession && getStatusTone(selectedSession.status))}>
                     {getStatusLabel(selectedSession?.status, t)}
                   </Badge>
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-sm font-medium text-foreground">
+                    <div className="truncate text-sm font-medium text-foreground max-md:text-[15px]">
                       {selectedSession?.title || getDomain(selectedSession?.url || null, t)}
                     </div>
-                    <div className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+                    <div className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground max-md:text-[13px]">
                       <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                       <span className="truncate">{selectedSession?.url || t('browserUse.noPageLoaded')}</span>
                     </div>
@@ -600,13 +600,13 @@ export default function BrowserUsePanel({ isVisible, onShowSettings }: BrowserUs
                   <div className="hidden text-xs text-muted-foreground md:block">
                     {formatAction(selectedSession?.lastAction || null, t)}
                   </div>
-                  <Button variant="ghost" size="sm" className="h-8 w-8 p-0" onClick={() => setIsFullscreen(true)} disabled={!selectedSession?.screenshotDataUrl} title={t('browserUse.fullScreen')} aria-label={t('browserUse.fullScreen')}>
+                  <Button variant="ghost" size="sm" className="h-8 w-8 p-0 max-md:shrink-0 max-md:h-11 max-md:w-11 max-md:rounded-full max-md:active:bg-foreground/10 max-md:[&_svg]:h-5 max-md:[&_svg]:w-5" onClick={() => setIsFullscreen(true)} disabled={!selectedSession?.screenshotDataUrl} title={t('browserUse.fullScreen')} aria-label={t('browserUse.fullScreen')}>
                     <Expand className="h-4 w-4" />
                   </Button>
-                  <Button variant="ghost" size="sm" className="h-8 w-8 p-0 lg:hidden" onClick={stopSession} disabled={isBusy || !selectedSession || selectedSession.status !== 'ready'} title={t('browserUse.stopSession')} aria-label={t('browserUse.stopSession')}>
+                  <Button variant="ghost" size="sm" className="h-8 w-8 p-0 lg:hidden max-md:shrink-0 max-md:h-11 max-md:w-11 max-md:rounded-full max-md:active:bg-foreground/10 max-md:[&_svg]:h-5 max-md:[&_svg]:w-5" onClick={stopSession} disabled={isBusy || !selectedSession || selectedSession.status !== 'ready'} title={t('browserUse.stopSession')} aria-label={t('browserUse.stopSession')}>
                     <Square className="h-4 w-4" />
                   </Button>
-                  <Button variant="ghost" size="sm" className="h-8 w-8 p-0 lg:hidden" onClick={deleteSession} disabled={isBusy || !selectedSession} title={t('browserUse.deleteSession')} aria-label={t('browserUse.deleteSession')}>
+                  <Button variant="ghost" size="sm" className="h-8 w-8 p-0 lg:hidden max-md:shrink-0 max-md:h-11 max-md:w-11 max-md:rounded-full max-md:active:bg-foreground/10 max-md:[&_svg]:h-5 max-md:[&_svg]:w-5" onClick={deleteSession} disabled={isBusy || !selectedSession} title={t('browserUse.deleteSession')} aria-label={t('browserUse.deleteSession')}>
                     <Trash2 className="h-4 w-4" />
                   </Button>
                 </div>
@@ -673,13 +673,13 @@ export default function BrowserUsePanel({ isVisible, onShowSettings }: BrowserUs
       </div>
 
       {isFullscreen && selectedSession && (
-        <div className="fixed inset-0 z-50 bg-black/90 p-6">
-          <div className="flex h-full flex-col rounded-md border border-white/10 bg-black">
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 text-sm text-white/80">
+        <div className="fixed inset-0 z-50 bg-black/90 p-6 max-md:bg-black max-md:p-0 max-md:pt-[env(safe-area-inset-top)]">
+          <div className="flex h-full flex-col rounded-md border border-white/10 bg-black max-md:rounded-none max-md:border-0">
+            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 text-sm text-white/80 max-md:h-14 max-md:gap-2 max-md:py-0 max-md:pr-1 max-md:text-[15px]">
               <div className="min-w-0 truncate">{selectedSession.title || selectedSession.url || t('browserUse.sessionFallback')}</div>
-              <Button variant="outline" size="sm" onClick={() => setIsFullscreen(false)}>
-                <X className="h-4 w-4" />
-                {t('browserUse.close')}
+              <Button variant="outline" size="sm" className="max-md:h-11 max-md:w-11 max-md:shrink-0 max-md:rounded-full max-md:border-0 max-md:bg-transparent max-md:p-0 max-md:text-white max-md:active:bg-white/10" aria-label={t('browserUse.close')} onClick={() => setIsFullscreen(false)}>
+                <X className="h-4 w-4 max-md:h-[22px] max-md:w-[22px]" />
+                <span className="max-md:hidden">{t('browserUse.close')}</span>
               </Button>
             </div>
             {renderBrowserSurface(true)}

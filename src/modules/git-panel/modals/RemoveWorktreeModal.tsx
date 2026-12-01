@@ -48,17 +48,17 @@ export default function RemoveWorktreeModal({
   const isDirty = worktree.changedFileCount > 0;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 max-md:items-end max-md:p-0">
+      <div className="fixed inset-0 bg-black/60 backdrop-blur-sm max-md:backdrop-blur-none" onClick={onClose} />
       <div
-        className="relative w-full max-w-md overflow-hidden rounded-xl border border-border bg-card shadow-2xl"
+        className="relative w-full max-w-md overflow-hidden rounded-xl border border-border bg-card shadow-2xl max-md:overflow-y-auto max-md:max-h-[90dvh] max-md:max-w-none max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:bg-background max-md:pb-[env(safe-area-inset-bottom)] max-md:shadow-none"
         role="dialog"
         aria-modal="true"
         aria-labelledby="remove-worktree-title"
       >
-        <div className="p-6">
+        <div className="p-6 max-md:px-5 max-md:pb-4">
           <div className="mb-4 flex items-center">
-            <div className="mr-3 rounded-full bg-red-100 p-2 dark:bg-red-900/30">
+            <div className="mr-3 rounded-full bg-red-100 p-2 dark:bg-red-900/30 max-md:hidden">
               <Trash2 className="h-4 w-4 text-red-600 dark:text-red-400" />
             </div>
             <h3 id="remove-worktree-title" className="text-lg font-semibold text-foreground">
@@ -82,7 +82,7 @@ export default function RemoveWorktreeModal({
                 type="checkbox"
                 checked={deleteBranch}
                 onChange={(event) => setDeleteBranch(event.target.checked)}
-                className="h-4 w-4 rounded border-border accent-primary"
+                className="h-4 w-4 rounded border-border accent-primary max-md:h-5 max-md:w-5 max-md:shrink-0 max-md:accent-foreground"
               />
               {t('git:remove.alsoDeleteBranch')} <span className="font-mono">{worktree.branch}</span>
             </label>
@@ -94,23 +94,23 @@ export default function RemoveWorktreeModal({
                 type="checkbox"
                 checked={force}
                 onChange={(event) => setForce(event.target.checked)}
-                className="h-4 w-4 rounded border-border accent-primary"
+                className="h-4 w-4 rounded border-border accent-primary max-md:h-5 max-md:w-5 max-md:shrink-0 max-md:accent-foreground"
               />
               {t('git:remove.discardChanges')}
             </label>
           )}
 
-          <div className="mt-4 flex justify-end space-x-3">
+          <div className="mt-4 flex justify-end space-x-3 max-md:grid max-md:grid-cols-2 max-md:gap-3 max-md:space-x-0">
             <button
               onClick={onClose}
-              className="rounded-lg px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              className="rounded-lg px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground max-md:h-11 max-md:rounded-full max-md:bg-muted max-md:text-[15px] max-md:font-semibold max-md:text-foreground max-md:hover:bg-muted"
             >
               {t('git:confirm.cancel')}
             </button>
             <button
               onClick={() => void handleRemove()}
               disabled={isRemoving || (isDirty && !force)}
-              className="flex items-center space-x-2 rounded-lg bg-red-600 px-4 py-2 text-sm text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex items-center space-x-2 rounded-lg bg-red-600 px-4 py-2 text-sm text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50 max-md:h-11 max-md:justify-center max-md:gap-2 max-md:space-x-0 max-md:rounded-full max-md:!bg-foreground max-md:text-[15px] max-md:font-semibold max-md:!text-background"
             >
               {isRemoving ? (
                 <>

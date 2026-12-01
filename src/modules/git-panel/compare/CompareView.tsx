@@ -95,8 +95,8 @@ export default function CompareView({
 
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
-      <div className="flex items-center gap-2 border-b border-border/60 px-3 py-2">
-        <label htmlFor="compare-base-branch" className="shrink-0 text-xs font-medium text-muted-foreground">
+      <div className="flex items-center gap-2 border-b border-border/60 px-3 py-2 max-md:border-b-0 max-md:pb-1 max-md:pt-1">
+        <label htmlFor="compare-base-branch" className="shrink-0 text-xs font-medium text-muted-foreground max-md:pl-1 max-md:text-[13px]">
           {t('git:compare.baseLabel')}
         </label>
         <select
@@ -104,7 +104,7 @@ export default function CompareView({
           value={base}
           disabled={!hasBases}
           onChange={(event) => handleBaseChange(event.target.value)}
-          className="min-w-0 flex-1 rounded-lg border border-border bg-background px-2 py-1 text-sm text-foreground focus:border-primary/30 focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:opacity-50"
+          className="min-w-0 flex-1 rounded-lg border border-border bg-background px-2 py-1 text-sm text-foreground focus:border-primary/30 focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:opacity-50 max-md:h-12 max-md:rounded-2xl max-md:border-foreground/[0.08] max-md:bg-card max-md:px-4 max-md:text-base max-md:focus:ring-0"
         >
           {!hasBases && <option value="">{t('git:compare.noBranches')}</option>}
           {localBranches.length > 0 && (
@@ -130,16 +130,16 @@ export default function CompareView({
           type="button"
           onClick={refresh}
           disabled={!base || isLoading}
-          className="shrink-0 rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50"
+          className="shrink-0 rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50 max-md:flex max-md:h-11 max-md:w-11 max-md:items-center max-md:justify-center max-md:rounded-full max-md:p-0 max-md:text-foreground max-md:hover:bg-transparent max-md:active:bg-foreground/10"
           title={t('git:compare.refresh')}
         >
-          <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
+          <RefreshCw className={`h-4 w-4 max-md:h-5 max-md:w-5 ${isLoading ? 'animate-spin' : ''}`} />
         </button>
       </div>
 
       {base && !error && !showSpinner && (
-        <div className="flex items-center justify-between gap-2 border-b border-border/60 bg-muted/30 px-3 py-1.5 text-xs text-muted-foreground">
-          <span className="truncate font-semibold uppercase tracking-wide">
+        <div className="flex items-center justify-between gap-2 border-b border-border/60 bg-muted/30 px-3 py-1.5 text-xs text-muted-foreground max-md:border-b-0 max-md:bg-transparent max-md:px-5 max-md:pb-2 max-md:pt-2 max-md:text-[13px]">
+          <span className="truncate font-semibold uppercase tracking-wide max-md:font-medium max-md:normal-case max-md:tracking-normal">
             {/* Ref names are case-sensitive, so the base keeps its own casing. */}
             <Trans
               i18nKey="git:compare.summary"
@@ -159,7 +159,7 @@ export default function CompareView({
         </div>
       )}
 
-      <div className="flex-1 overflow-y-auto">
+      <div className="flex-1 overflow-y-auto max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)]">
         {showSpinner ? (
           <div className="flex h-32 items-center justify-center">
             <RefreshCw className="h-5 w-5 animate-spin text-muted-foreground" />
@@ -182,7 +182,7 @@ export default function CompareView({
             <p className="text-sm">{base ? t('git:compare.noChanges', { base }) : t('git:compare.noBranches')}</p>
           </div>
         ) : (
-          <div className={isMobile ? 'pb-4' : ''}>
+          <div className="max-md:mx-3 max-md:overflow-hidden max-md:rounded-[20px] max-md:bg-card">
             {files.map((file) => (
               <CompareFileItem
                 key={file.path}

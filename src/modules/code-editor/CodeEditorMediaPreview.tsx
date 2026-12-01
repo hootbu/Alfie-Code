@@ -210,7 +210,7 @@ export default function CodeEditorMediaPreview({
           href={currentUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center rounded-md p-1.5 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+          className="flex items-center justify-center rounded-md p-1.5 max-md:h-11 max-md:w-11 max-md:rounded-full max-md:text-foreground max-md:active:bg-foreground/10 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
           aria-label={labels.openInNewTab}
           title={labels.openInNewTab}
         >
@@ -223,7 +223,7 @@ export default function CodeEditorMediaPreview({
         <button
           type="button"
           onClick={onToggleFullscreen}
-          className="flex items-center justify-center rounded-md p-1.5 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+          className="max-md:!hidden flex items-center justify-center rounded-md p-1.5 max-md:h-11 max-md:w-11 max-md:rounded-full max-md:text-foreground max-md:active:bg-foreground/10 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
           aria-label={isFullscreen ? labels.exitFullscreen : labels.fullscreen}
           title={isFullscreen ? labels.exitFullscreen : labels.fullscreen}
         >
@@ -241,7 +241,7 @@ export default function CodeEditorMediaPreview({
       <button
         type="button"
         onClick={onClose}
-        className="flex items-center justify-center rounded-md p-1.5 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+        className="flex items-center justify-center rounded-md p-1.5 max-md:h-11 max-md:w-11 max-md:rounded-full max-md:text-foreground max-md:active:bg-foreground/10 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
         aria-label={labels.close}
         title={labels.close}
       >
@@ -253,9 +253,9 @@ export default function CodeEditorMediaPreview({
   );
 
   const header = (
-    <div className="flex flex-shrink-0 items-center justify-between border-b border-border px-3 py-1.5">
+    <div className="flex flex-shrink-0 items-center justify-between border-b border-border px-3 py-1.5 max-md:min-h-14 max-md:border-foreground/[0.08] max-md:py-0 max-md:pl-4 max-md:pr-1 max-md:pt-[env(safe-area-inset-top)]">
       <div className="flex min-w-0 flex-1 items-center gap-2">
-        <h3 className="truncate text-sm font-medium text-gray-900 dark:text-white">{file.name}</h3>
+        <h3 className="truncate text-sm font-medium text-gray-900 dark:text-white max-md:text-[17px] max-md:font-semibold max-md:text-foreground">{file.name}</h3>
       </div>
       {headerActions}
     </div>

@@ -177,14 +177,14 @@ export default function ChangesView({
 
       {!gitStatus?.error && <FileStatusLegend isMobile={isMobile} />}
 
-      <div className="flex-1 overflow-y-auto">
+      <div className="flex-1 overflow-y-auto max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)]">
         {isLoading ? (
           <div className="flex h-32 items-center justify-center">
             <RefreshCw className="h-5 w-5 animate-spin text-muted-foreground" />
           </div>
         ) : gitStatus?.hasCommits === false && hasChangedFiles(gitStatus) ? (
           <div className="flex flex-col items-center justify-center p-8 text-center">
-            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-muted/50">
+            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-muted/50 max-md:bg-transparent">
               <GitBranch className="h-7 w-7 text-muted-foreground/50" />
             </div>
             <h3 className="mb-2 text-lg font-medium text-foreground">{t('git:changes.noCommitsTitle')}</h3>
@@ -194,7 +194,7 @@ export default function ChangesView({
             <button
               onClick={() => void onCreateInitialCommit()}
               disabled={isCreatingInitialCommit}
-              className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50 max-md:h-11 max-md:rounded-full max-md:bg-foreground max-md:px-6 max-md:font-semibold max-md:text-background max-md:hover:bg-foreground max-md:active:opacity-80"
             >
               {isCreatingInitialCommit ? (
                 <>
@@ -215,10 +215,10 @@ export default function ChangesView({
             <p className="text-sm">{t('git:changes.noChanges')}</p>
           </div>
         ) : (
-          <div className={isMobile ? 'pb-4' : ''}>
+          <div>
             {/* STAGED section */}
-            <div className="flex items-center justify-between border-b border-border/60 bg-muted/30 px-3 py-1.5">
-              <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <div className="flex items-center justify-between border-b border-border/60 bg-muted/30 px-3 py-1.5 max-md:min-h-11 max-md:border-b-0 max-md:bg-transparent max-md:px-5 max-md:pb-1 max-md:pt-3">
+              <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground max-md:text-[13px] max-md:font-medium max-md:normal-case max-md:tracking-normal">
                 {t('git:changes.stagedCount', { n: selectedFiles.size })}
               </span>
               {selectedFiles.size > 0 && (
@@ -228,34 +228,36 @@ export default function ChangesView({
                     setSelectedFiles(new Set());
                     enqueueStageOp(() => onUnstageFiles(filesToUnstage));
                   }}
-                  className="text-xs text-primary transition-colors hover:text-primary/80"
+                  className="text-xs text-primary transition-colors hover:text-primary/80 max-md:-mr-2 max-md:h-11 max-md:rounded-full max-md:px-3 max-md:text-[14px] max-md:font-medium max-md:text-foreground max-md:active:bg-foreground/10"
                 >
                   {t('git:changes.unstageAll')}
                 </button>
               )}
             </div>
             {selectedFiles.size === 0 ? (
-              <div className="px-3 py-2 text-xs italic text-muted-foreground">{t('git:changes.noStagedFiles')}</div>
+              <div className="px-3 py-2 text-xs italic text-muted-foreground max-md:mx-3 max-md:flex max-md:min-h-[52px] max-md:items-center max-md:rounded-[20px] max-md:bg-card max-md:px-4 max-md:text-[13px] max-md:not-italic">{t('git:changes.noStagedFiles')}</div>
             ) : (
-              <FileChangeList
-                gitStatus={gitStatus}
-                gitDiff={gitDiff}
-                expandedFiles={expandedFiles}
-                selectedFiles={selectedFiles}
-                isMobile={isMobile}
-                wrapText={wrapText}
-                filePaths={selectedFiles}
-                onToggleSelected={toggleFileSelected}
-                onToggleExpanded={toggleFileExpanded}
-                onOpenFile={(filePath) => { void onOpenFile(filePath); }}
-                onToggleWrapText={() => onWrapTextChange(!wrapText)}
-                onRequestFileAction={requestFileAction}
-              />
+              <div className="max-md:mx-3 max-md:overflow-hidden max-md:rounded-[20px] max-md:bg-card">
+                <FileChangeList
+                  gitStatus={gitStatus}
+                  gitDiff={gitDiff}
+                  expandedFiles={expandedFiles}
+                  selectedFiles={selectedFiles}
+                  isMobile={isMobile}
+                  wrapText={wrapText}
+                  filePaths={selectedFiles}
+                  onToggleSelected={toggleFileSelected}
+                  onToggleExpanded={toggleFileExpanded}
+                  onOpenFile={(filePath) => { void onOpenFile(filePath); }}
+                  onToggleWrapText={() => onWrapTextChange(!wrapText)}
+                  onRequestFileAction={requestFileAction}
+                />
+              </div>
             )}
 
             {/* CHANGES section */}
-            <div className="flex items-center justify-between border-b border-border/60 bg-muted/30 px-3 py-1.5">
-              <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <div className="flex items-center justify-between border-b border-border/60 bg-muted/30 px-3 py-1.5 max-md:min-h-11 max-md:border-b-0 max-md:bg-transparent max-md:px-5 max-md:pb-1 max-md:pt-3">
+              <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground max-md:text-[13px] max-md:font-medium max-md:normal-case max-md:tracking-normal">
                 {t('git:changes.changesCount', { n: unstagedFiles.size })}
               </span>
               {unstagedFiles.size > 0 && (
@@ -265,29 +267,31 @@ export default function ChangesView({
                     setSelectedFiles(new Set(changedFiles));
                     enqueueStageOp(() => onStageFiles(filesToStage));
                   }}
-                  className="text-xs text-primary transition-colors hover:text-primary/80"
+                  className="text-xs text-primary transition-colors hover:text-primary/80 max-md:-mr-2 max-md:h-11 max-md:rounded-full max-md:px-3 max-md:text-[14px] max-md:font-medium max-md:text-foreground max-md:active:bg-foreground/10"
                 >
                   {t('git:changes.stageAll')}
                 </button>
               )}
             </div>
             {unstagedFiles.size === 0 ? (
-              <div className="px-3 py-2 text-xs italic text-muted-foreground">{t('git:changes.allStaged')}</div>
+              <div className="px-3 py-2 text-xs italic text-muted-foreground max-md:mx-3 max-md:flex max-md:min-h-[52px] max-md:items-center max-md:rounded-[20px] max-md:bg-card max-md:px-4 max-md:text-[13px] max-md:not-italic">{t('git:changes.allStaged')}</div>
             ) : (
-              <FileChangeList
-                gitStatus={gitStatus}
-                gitDiff={gitDiff}
-                expandedFiles={expandedFiles}
-                selectedFiles={selectedFiles}
-                isMobile={isMobile}
-                wrapText={wrapText}
-                filePaths={unstagedFiles}
-                onToggleSelected={toggleFileSelected}
-                onToggleExpanded={toggleFileExpanded}
-                onOpenFile={(filePath) => { void onOpenFile(filePath); }}
-                onToggleWrapText={() => onWrapTextChange(!wrapText)}
-                onRequestFileAction={requestFileAction}
-              />
+              <div className="max-md:mx-3 max-md:overflow-hidden max-md:rounded-[20px] max-md:bg-card">
+                <FileChangeList
+                  gitStatus={gitStatus}
+                  gitDiff={gitDiff}
+                  expandedFiles={expandedFiles}
+                  selectedFiles={selectedFiles}
+                  isMobile={isMobile}
+                  wrapText={wrapText}
+                  filePaths={unstagedFiles}
+                  onToggleSelected={toggleFileSelected}
+                  onToggleExpanded={toggleFileExpanded}
+                  onOpenFile={(filePath) => { void onOpenFile(filePath); }}
+                  onToggleWrapText={() => onWrapTextChange(!wrapText)}
+                  onRequestFileAction={requestFileAction}
+                />
+              </div>
             )}
           </div>
         )}

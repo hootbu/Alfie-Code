@@ -86,7 +86,7 @@ export default function TaskMasterPanel({ isVisible }: TaskMasterPanelProps) {
             tasks={tasks}
             onTaskClick={handleTaskClick}
             showParentTasks
-            className="flex-1 overflow-y-auto p-4"
+            className="flex-1 overflow-y-auto p-4 max-md:bg-background max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)] max-md:pt-3"
             currentProject={currentProject}
             onTaskCreated={refreshTasks}
             onShowPRDEditor={(prd) => {
@@ -138,8 +138,8 @@ export default function TaskMasterPanel({ isVisible }: TaskMasterPanelProps) {
       )}
 
       {prdNotification && (
-        <div className="animate-in slide-in-from-bottom-2 fixed bottom-4 right-4 z-50 duration-300">
-          <div className="flex items-center gap-3 rounded-lg bg-green-600 px-4 py-3 text-white shadow-lg">
+        <div className="animate-in slide-in-from-bottom-2 fixed bottom-4 right-4 z-50 duration-300 max-md:bottom-[calc(env(safe-area-inset-bottom)+1rem)] max-md:left-4">
+          <div className="flex items-center gap-3 rounded-lg bg-green-600 px-4 py-3 text-white shadow-lg max-md:min-h-12 max-md:justify-center max-md:rounded-full max-md:bg-foreground max-md:text-[15px] max-md:text-background max-md:shadow-none">
             <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
             </svg>
