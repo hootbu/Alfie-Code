@@ -184,13 +184,13 @@ export default function ProviderSelectionEmptyState({
 
   if (!selectedSession && !currentSessionId) {
     return (
-      <div className="flex h-full items-center justify-center px-4">
+      <div className="flex h-full items-center justify-center px-4 max-md:px-5">
         <div className="w-full max-w-[34.25rem]">
-          <div className="mb-8 text-center">
-            <h2 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+          <div className="mb-8 text-center max-md:mb-6">
+            <h2 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl max-md:text-2xl">
               {t("providerSelection.title")}
             </h2>
-            <p className="mt-1 text-[13px] text-muted-foreground">
+            <p className="mt-1 text-[13px] text-muted-foreground max-md:mt-2 max-md:text-[15px]">
               {t("providerSelection.description")}
             </p>
           </div>
@@ -198,26 +198,26 @@ export default function ProviderSelectionEmptyState({
           <Dialog open={dialogOpen} onOpenChange={setPickerOpen}>
             <DialogTrigger asChild>
               <Card
-                className="group mx-auto max-w-xs cursor-pointer border-border/60 transition-all duration-150 hover:border-border hover:shadow-md active:scale-[0.99]"
+                className="group mx-auto max-w-xs cursor-pointer border-border/60 transition-all duration-150 hover:border-border hover:shadow-md active:scale-[0.99] max-md:max-w-none max-md:rounded-[20px] max-md:border-0 max-md:bg-card max-md:shadow-none"
                 role="button"
                 tabIndex={0}
               >
-                <div className="flex items-center gap-2 p-3">
+                <div className="flex items-center gap-2 p-3 max-md:min-h-[64px] max-md:gap-3 max-md:px-4">
                   <LLMProviderLogo
                     provider={provider}
                     className="h-5 w-5 shrink-0"
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1">
-                      <span className="text-xs font-semibold text-foreground">
+                      <span className="text-xs font-semibold text-foreground max-md:text-[15px]">
                         {getProviderDisplayName(provider)}
                       </span>
                       <span className="text-xs text-muted-foreground">·</span>
-                      <span className="truncate text-xs text-foreground">
+                      <span className="truncate text-xs text-foreground max-md:text-[15px]">
                         {currentModelLabel}
                       </span>
                     </div>
-                    <p className="mt-0.5 text-[11px] text-muted-foreground">
+                    <p className="mt-0.5 text-[11px] text-muted-foreground max-md:text-[13px]">
                       {t("providerSelection.clickToChange", {
                         defaultValue: "Click to change model",
                       })}

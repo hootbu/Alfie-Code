@@ -10,7 +10,8 @@ import type {
   RefObject,
   TouchEvent,
 } from 'react';
-import { EraserIcon, PaperclipIcon, MessageSquareIcon, XIcon, Loader2, PencilIcon } from 'lucide-react';
+import { EraserIcon, PaperclipIcon, MessageSquareIcon, XIcon, Loader2, PencilIcon, PlusIcon } from 'lucide-react';
+import { useDeviceSettings } from '@/shared/hooks/useDeviceSettings';
 
 import { useVoiceInput } from '@/modules/chat/hooks/useVoiceInput';
 import { useVoiceAvailable } from '@/modules/chat/hooks/useVoiceAvailable';
@@ -259,6 +260,8 @@ export default function ChatComposer({
   // recording and send the transcript in one tap, the way the mic button drops it in the box.
   const voiceAvailable = useVoiceAvailable();
   const [voiceError, setVoiceError] = useState<string | null>(null);
+  const [isMobileToolsOpen, setIsMobileToolsOpen] = useState(false);
+  const { isMobile } = useDeviceSettings({ trackPWA: false });
   const voiceErrorTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const handleVoiceError = useCallback((msg: string) => {
     setVoiceError(msg);
@@ -302,7 +305,7 @@ export default function ChatComposer({
     isLoading && !hasAnyInput && !isRecording && !isTranscribing ? t('input.stop') : t('input.send');
 
   return (
-    <div className="chat-composer-shell relative flex-shrink-0 px-2 pb-2 pt-0 sm:px-4 sm:pb-4 md:px-4 md:pb-6">
+    <div className="chat-composer-shell relative flex-shrink-0 px-2 pb-2 pt-0 sm:px-4 sm:pb-4 md:px-4 md:pb-6 max-md:px-3 max-md:pb-[max(1rem,env(safe-area-inset-bottom))]">
       {!hasPendingPermissions && (
         // The outer box is inset by the shell's horizontal padding so it matches the
         // shell's content box. The input below takes its percentage width from that
@@ -420,10 +423,21 @@ export default function ChatComposer({
           frequentCommands={frequentCommands}
         />
 
+        <div className="relative flex items-end gap-2">
+        <button
+          type="button"
+          onClick={() => setIsMobileToolsOpen((open) => !open)}
+          aria-label={t('input.moreOptions', { defaultValue: 'More options' })}
+          aria-expanded={isMobileToolsOpen}
+          className={`absolute left-1.5 z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground active:bg-foreground/10 md:hidden ${isMobileToolsOpen ? 'top-1.5' : 'bottom-1.5'}`}
+        >
+          <PlusIcon className={`h-5 w-5 transition-transform duration-200 ${isMobileToolsOpen ? 'rotate-45' : ''}`} strokeWidth={2.2} />
+        </button>
         <PromptInput
           onSubmit={onSubmit as (event: FormEvent<HTMLFormElement>) => void}
           status={isLoading ? 'streaming' : 'ready'}
           className={[
+            'min-w-0 flex-1 max-md:!rounded-[28px] max-md:border max-md:border-foreground/[0.08] max-md:!bg-card max-md:shadow-none max-md:focus-within:ring-0',
             isTextareaExpanded ? 'chat-input-expanded' : '',
             hasActivityIndicator ? 'rounded-t-none' : '',
           ].filter(Boolean).join(' ')}
@@ -471,7 +485,7 @@ export default function ChatComposer({
 
           <PromptInputBody>
             <div ref={inputHighlightRef} aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
-              <div className="chat-input-placeholder block w-full whitespace-pre-wrap break-words px-4 py-2 text-sm leading-6 text-transparent">
+              <div className="chat-input-placeholder block w-full whitespace-pre-wrap break-words px-4 py-2 text-sm leading-6 text-transparent max-md:py-4 max-md:pl-14 max-md:pr-14 max-md:text-base">
                 {renderInputWithMentions(input)}
               </div>
             </div>
@@ -488,12 +502,14 @@ export default function ChatComposer({
               onFocus={() => onInputFocusChange?.(true)}
               onBlur={() => onInputFocusChange?.(false)}
               onInput={onTextareaInput}
-              placeholder={placeholder}
+              placeholder={isMobile ? t('input.placeholderShort', { defaultValue: 'Write a message' }) : placeholder}
+              rows={isMobile ? 1 : undefined}
+              className="max-md:py-4 max-md:pl-14 max-md:pr-14 max-md:text-base"
             />
         </PromptInputBody>
 
-        <PromptInputFooter className="flex-wrap gap-y-1">
-          <PromptInputTools className="min-w-0">
+        <PromptInputFooter className={`flex-wrap gap-y-1 ${isMobileToolsOpen ? '' : 'max-md:absolute max-md:bottom-0 max-md:right-0 max-md:border-0 max-md:p-1.5'}`}>
+          <PromptInputTools className={`min-w-0 ${isMobileToolsOpen ? '' : 'max-md:hidden'}`}>
             <PromptInputButton
               tooltip={{ content: t('input.attachFiles') }}
               onClick={openAttachmentPicker}
@@ -548,6 +564,7 @@ export default function ChatComposer({
           </PromptInputTools>
 
           <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <div className={`contents ${isMobileToolsOpen ? '' : 'max-md:hidden'}`}>
             <ScheduleMessagePopover
               disabled={!input.trim()}
               onSchedule={onScheduleMessage}
@@ -569,6 +586,7 @@ export default function ChatComposer({
               onSelectPermissionMode={onSelectPermissionMode}
               providerLabel={providerLabel}
             />
+            </div>
 
             {(isLoading || activity?.background) && hasAnyInput && !isRecording && !isTranscribing ? (
               // The caret-trigger menu only replaces the plain button when there is
@@ -623,7 +641,7 @@ export default function ChatComposer({
                 }
                 aria-label={submitAriaLabel}
                 title={submitAriaLabel}
-                className="h-10 w-10 sm:h-10 sm:w-10"
+                className="h-10 w-10 sm:h-10 sm:w-10 max-md:h-11 max-md:w-11 max-md:rounded-full max-md:!bg-foreground max-md:!text-background"
               >
                 {isTranscribing ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -641,6 +659,7 @@ export default function ChatComposer({
           </div>
         </PromptInputFooter>
       </PromptInput>
+        </div>
       </div>}
     </div>
   );

@@ -195,7 +195,9 @@
       "willRead": "{{provider}} bunu bir sonraki araç çağrısında okuyacak",
       "attachments_one": "{{count}} dosya eklendi",
       "attachments_other": "{{count}} dosya eklendi"
-    }
+    },
+    "moreOptions": "Diğer seçenekler",
+    "placeholderShort": "Mesaj yaz"
   },
   "composer": {
     "reasoning": "Düşünme",
@@ -476,5 +478,15 @@
     "customModelsOnlyHint": "Yerleşik {{provider}} modellerini tüm model seçicilerde gizler ve ilk modelinizi varsayılan yapar. Bir model ekleyene kadar yerleşik modeller listede kalır.",
     "builtInModelsHidden": "“Yalnızca kendi modellerimi kullan” açıkken model seçicilerde gizlenir.",
     "customModelsOnlyFailed": "Bu ayar değiştirilemedi."
+  },
+  "permissionBanner": {
+    "title": "İzin gerekiyor",
+    "tool": "Araç",
+    "allowRule": "İzin kuralı",
+    "viewInput": "Araç girdisini göster",
+    "deny": "Reddet",
+    "allowRemember": "İzin ver ve hatırla",
+    "allowSaved": "İzin ver (kayıtlı)",
+    "allowOnce": "Bir kez izin ver"
   }
 }

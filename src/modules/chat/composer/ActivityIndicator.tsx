@@ -94,7 +94,7 @@ export default function ActivityIndicator({ activity, onAbort, isInputFocused = 
     ? t('claudeStatus.elapsed.seconds', { count: seconds, defaultValue: '{{count}}s' })
     : t('claudeStatus.elapsed.minutesSeconds', { minutes, seconds, defaultValue: '{{minutes}}m {{seconds}}s' });
   const tabSurfaceClassName = [
-    'chat-activity-tab inline-flex h-8 items-center rounded-b-none rounded-t-lg border border-b-0 bg-card px-3 text-xs transition-all duration-200',
+    'chat-activity-tab inline-flex h-8 items-center rounded-b-none rounded-t-lg border border-b-0 bg-card px-3 text-xs transition-all duration-200 max-md:border-0 max-md:!bg-transparent max-md:px-1.5 max-md:text-[13px] max-md:!shadow-none',
     isInputFocused
       ? 'border-primary/30 shadow-[0_-1px_2px_hsl(var(--foreground)/0.08),1px_0_2px_hsl(var(--foreground)/0.06),-1px_0_2px_hsl(var(--foreground)/0.06)]'
       : 'border-border/50 shadow-[0_-1px_1px_hsl(var(--foreground)/0.04),1px_0_1px_hsl(var(--foreground)/0.03),-1px_0_1px_hsl(var(--foreground)/0.03)]',
@@ -109,8 +109,8 @@ export default function ActivityIndicator({ activity, onAbort, isInputFocused = 
       <div className="flex items-end justify-between gap-2">
         <div className={`${tabSurfaceClassName} min-w-0 max-w-full gap-2`}>
           <span
-            className={`h-1.5 w-1.5 shrink-0 animate-pulse rounded-full ${
-              isBackground ? 'bg-purple-500 dark:bg-purple-400' : 'bg-primary'
+            className={`h-1.5 w-1.5 shrink-0 animate-pulse rounded-full max-md:h-2 max-md:w-2 ${
+              isBackground ? 'bg-purple-500 dark:bg-purple-400' : 'bg-primary max-md:bg-[#d97757]'
             }`}
             aria-hidden
           />

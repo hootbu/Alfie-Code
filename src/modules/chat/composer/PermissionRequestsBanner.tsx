@@ -92,7 +92,9 @@ export default function PermissionRequestsBanner({
         const permissionEntry = alwaysPatterns ? null : buildClaudeToolPermissionEntry(request.toolName, rawInput);
         const settings = getClaudeSettings();
         const alreadyAllowed = permissionEntry ? settings.allowedTools.includes(permissionEntry) : false;
-        const rememberLabel = alreadyAllowed ? 'Allow (saved)' : 'Allow & remember';
+        const rememberLabel = alreadyAllowed
+          ? t('chat:permissionBanner.allowSaved', { defaultValue: 'Allow (saved)' })
+          : t('chat:permissionBanner.allowRemember', { defaultValue: 'Allow & remember' });
         const matchingRequestIds = permissionEntry
           ? pendingPermissionRequests
               .filter(
@@ -103,16 +105,16 @@ export default function PermissionRequestsBanner({
           : [request.requestId];
 
         return (
-          <Confirmation key={request.requestId} approval="pending">
+          <Confirmation key={request.requestId} approval="pending" className="max-md:rounded-3xl max-md:border-foreground/[0.08] max-md:bg-card max-md:px-4 max-md:pb-2 max-md:pt-[18px] max-md:shadow-none">
             <ConfirmationTitle className="flex items-start gap-3">
-              <ShieldAlertIcon className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+              <ShieldAlertIcon className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground max-md:hidden" />
               <ConfirmationRequest>
                 {/* One column beside the icon, so the detail lines stack under the title. */}
                 <div className="min-w-0 flex-1">
                   <div>
-                    <span className="font-medium text-foreground">Permission required</span>
-                    <span className="ml-2 text-muted-foreground">
-                      Tool: <code className="rounded bg-muted px-1.5 py-0.5 text-xs">{request.toolName}</code>
+                    <span className="font-medium text-foreground max-md:text-base max-md:font-semibold">{t('chat:permissionBanner.title', { defaultValue: 'Permission required' })}</span>
+                    <span className="ml-2 text-muted-foreground max-md:hidden">
+                      {t('chat:permissionBanner.tool', { defaultValue: 'Tool' })}: <code className="rounded bg-muted px-1.5 py-0.5 text-xs">{request.toolName}</code>
                     </span>
                   </div>
                   {alwaysPatterns && requestedPatterns.length > 0 && (
@@ -127,8 +129,8 @@ export default function PermissionRequestsBanner({
                     </div>
                   )}
                   {permissionEntry && (
-                    <div className="mt-1 text-xs text-muted-foreground">
-                      Allow rule: <code className="rounded bg-muted px-1 py-0.5 text-xs">{permissionEntry}</code>
+                    <div className="mt-1 text-xs text-muted-foreground max-md:hidden">
+                      {t('chat:permissionBanner.allowRule', { defaultValue: 'Allow rule' })}: <code className="rounded bg-muted px-1 py-0.5 text-xs">{permissionEntry}</code>
                     </div>
                   )}
                 </div>
@@ -136,9 +138,15 @@ export default function PermissionRequestsBanner({
             </ConfirmationTitle>
 
             {rawInput && (
-              <details className="mt-2">
+              <pre className="mb-3.5 mt-2.5 hidden max-h-24 overflow-hidden whitespace-pre-wrap break-all rounded-xl bg-background px-3 py-2.5 font-mono text-[13px] leading-snug text-foreground max-md:block">
+                {rawInput}
+              </pre>
+            )}
+
+            {rawInput && (
+              <details className="mt-2 max-md:hidden">
                 <summary className="cursor-pointer text-xs text-muted-foreground hover:text-foreground">
-                  View tool input
+                  {t('chat:permissionBanner.viewInput', { defaultValue: 'View tool input' })}
                 </summary>
                 <pre className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap rounded-md border bg-muted/50 p-2 text-xs text-muted-foreground">
                   {rawInput}
@@ -146,17 +154,19 @@ export default function PermissionRequestsBanner({
               </details>
             )}
 
-            <ConfirmationActions>
+            <ConfirmationActions className="max-md:grid max-md:w-full max-md:grid-cols-[1fr_1.4fr]">
               <ConfirmationAction
                 variant="outline"
                 onClick={() => handlePermissionDecision(request.requestId, { allow: false, message: t('chat:misc.userDeniedTool') })}
+                className="h-8 px-3 text-sm max-md:h-12 max-md:rounded-full max-md:border-0 max-md:bg-muted max-md:text-[15px] max-md:font-semibold"
               >
-                Deny
+                {t('chat:permissionBanner.deny', { defaultValue: 'Deny' })}
               </ConfirmationAction>
               {alwaysPatterns ? (
                 <ConfirmationAction
                   variant="outline"
                   onClick={() => handlePermissionDecision(request.requestId, { allow: true, rememberEntry: 'always' })}
+                  className="h-8 px-3 text-sm max-md:h-11 max-md:rounded-full max-md:text-sm max-md:order-last max-md:col-span-2 max-md:border-0 max-md:bg-transparent max-md:font-medium max-md:text-muted-foreground"
                 >
                   {t('chat:agentPrompts.alwaysAllow', { defaultValue: 'Always allow' })}
                 </ConfirmationAction>
@@ -170,6 +180,7 @@ export default function PermissionRequestsBanner({
                     handlePermissionDecision(matchingRequestIds, { allow: true, rememberEntry: permissionEntry });
                   }}
                   disabled={!permissionEntry}
+                  className="h-8 px-3 text-sm max-md:h-11 max-md:rounded-full max-md:text-sm max-md:order-last max-md:col-span-2 max-md:border-0 max-md:bg-transparent max-md:font-medium max-md:text-muted-foreground"
                 >
                   {rememberLabel}
                 </ConfirmationAction>
@@ -177,8 +188,9 @@ export default function PermissionRequestsBanner({
               <ConfirmationAction
                 variant="default"
                 onClick={() => handlePermissionDecision(request.requestId, { allow: true })}
+                className="h-8 px-3 text-sm max-md:h-12 max-md:rounded-full max-md:text-[15px] max-md:!bg-foreground max-md:font-semibold max-md:!text-background"
               >
-                Allow once
+                {t('chat:permissionBanner.allowOnce', { defaultValue: 'Allow once' })}
               </ConfirmationAction>
             </ConfirmationActions>
           </Confirmation>
