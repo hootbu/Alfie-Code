@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useGitHubStars } from '@/modules/sidebar/hooks/useGitHubStars';
 import { IS_PLATFORM } from '@/shared/utils';
 
-const GITHUB_REPO_URL = 'https://github.com/siteboon/claudecodeui';
+const GITHUB_REPO_URL = 'https://github.com/hootbu/Alfie-Code';
 
 function GitHubIcon({ className }: { className?: string }) {
   return (
@@ -17,7 +17,7 @@ function GitHubIcon({ className }: { className?: string }) {
 /** Rendered by SidebarHeader on self-hosted (non-platform) builds to link to the GitHub repo with its star count. */
 export default function GitHubStarBadge() {
   const { t } = useTranslation('sidebar');
-  const { formattedCount, isDismissed, dismiss } = useGitHubStars('siteboon', 'claudecodeui');
+  const { formattedCount, isDismissed, dismiss } = useGitHubStars('hootbu', 'Alfie-Code');
 
   if (IS_PLATFORM || isDismissed) return null;
 

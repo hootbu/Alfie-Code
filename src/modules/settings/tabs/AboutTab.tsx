@@ -10,7 +10,7 @@ import { cn } from '@/shared/utils';
 
 const linkClass = 'flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground max-md:min-h-[56px] max-md:gap-3 max-md:px-4 max-md:text-[15px] max-md:text-foreground max-md:active:bg-foreground/[0.05]';
 
-const GITHUB_REPO_URL = 'https://github.com/siteboon/claudecodeui';
+const GITHUB_REPO_URL = 'https://github.com/hootbu/Alfie-Code';
 const DISCORD_URL = 'https://discord.gg/buxwujPNRE';
 const DOCS_URL = 'https://cloudcli.ai/docs/plugin-overview';
 const CLOUDCLI_URL = 'https://cloudcli.ai';
@@ -34,7 +34,7 @@ function DiscordIcon({ className }: { className?: string }) {
 /** Rendered by Settings for the "about" tab, showing version, links and premium upsell cards. */
 export default function AboutTab() {
   const { t } = useTranslation('settings');
-  const { updateAvailable, latestVersion, currentVersion, releaseInfo } = useVersionCheck('siteboon', 'claudecodeui');
+  const { updateAvailable, latestVersion, currentVersion, releaseInfo } = useVersionCheck('hootbu', 'Alfie-Code');
   const releasesUrl = releaseInfo?.htmlUrl || `${GITHUB_REPO_URL}/releases`;
 
   return (
@@ -50,7 +50,7 @@ export default function AboutTab() {
               className="text-base font-semibold text-foreground"
               style={{ fontFamily: CLOUDCLI_WORDMARK_FONT_FAMILY }}
             >
-              CloudCLI
+              Alfie
             </span>
             <a
               href={releasesUrl}

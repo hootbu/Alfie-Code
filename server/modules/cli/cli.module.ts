@@ -73,13 +73,15 @@ export function createCliApplication(): CliApplication {
       // Yield first so the default `start` command can begin loading the server
       // before this best-effort npm registry check runs.
       await new Promise<void>((resolve) => setImmediate(resolve));
-      return execSync(
-        'npm show @cloudcli-ai/cloudcli version',
-        { encoding: 'utf8' },
-      ).trim();
+      execSync('git fetch --quiet origin main', { cwd: applicationRoot, stdio: 'ignore' });
+      const remotePackageJson = execSync('git show origin/main:package.json', {
+        cwd: applicationRoot,
+        encoding: 'utf8',
+      });
+      return (JSON.parse(remotePackageJson) as { version: string }).version;
     },
     updateGlobalPackage: () => {
-      execSync('npm update -g @cloudcli-ai/cloudcli', { stdio: 'inherit' });
+      execSync('git pull && npm install && npm run build', { cwd: applicationRoot, stdio: 'inherit' });
     },
     startServer: async () => {
       // The server executable is an entrypoint rather than a feature module,

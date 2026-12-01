@@ -1,13 +1,13 @@
 {
   "name": "alfie-code",
   "version": "1.37.11",
-  "productName": "CloudCLI",
-  "desktopName": "ai.cloudcli.desktop.desktop",
+  "productName": "Alfie",
+  "desktopName": "com.hootbu.alfie.desktop",
   "description": "Claude Code sessions on your phone, in Turkish. Based on CloudCLI UI.",
   "type": "module",
   "main": "dist-server/server/index.js",
   "bin": {
-    "cloudcli": "dist-server/server/modules/cli/cli.js"
+    "alfie": "dist-server/server/modules/cli/cli.js"
   },
   "files": [
     "electron/",
@@ -63,10 +63,10 @@
     "update:platform": "./update-platform.sh"
   },
   "build": {
-    "appId": "ai.cloudcli.desktop",
-    "productName": "CloudCLI",
+    "appId": "com.hootbu.alfie",
+    "productName": "Alfie",
     "asar": false,
-    "artifactName": "cloudcli-desktop-${version}-${os}-${arch}.${ext}",
+    "artifactName": "alfie-desktop-${version}-${os}-${arch}.${ext}",
     "directories": {
       "output": "release/desktop"
     },
@@ -85,7 +85,7 @@
     ],
     "protocols": [
       {
-        "name": "CloudCLI",
+        "name": "Alfie",
         "schemes": [
           "cloudcli"
         ]
@@ -99,11 +99,11 @@
         "dmg"
       ],
       "extendInfo": {
-        "CFBundleName": "CloudCLI",
-        "CFBundleDisplayName": "CloudCLI",
+        "CFBundleName": "Alfie",
+        "CFBundleDisplayName": "Alfie",
         "CFBundleURLTypes": [
           {
-            "CFBundleURLName": "CloudCLI",
+            "CFBundleURLName": "Alfie",
             "CFBundleURLSchemes": [
               "cloudcli"
             ]
@@ -127,14 +127,14 @@
       "maintainer": "Siteboon AI B.V. <simos@siteboon.ai>",
       "vendor": "Siteboon AI B.V.",
       "synopsis": "A web-based UI for Claude Code CLI",
-      "executableName": "cloudcli-desktop",
+      "executableName": "alfie-desktop",
       "syncDesktopName": true,
       "target": [
         "deb"
       ]
     },
     "deb": {
-      "packageName": "cloudcli-desktop",
+      "packageName": "alfie-desktop",
       "depends": [
         "libgtk-3-0",
         "libnotify4",
