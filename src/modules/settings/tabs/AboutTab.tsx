@@ -90,7 +90,15 @@ export default function AboutTab() {
 
       {/* License */}
       <div className="border-t border-border/50 pt-4 max-md:border-0 max-md:px-1 max-md:pt-0">
-        <p className="text-xs text-muted-foreground/60 max-md:text-[13px]">
+        <a
+          href="https://github.com/hootbu"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm text-muted-foreground transition-colors hover:text-foreground max-md:text-[15px]"
+        >
+          {t('about.createdBy')}
+        </a>
+        <p className="mt-1 text-xs text-muted-foreground/60 max-md:text-[13px]">
           {t('about.licensed')}
         </p>
       </div>
