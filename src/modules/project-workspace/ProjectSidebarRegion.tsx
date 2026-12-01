@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useRef } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import type {
   KeyboardEvent as ReactKeyboardEvent,
   MouseEvent as ReactMouseEvent,
@@ -7,7 +7,7 @@ import type {
 } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useProjectSidebarState } from '@/modules/project-workspace/context/ProjectsStateContext';
+import { useProjectMainState, useProjectSidebarState } from '@/modules/project-workspace/context/ProjectsStateContext';
 import { Sidebar } from '@/modules/sidebar';
 import { useUiPreferences } from '@/shared/context/UiPreferencesContext';
 import {
@@ -18,12 +18,22 @@ import {
 } from '@/shared/hooks/useSidebarWidth';
 import type { ProjectWorkspaceShellProps } from '@/shared/types';
 
+type CapacitorAppPlugin = {
+  addListener: (event: 'backButton', callback: () => void) => Promise<{ remove: () => void }> | { remove: () => void };
+  exitApp: () => void;
+};
+
+type CapacitorWindow = Window & { Capacitor?: { Plugins?: { App?: CapacitorAppPlugin } } };
+
 /** Rendered by ProjectWorkspaceShell to host the sidebar module, docked on desktop and as a drawer on mobile. */
 function ProjectSidebarRegion({
   isMobile,
 }: Pick<ProjectWorkspaceShellProps, 'isMobile'>) {
   const { t } = useTranslation('common');
   const { sidebarOpen, setSidebarOpen, sidebarSharedProps } = useProjectSidebarState();
+  const { activeTab, setActiveTab } = useProjectMainState();
+  const [isExitHintVisible, setIsExitHintVisible] = useState(false);
+  const exitHintTimerRef = useRef<number | null>(null);
   const { width: sidebarWidth, setWidth: setSidebarWidth, resetWidth: resetSidebarWidth } = useSidebarWidth();
   // Hide sidebar leaves a 48px icon rail behind, which sizes itself — the stored
   // width and the drag handle only apply while the full sidebar is on screen.
@@ -33,6 +43,39 @@ function ProjectSidebarRegion({
   const resizeOriginRef = useRef<{ pointerX: number; width: number } | null>(null);
   const resizeFrameRef = useRef<number | null>(null);
   const pendingWidthRef = useRef<number>(sidebarWidth);
+
+  useEffect(() => {
+    const app = (window as CapacitorWindow).Capacitor?.Plugins?.App;
+    if (!isMobile || !app) return;
+    const listener = app.addListener('backButton', () => {
+      const backEvent = new Event('mobile-back', { cancelable: true });
+      if (!window.dispatchEvent(backEvent)) return;
+      if (document.querySelector('[role="dialog"], [role="menu"]')) {
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        return;
+      }
+      if (!sidebarOpen && activeTab !== 'chat') {
+        setActiveTab('chat');
+        return;
+      }
+      if (!sidebarOpen) {
+        setSidebarOpen(true);
+        return;
+      }
+      if (exitHintTimerRef.current !== null) {
+        app.exitApp();
+        return;
+      }
+      setIsExitHintVisible(true);
+      exitHintTimerRef.current = window.setTimeout(() => {
+        exitHintTimerRef.current = null;
+        setIsExitHintVisible(false);
+      }, 2000);
+    });
+    return () => {
+      void Promise.resolve(listener).then((handle) => handle.remove());
+    };
+  }, [isMobile, sidebarOpen, setSidebarOpen, activeTab, setActiveTab]);
 
   const handleBackdropClick = useCallback((event: ReactMouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
@@ -146,7 +189,7 @@ function ProjectSidebarRegion({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex transition-all duration-150 ease-out ${
+      className={`fixed inset-0 z-50 flex transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
         sidebarOpen ? 'visible opacity-100' : 'invisible opacity-0'
       }`}
     >
@@ -157,13 +200,24 @@ function ProjectSidebarRegion({
         aria-label={t('versionUpdate.ariaLabels.closeSidebar')}
       />
       <div
-        className={`relative h-full w-[85vw] max-w-sm transform border-r border-border/40 bg-card transition-transform duration-150 ease-out sm:w-80 ${
+        className={`relative h-full w-full transform bg-background transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
         onClick={(event) => event.stopPropagation()}
         onTouchStart={(event) => event.stopPropagation()}
       >
         <Sidebar {...sidebarSharedProps} />
+      </div>
+      <div
+        role="status"
+        aria-live="polite"
+        className={`pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+2rem)] z-[60] flex justify-center transition-all duration-200 ${
+          isExitHintVisible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
+        }`}
+      >
+        <span className="rounded-full bg-foreground px-5 py-3 text-sm font-medium text-background">
+          {t('mobile.pressBackAgainToExit')}
+        </span>
       </div>
     </div>
   );

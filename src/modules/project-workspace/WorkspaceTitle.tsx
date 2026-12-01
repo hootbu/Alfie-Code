@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { LLMProviderLogo } from '@/shared/ui';
 import type { AppTab, Project, ProjectSession } from '@/shared/types';
 import { usePlugins } from '@/modules/plugins';
-import { getSessionTitle } from '@/shared/utils';
+import { cn, getSessionTitle } from '@/shared/utils';
 import { useSessionTitleRename } from '@/modules/project-workspace/hooks/useSessionTitleRename';
 
 type WorkspaceTitleProps = {
@@ -13,6 +13,7 @@ type WorkspaceTitleProps = {
   shouldShowTasksTab: boolean;
   /** Persists a new title for a session; resolves false when the backend refuses it. */
   onRenameSession: (sessionId: string, summary: string) => Promise<boolean>;
+  isMobile?: boolean;
 };
 
 function getTabTitle(activeTab: AppTab, shouldShowTasksTab: boolean, t: (key: string) => string, pluginDisplayName?: string) {
@@ -50,6 +51,7 @@ export default function WorkspaceTitle({
   selectedSession,
   shouldShowTasksTab,
   onRenameSession,
+  isMobile = false,
 }: WorkspaceTitleProps) {
   const { t } = useTranslation();
   const { plugins } = usePlugins();
@@ -79,13 +81,13 @@ export default function WorkspaceTitle({
 
   return (
     <div className="scrollbar-hide flex min-w-0 flex-1 items-center gap-2 overflow-x-auto">
-      {showSessionIcon && (
+      {showSessionIcon && !isMobile && (
         <div className="flex h-5 w-5 flex-shrink-0 items-center justify-center">
           <LLMProviderLogo provider={selectedSession?.__provider} className="h-4 w-4" />
         </div>
       )}
 
-      <div className="min-w-0 flex-1">
+      <div className={cn('min-w-0 flex-1', isMobile && 'pl-1 [&_h2]:text-base [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2+div]:mt-px [&_h2+div]:text-[13px]')}>
         {activeTab === 'chat' && selectedSession ? (
           <div className="min-w-0">
             {isRenaming ? (

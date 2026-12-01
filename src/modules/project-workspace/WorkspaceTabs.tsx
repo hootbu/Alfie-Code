@@ -1,9 +1,9 @@
-import { MessageSquare, Terminal, Folder, GitBranch, ClipboardCheck, MonitorPlay, type LucideIcon } from 'lucide-react';
+import { MessageSquare, Terminal, Folder, GitBranch, ClipboardCheck, MonitorPlay, MoreVertical, type LucideIcon } from 'lucide-react';
 import { Fragment } from 'react';
 import type { Dispatch, KeyboardEvent, SetStateAction } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Tooltip, PillBar, Pill } from '@/shared/ui';
+import { Tooltip, PillBar, Pill, ActionMenu } from '@/shared/ui';
 import type { AppTab } from '@/shared/types';
 import { usePlugins,PluginIcon } from '@/modules/plugins';
 
@@ -52,14 +52,7 @@ const TASKS_TAB: BuiltInTab = {
   icon: ClipboardCheck,
 };
 
-/** Rendered by WorkspaceHeader to show the built-in workspace tabs plus any enabled plugin tabs. */
-export default function WorkspaceTabs({
-  activeTab,
-  setActiveTab,
-  shouldShowTasksTab,
-  shouldShowBrowserTab,
-}: WorkspaceTabsProps) {
-  const { t } = useTranslation();
+function useTabDefinitions(shouldShowTasksTab: boolean, shouldShowBrowserTab: boolean) {
   const { plugins } = usePlugins();
 
   const builtInTabs: BuiltInTab[] = [
@@ -79,6 +72,44 @@ export default function WorkspaceTabs({
     }));
 
   const tabs: TabDefinition[] = [...builtInTabs, ...pluginTabs];
+  return { builtInTabs, pluginTabs, tabs };
+}
+
+export function WorkspaceTabsMenu({
+  activeTab,
+  setActiveTab,
+  shouldShowTasksTab,
+  shouldShowBrowserTab,
+}: WorkspaceTabsProps) {
+  const { t } = useTranslation();
+  const { tabs } = useTabDefinitions(shouldShowTasksTab, shouldShowBrowserTab);
+
+  return (
+    <ActionMenu
+      label={t('tabs.views', { defaultValue: 'Workspace views' })}
+      icon={MoreVertical}
+      iconOnly
+      variant="ghost"
+      triggerClassName="h-11 w-11 rounded-full p-0 text-foreground active:bg-foreground/10 [&_svg]:h-[22px] [&_svg]:w-[22px]"
+      items={tabs.map((tab) => ({
+        key: tab.id,
+        label: tab.kind === 'builtin' ? t(tab.labelKey) : tab.label,
+        icon: tab.kind === 'builtin' ? tab.icon : undefined,
+        disabled: tab.id === activeTab,
+        onSelect: () => setActiveTab(tab.id),
+      }))}
+    />
+  );
+}
+
+export default function WorkspaceTabs({
+  activeTab,
+  setActiveTab,
+  shouldShowTasksTab,
+  shouldShowBrowserTab,
+}: WorkspaceTabsProps) {
+  const { t } = useTranslation();
+  const { builtInTabs, pluginTabs, tabs } = useTabDefinitions(shouldShowTasksTab, shouldShowBrowserTab);
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     const tabList = event.currentTarget.closest('[role="tablist"]');
