@@ -1,153 +1,65 @@
 # Dependencies
 node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+.npm
+*.tgz
 
-# Build outputs
+# Build
 dist/
 dist-server/
 dist-server.next/
 dist-server.old/
-dist-ssr/
 build/
 out/
-
-# Environment variables
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# IDE and editor files
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-
-# OS generated files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-
-# Logs
-*.log
-logs/
-
-# Runtime data
-pids
-*.pid
-*.seed
-*.pid.lock
-
-# Coverage directory used by tools like istanbul
-coverage/
-*.lcov
-
-# nyc test coverage
-.nyc_output
-
-# Dependency directories
-jspm_packages/
-
-# Optional npm cache directory
-.npm
-
-# Optional eslint cache
-.eslintcache
-
-# Optional REPL history
-.node_repl_history
-
-# Output of 'npm pack'
-*.tgz
-
-# Yarn Integrity file
-.yarn-integrity
-
-# dotenv environment variables file
-.env.test
-
-# parcel-bundler cache (https://parceljs.org/)
-.cache
-.parcel-cache
-
-# Next.js build output
-.next
-
-# Nuxt.js build / generate output
-.nuxt
-
-# Storybook build outputs
-.out
-.storybook-out
-
-# Temporary folders
-tmp/
-temp/
-.tmp/
-
-# Vite
 .vite/
+coverage/
 
-# Local Netlify folder
-.netlify
-
-# AI specific
-.claude/
-.cursor/
-.roo/
-.taskmaster/
-.cline/
-.windsurf/
-.serena/
-CLAUDE.md
-.mcp.json
-.gemini/
-
-# Database files
-*.db
-*.sqlite
-*.sqlite3 
-
-logs
-dev-debug.log
-# Editor directories and files
-.idea
-.vscode
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-# OS specific
-
-# Task files
-tasks.json
-tasks/ 
-
-# Translations
-!src/modules/i18n/locales/*/tasks.json
-
-# Git worktrees
-.worktrees/
-
-# Local desktop packaging artifacts
+# Desktop packaging
 /.desktop-build/
 /release/
 /electron/server-bundle-config.json
+electron/*.tar.gz
 cloudcli-sidebar-app-source.tar.gz
 cloudcli-sidebar.html
-electron/*.tar.gz
 
-# Test fixtures created beside the tests (cleaned up by the tests; kept out of the tree if a run is killed)
+# Android
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Local data
+*.db
+*.sqlite
+*.sqlite3
+*.log
+logs/
+tmp/
+.worktrees/
+tasks/
+tasks.json
+!src/modules/i18n/locales/*/tasks.json
+
+# Test fixtures
 server/**/tests/read-only-roots-fixture-*/
 server/**/tests/file-tree-outside-*/
+
+# AI tools
+.claude/
+.cursor/
+.gemini/
+.impeccable/
+.mcp.json
+CLAUDE.md
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
