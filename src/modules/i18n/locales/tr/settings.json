@@ -955,7 +955,7 @@
     "syncSettingsDescription": "Tercihlerinizi, MCP ayarlarınızı ve temanızı tüm ortamlarınızda eşit tutun.",
     "teamManagementTitle": "Ekip Yönetimi",
     "teamManagementDescription": "Ekibiniz için birden fazla kullanıcı, rol tabanlı erişim ve paylaşılan projeler.",
-    "licensed": "AGPL-3.0 lisanslıdır",
+    "licensed": "AGPL-3.0 lisanslıdır. CloudCLI UI (https://github.com/siteboon/claudecodeui) temel alınarak geliştirilmiştir.",
     "proCta": "CloudCLI Pro ile kullanılabilir"
   }
 }
