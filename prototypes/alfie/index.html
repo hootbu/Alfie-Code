@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alfie Code · logo ve açılış animasyonu</title>
+<style>
+:root { --bg: #07080b; --fg: #e9edf3; --muted: #98a1b0; --line: rgba(255,255,255,.07); --hl: hsl(38 92% 62%);
+  --ink: #141414; --paper: #edebe7; --clay: #d97757; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; background: var(--bg); color: var(--fg); -webkit-font-smoothing: antialiased; }
+header { height: 60px; display: flex; align-items: center; gap: 14px; padding: 0 28px; border-bottom: 1px solid var(--line); }
+header b { font-size: 15px; }
+header span { font-size: 12px; color: var(--muted); }
+header .sp { flex: 1; }
+.seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: rgba(255,255,255,.07); }
+.seg button { border: 0; background: none; cursor: pointer; padding: 7px 13px; border-radius: 7px; font: 600 12.5px var(--ui, system-ui); color: var(--muted); }
+.seg button[aria-pressed="true"] { background: rgba(255,255,255,.1); color: var(--fg); }
+h2 { margin: 28px 28px 4px; font-size: 13px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--muted); }
+.intro { margin: 0 28px 14px; font-size: 13px; line-height: 1.55; color: var(--muted); max-width: 900px; }
+.grid { padding: 0 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.card { border: 1px solid var(--line); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 16px; cursor: pointer; transition: border-color .15s; }
+.card:hover { border-color: rgba(255,255,255,.18); }
+.card.sel { border-color: color-mix(in srgb, var(--hl) 60%, transparent); }
+.tag { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.tag i { font-style: normal; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.07); color: var(--fg); font-size: 12px; }
+.card.sel .tag { color: var(--hl); }
+.hero { display: grid; place-items: center; }
+.hero svg { width: 150px; height: 150px; border-radius: 50%; }
+.card h3 { margin: 0; font-size: 16px; }
+.card p { margin: 6px 0 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+.home { border-radius: 16px; padding: 16px 8px 12px; background: radial-gradient(120% 90% at 20% 0%, #3a3f52, #1b1d26 60%, #121318); display: grid; grid-template-columns: repeat(4, 1fr); }
+.app { display: flex; flex-direction: column; align-items: center; gap: 6px; font: 11px Roboto, system-ui, sans-serif; color: #fff; }
+.app svg, .app .ph { width: 46px; height: 46px; border-radius: 50%; }
+.app .ph { background: rgba(255,255,255,.16); }
+.app .ph.b { background: #5a6f8f; } .app .ph.c { background: #4d7a5c; } .app .ph.d { background: #8a6a4f; }
+.small { display: flex; gap: 10px; align-items: center; justify-content: center; padding: 10px; border-radius: 14px; background: #141414; }
+.small.lt { background: #f7f5f0; }
+.small svg.r { border-radius: 12px; }
+
+.phones { padding: 0 28px 40px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+.ph-col { display: flex; flex-direction: column; gap: 10px; }
+.device { position: relative; width: 100%; aspect-ratio: 412 / 915; border-radius: 30px; overflow: hidden; background: #141414; box-shadow: 0 0 0 7px #141519, 0 0 0 8px #2c2e35; }
+.stagebox { position: absolute; inset: 0; display: grid; place-items: center; }
+.mark { width: 52%; aspect-ratio: 1; }
+.word { position: absolute; left: 0; right: 0; top: calc(50% + 21%); text-align: center; font: 600 22px Roboto, system-ui, sans-serif; letter-spacing: -.4px; color: var(--paper); opacity: 0; }
+.word small { display: block; margin-top: 4px; font-size: 12px; font-weight: 500; letter-spacing: 1.6px; text-transform: uppercase; color: rgba(237,235,231,.5); }
+.cap b { display: block; font-size: 14px; }
+.cap span { display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.cap .t { font-variant-numeric: tabular-nums; color: var(--fg); font-weight: 600; }
+.replay { align-self: flex-start; border: 1px solid var(--line); background: none; color: var(--fg); border-radius: 999px; padding: 6px 12px; font: 600 12px system-ui; cursor: pointer; }
+.keep { margin: 0 28px 40px; padding: 14px 16px; border: 1px dashed var(--line); border-radius: 14px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+.keep b { color: var(--fg); }
+
+@media (max-width: 760px) {
+  header { height: auto; padding: 14px 16px; flex-wrap: wrap; }
+  header span { width: 100%; }
+  h2 { margin: 24px 16px 4px; }
+  .intro { margin: 0 16px 12px; }
+  .grid { padding: 0 16px; grid-template-columns: 1fr; }
+  .phones { padding: 0 16px 32px; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+  .keep { margin: 0 16px 32px; }
+  .word { font-size: 15px; }
+  .word small { font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) { .device * { animation-duration: 1ms !important; } }
+</style>
+</head>
+<body>
+<header>
+  <b>Alfie Code · logo ve açılış animasyonu</b><span>Android simge · 412×915 dp açılış ekranı</span>
+  <div class="sp"></div>
+  <button class="replay" id="all" style="align-self:center">Hepsini tekrar oynat</button>
+</header>
+
+<h2>1 · Logo</h2>
+<p class="intro">Dört yön, hepsi uşak esprisini taşıyor ama Batman'e dokunmuyor. Bir logoya tıklayınca aşağıdaki beş animasyon o logoyla oynar. Renkler önceki tasarımla aynı: koyu zemin, açık işaret, tek vurgu Claude turuncusu.</p>
+<div class="grid" id="logos"></div>
+
+<h2>2 · Açılış animasyonu</h2>
+<p class="intro">Android'in açılış ekranında simge en fazla 1 saniye canlanabiliyor, sonra sayfa yüklenene kadar sabit kalıyor. Hepsi o sınıra göre tasarlandı. Alttaki "Alfie Code" yazısı web tarafındaki yükleme ekranında görünür, Android simgesine yazı konamıyor.</p>
+<div class="phones" id="phones"></div>
+<div class="keep"><b>Ortak kararlar:</b> zemin #141414, işaret #edebe7, vurgu #d97757. Batman, yarasa ya da Alfred Pennyworth'e ait hiçbir görsel öğe yok, işaretler özgün. Cihazda uygulama adı "Alfie", giriş ve yükleme ekranında "Alfie Code" yazıyor. Animasyonlar Android'in hareketi azalt ayarında kapanır.</div>
+
+<script>
+(function () {
+  var FG = '#edebe7', AC = '#d97757';
+  var LOGOS = [
+    { k: 'bow', name: 'Kod papyon', rec: true,
+      b: 'Papyonun iki kanadı aslında < ve > kod parantezi, ortadaki düğüm turuncu. Hem uşak hem kod: ismin iki yarısı tek işarette. Küçük boyda da papyon olarak okunuyor. Önerim bu.',
+      svg: function (fg, ac) { return '<g class="L"><path class="wl" d="M48 54 L28 40 Q24 38 24 42 L24 66 Q24 70 28 68 Z" fill="' + fg + '"/></g><g class="R"><path class="wr" d="M60 54 L80 40 Q84 38 84 42 L84 66 Q84 70 80 68 Z" fill="' + fg + '"/></g><rect class="knot" x="47" y="46" width="14" height="16" rx="5" fill="' + ac + '"/>'; } },
+    { k: 'mono', name: 'Monokl',
+      b: 'Tek gözlük ve zinciri, zincirin ucunda turuncu nokta. Kibar ve biraz komik bir uşak. Önceki C logosunun halka ve nokta dilini sürdürüyor.',
+      svg: function (fg, ac) { return '<circle class="ring" cx="54" cy="46" r="18" fill="none" stroke="' + fg + '" stroke-width="7" pathLength="100"/><path class="chain" d="M38 54 Q30 80 56 80 Q70 80 74 72" fill="none" stroke="' + fg + '" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 7" pathLength="100"/><circle class="knot" cx="76" cy="69" r="5.5" fill="' + ac + '"/>'; } },
+    { k: 'cloche', name: 'Servis kubbesi',
+      b: 'Servis kapağı, tepesinde turuncu tutamak. "Buyurun efendim" anı. Güçlü bir siluet ama yemek uygulaması gibi de okunabilir.',
+      svg: function (fg, ac) { return '<g class="lid"><path d="M30 66 C30 50 40 40 54 40 C68 40 78 50 78 66 Z" fill="' + fg + '"/><circle class="knot" cx="54" cy="34" r="5" fill="' + ac + '"/></g><rect class="tray" x="25" y="67" width="58" height="6" rx="3" fill="' + fg + '"/>'; } },
+    { k: 'a', name: 'a harfi',
+      b: 'Küçük harf a ve turuncu nokta, Alfie\'nin baş harfi. En sade ve marka gibi duran seçenek, ama uşak esprisi kayboluyor.',
+      svg: function (fg, ac) { return '<circle class="ring" cx="50" cy="56" r="15" fill="none" stroke="' + fg + '" stroke-width="8" pathLength="100"/><path class="chain" d="M65 41 L65 71" stroke="' + fg + '" stroke-width="8" stroke-linecap="round" pathLength="100"/><circle class="knot" cx="77" cy="37" r="6" fill="' + ac + '"/>'; } }
+  ];
+  var current = 'bow';
+
+  function icon(l, bg, fg, ac, size, cls) {
+    return '<svg class="' + (cls || '') + '" width="' + size + '" height="' + size + '" viewBox="0 0 108 108">' + (bg ? '<rect width="108" height="108" fill="' + bg + '"/>' : '') + l.svg(fg, ac) + '</svg>';
+  }
+
+  function renderLogos() {
+    document.getElementById('logos').innerHTML = LOGOS.map(function (l, i) {
+      return '<section class="card' + (l.k === current ? ' sel' : '') + '" data-k="' + l.k + '"><div class="tag"><i>' + String.fromCharCode(65 + i) + '</i>' + (l.rec ? 'Önerilen' : 'Seçenek') + '</div>' +
+        '<div class="hero">' + icon(l, '#141414', FG, AC, 150) + '</div>' +
+        '<div><h3>' + l.name + '</h3><p>' + l.b + '</p></div>' +
+        '<div class="home"><div class="app"><span class="ph b"></span>Saat</div><div class="app">' + icon(l, '#141414', FG, AC, 46) + 'Alfie</div><div class="app"><span class="ph c"></span>Notlar</div><div class="app"><span class="ph d"></span>Takvim</div></div>' +
+        '<div style="display:flex;gap:8px"><div class="small" style="flex:1">' + icon(l, '#262626', FG, AC, 44, 'r') + icon(l, '', FG, AC, 22) + '</div><div class="small lt" style="flex:1">' + icon(l, '#141414', FG, AC, 44, 'r') + icon(l, '', '#141414', AC, 22) + '</div></div></section>';
+    }).join('');
+    document.querySelectorAll('.card').forEach(function (c) { c.onclick = function () { current = c.getAttribute('data-k'); renderLogos(); renderPhones(); }; });
+  }
+
+  var ANIMS = [
+    { k: 'assemble', name: 'Toplanma', t: '0.9 sn',
+      b: 'Parçalar iki yandan kayarak gelir, turuncu vurgu en son hafif yaylanarak yerine oturur. Papyonda kanatlar bağlanıyor gibi görünür.' },
+    { k: 'draw', name: 'Çizim', t: '1.0 sn',
+      b: 'İşaret ince bir çizgiyle çizilir, sonra içi dolar, en son vurgu belirir. Önceki C logosundaki animasyonun devamı gibi.' },
+    { k: 'bow', name: 'Reverans', t: '0.9 sn',
+      b: 'İşaret uşak gibi hafifçe öne eğilip selam verir ve doğrulur. En esprili seçenek, kısa ve kibar.' },
+    { k: 'cursor', name: 'İmleç', t: '1.0 sn',
+      b: 'İşaret sakin biçimde belirir, turuncu vurgu terminal imleci gibi iki kez yanıp söner. Kod tarafını öne çıkarır.' },
+    { k: 'pop', name: 'Belirme', t: '0.6 sn',
+      b: 'Tek bir yumuşak büyüme ve netleşme. En kısa ve en sakin seçenek, her logoyla aynı şıklıkta çalışır.' }
+  ];
+
+  var CSS = {
+    assemble: '.L{animation:inL .55s cubic-bezier(.2,.8,.2,1) both}.R{animation:inR .55s cubic-bezier(.2,.8,.2,1) both}.ring,.lid,.tray,.chain{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.knot{transform-box:fill-box;transform-origin:center;animation:popk .4s .45s cubic-bezier(.3,1.6,.5,1) both}',
+    draw: '.wl,.wr,.lid path,.tray{stroke:#edebe7;stroke-width:2.5;fill-opacity:0;stroke-dasharray:160;stroke-dashoffset:160;animation:dr .6s ease-out both,fl .25s .55s ease-out forwards}.ring,.chain{stroke-dasharray:100;stroke-dashoffset:100;animation:drr .65s ease-out both}.knot{transform-box:fill-box;transform-origin:center;animation:popk .35s .7s cubic-bezier(.3,1.6,.5,1) both}',
+    bow: 'svg>g.all{transform-origin:54px 80px;animation:bowk .9s cubic-bezier(.5,0,.3,1) both}',
+    cursor: 'svg>g.all{animation:fade .35s ease-out both}.knot{animation:blink 1s steps(1) .3s both}',
+    pop: 'svg>g.all{transform-origin:54px 54px;animation:popin .6s cubic-bezier(.2,.8,.2,1) both}'
+  };
+  var KEYS = '@keyframes inL{from{transform:translateX(-26px);opacity:0}}@keyframes inR{from{transform:translateX(26px);opacity:0}}@keyframes rise{from{transform:translateY(10px);opacity:0}}@keyframes popk{from{transform:scale(0)}}@keyframes dr{to{stroke-dashoffset:0}}@keyframes drr{to{stroke-dashoffset:0}}@keyframes fl{to{fill-opacity:1;stroke-width:0}}@keyframes bowk{0%{opacity:0;transform:rotate(0)}20%{opacity:1}45%{transform:rotate(-14deg) translateY(3px)}75%{transform:rotate(2deg)}100%{transform:rotate(0)}}@keyframes fade{from{opacity:0;transform:scale(.96)}}@keyframes blink{0%{opacity:1}25%{opacity:0}50%{opacity:1}75%{opacity:0}100%{opacity:1}}@keyframes popin{from{opacity:0;transform:scale(.82);filter:blur(6px)}}@keyframes word{to{opacity:1;transform:translateY(0)}}';
+
+  function renderPhones() {
+    var l = LOGOS.filter(function (x) { return x.k === current; })[0];
+    document.getElementById('phones').innerHTML = ANIMS.map(function (a, i) {
+      return '<div class="ph-col"><div class="device" data-a="' + a.k + '"></div><div class="cap"><b>' + (i + 1) + ' · ' + a.name + '</b><span><span class="t">' + a.t + '</span> · ' + a.b + '</span></div><button class="replay" data-r="' + a.k + '">Tekrar oynat</button></div>';
+    }).join('');
+    ANIMS.forEach(function (a) { play(a.k, l); });
+    document.querySelectorAll('[data-r]').forEach(function (b) { b.onclick = function () { play(b.getAttribute('data-r'), l); }; });
+  }
+
+  function play(k, l) {
+    var d = document.querySelector('.device[data-a="' + k + '"]');
+    var id = 'a' + k;
+    var scoped = CSS[k].split('}').filter(Boolean).map(function (rule) {
+      var parts = rule.split('{');
+      return parts[0].split(',').map(function (sel) { return '#' + id + ' ' + sel.trim(); }).join(',') + '{' + parts[1] + '}';
+    }).join('');
+    d.innerHTML = '<style>' + scoped + KEYS + '#' + id + ' .word{animation:word .4s 1.1s ease-out forwards;transform:translateY(6px)}</style>' +
+      '<div class="stagebox" id="' + id + '"><svg class="mark" viewBox="0 0 108 108"><g class="all">' + l.svg(FG, AC) + '</g></svg><div class="word">Alfie Code</div></div>';
+  }
+
+  document.getElementById('all').onclick = renderPhones;
+  renderLogos();
+  renderPhones();
+})();
+</script>
+</body>
+</html>

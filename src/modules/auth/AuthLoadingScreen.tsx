@@ -12,6 +12,9 @@ export default function AuthLoadingScreen() {
     <div className="fixed inset-0 flex items-center justify-center bg-[#141414] md:hidden" role="status" aria-live="polite">
       <p className="sr-only">{t('misc.loadingState')}</p>
       <img src="/logo-mark-plain.svg" alt="" className="h-72 w-72" />
+      <span className="absolute inset-x-0 top-[calc(50%+5.5rem)] text-center text-[22px] font-semibold tracking-tight text-[#edebe7]">
+        Alfie Code
+      </span>
     </div>
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background p-4 max-md:hidden">
       <div aria-hidden className="pointer-events-none absolute inset-0">
@@ -21,7 +24,7 @@ export default function AuthLoadingScreen() {
       <div className="relative text-center" role="status" aria-live="polite">
         <div className="mb-5 flex justify-center">
           <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-primary/80 shadow-lg shadow-primary/25 ring-1 ring-inset ring-white/20">
-            <img src="/logo.svg" alt="CloudCLI" className="h-9 w-9" />
+            <img src="/logo.svg" alt="Alfie Code" className="h-9 w-9" />
           </div>
         </div>
 
@@ -29,7 +32,7 @@ export default function AuthLoadingScreen() {
           className="mb-4 text-2xl font-bold tracking-tight text-foreground"
           style={{ fontFamily: CLOUDCLI_WORDMARK_FONT_FAMILY }}
         >
-          CloudCLI
+          Alfie Code
         </h1>
         <p className="sr-only">{t('misc.loadingState')}</p>
         <div aria-hidden className="flex items-center justify-center gap-2">

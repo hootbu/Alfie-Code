@@ -1,4 +1,4 @@
-import { MessageSquare, Terminal, Folder, GitBranch, ClipboardCheck, MonitorPlay, MoreVertical, type LucideIcon } from 'lucide-react';
+import { MessageSquare, Terminal, Folder, GitBranch, ClipboardCheck, MonitorPlay, MoreVertical, Share2, type LucideIcon } from 'lucide-react';
 import { Fragment } from 'react';
 import type { Dispatch, KeyboardEvent, SetStateAction } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -91,13 +91,22 @@ export function WorkspaceTabsMenu({
       iconOnly
       variant="ghost"
       triggerClassName="h-11 w-11 rounded-full p-0 text-foreground active:bg-foreground/10 [&_svg]:h-[22px] [&_svg]:w-[22px]"
-      items={tabs.map((tab) => ({
-        key: tab.id,
-        label: tab.kind === 'builtin' ? t(tab.labelKey) : tab.label,
-        icon: tab.kind === 'builtin' ? tab.icon : undefined,
-        disabled: tab.id === activeTab,
-        onSelect: () => setActiveTab(tab.id),
-      }))}
+      items={[
+        ...(activeTab === 'chat' ? [{
+          key: 'share-messages',
+          label: t('chat:share.selectMessages', { defaultValue: 'Share messages' }),
+          icon: Share2,
+          onSelect: () => window.dispatchEvent(new Event('chat-share-start')),
+        }] : []),
+        ...tabs.map((tab, index) => ({
+          key: tab.id,
+          label: tab.kind === 'builtin' ? t(tab.labelKey) : tab.label,
+          icon: tab.kind === 'builtin' ? tab.icon : undefined,
+          disabled: tab.id === activeTab,
+          showDividerBefore: activeTab === 'chat' && index === 0,
+          onSelect: () => setActiveTab(tab.id),
+        })),
+      ]}
     />
   );
 }

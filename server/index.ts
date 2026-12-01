@@ -15,6 +15,7 @@ import {
     initializeSessionsWatcher,
     providerRuntimeService,
     reapOrphanedOpenCodeServers,
+    startClaudeCliTurnNotifier,
 } from '@/modules/providers/index.js';
 import { chatRunRegistry, createWebSocketServer } from '@/modules/websocket/index.js';
 
@@ -397,6 +398,8 @@ async function startServer() {
 
             // OpenCode turn servers a killed CloudCLI process left behind keep
             // running until stopped; this is the first chance to do so.
+            startClaudeCliTurnNotifier();
+
             void reapOrphanedOpenCodeServers()
                 .then((count) => {
                     if (count > 0) {

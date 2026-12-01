@@ -31,3 +31,4 @@ export {
   MAX_SIDE_QUESTIONS_PER_SESSION,
   sideQuestionsService,
 } from './services/side-questions.service.js';
+export { startClaudeCliTurnNotifier } from './services/claude-cli-turn-notifier.service.js';

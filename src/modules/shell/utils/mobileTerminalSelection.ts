@@ -1,3 +1,4 @@
+import { t } from 'i18next';
 import type { IDisposable, Terminal } from '@xterm/xterm';
 
 import { copyTextToClipboard } from '@/shared/utils';
@@ -205,8 +206,8 @@ class ShellMobileSelectionCore implements MobileTerminalSelectionManager {
     menu.style.userSelect = 'none';
 
     const items: ContextMenuItem[] = [
-      { label: 'Copy', action: () => this.copySelection() },
-      { label: 'Select All', action: () => this.selectAllText() },
+      { label: t('common:buttons.copy', 'Copy'), action: () => this.copySelection() },
+      { label: t('common:common.selectAll', 'Select All'), action: () => this.selectAllText() },
     ];
 
     for (const item of items) {

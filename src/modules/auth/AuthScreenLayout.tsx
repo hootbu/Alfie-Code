@@ -36,7 +36,7 @@ export default function AuthScreenLayout({
           <div className="text-center max-md:text-left">
             <div className="mb-5 flex justify-center max-md:mb-7 max-md:justify-start">
               {logo ?? (
-                <img src="/logo-mark.svg" alt="CloudCLI" className="h-16 w-16 rounded-2xl max-md:h-12 max-md:w-12 max-md:rounded-[14px]" />
+                <img src="/logo-mark.svg" alt="Alfie Code" className="h-16 w-16 rounded-2xl max-md:h-12 max-md:w-12 max-md:rounded-[14px]" />
               )}
             </div>
             <h1 className="font-serif text-3xl font-bold tracking-tight text-foreground max-md:font-sans max-md:text-[32px] max-md:font-semibold max-md:leading-tight">{title}</h1>
