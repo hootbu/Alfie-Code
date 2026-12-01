@@ -370,7 +370,9 @@
     "noSubfolders": "No subfolders found",
     "select": "Select",
     "pathLabel": "Path:",
-    "useThisFolder": "Use this folder"
+    "useThisFolder": "Use this folder",
+    "home": "Home",
+    "upOneLevel": "Up one level"
   },
   "misc": {
     "errorTitle": "Something went wrong",
@@ -431,5 +433,8 @@
     "taskRowNotLoaded": "Launched earlier in this conversation; click to load it",
     "taskOfAgent": "Launched by one of this session's agents"
   },
-  "cancel": "Cancel"
+  "cancel": "Cancel",
+  "mobile": {
+    "pressBackAgainToExit": "Press back again to exit"
+  }
 }

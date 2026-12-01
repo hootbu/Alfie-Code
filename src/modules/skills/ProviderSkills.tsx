@@ -566,17 +566,17 @@ export default function ProviderSkills({ selectedProvider, currentProjects }: Pr
       <Dialog open={isAddDialogOpen} onOpenChange={handleAddDialogOpenChange}>
         <DialogContent
           wrapperClassName="z-[10000]"
-          className="flex h-[calc(100vh-2rem)] max-h-[760px] w-[calc(100vw-2rem)] max-w-4xl flex-col overflow-hidden p-0 sm:h-[720px]"
+          className="flex h-[calc(100vh-2rem)] max-h-[760px] w-[calc(100vw-2rem)] max-w-4xl flex-col overflow-hidden p-0 sm:h-[720px] max-md:h-[92dvh]"
         >
           <DialogTitle>{t('skillsPage.addDialogTitle', { provider: providerName })}</DialogTitle>
-          <div className="flex-shrink-0 border-b border-border/60 px-4 py-4">
+          <div className="flex-shrink-0 border-b border-border/60 px-4 py-4 max-md:border-0 max-md:pb-2 max-md:pt-1">
             <div className="flex items-start gap-3">
-              <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border/70 bg-muted/20 text-muted-foreground">
+              <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border/70 bg-muted/20 text-muted-foreground max-md:hidden">
                 <FileUp className="h-4 w-4" />
               </div>
               <div className="min-w-0 flex-1">
-                <div className="text-base font-medium text-foreground">{t('skillsPage.addDialogTitle', { provider: providerName })}</div>
-                <div className="mt-1 text-sm text-muted-foreground">
+                <div className="text-base font-medium text-foreground max-md:text-xl max-md:font-semibold">{t('skillsPage.addDialogTitle', { provider: providerName })}</div>
+                <div className="mt-1 text-sm text-muted-foreground max-md:text-[13px]">
                   {t('skillsPage.addDialogDescription')}
                 </div>
               </div>
@@ -584,7 +584,7 @@ export default function ProviderSkills({ selectedProvider, currentProjects }: Pr
                 type="button"
                 variant="ghost"
                 size="sm"
-                className="h-8 w-8 p-0 text-muted-foreground hover:text-foreground"
+                className="h-8 w-8 p-0 text-muted-foreground hover:text-foreground max-md:h-11 max-md:w-11 max-md:rounded-full max-md:text-foreground max-md:[&_svg]:size-6"
                 aria-label={t('skillsPage.closeDialog')}
                 disabled={isSubmitting}
                 onClick={() => handleAddDialogOpenChange(false)}
@@ -598,7 +598,7 @@ export default function ProviderSkills({ selectedProvider, currentProjects }: Pr
             {uploadPanel}
           </div>
 
-          <div className="flex flex-shrink-0 flex-col gap-3 border-t border-border/60 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-shrink-0 flex-col gap-3 border-t border-border/60 px-4 py-3 sm:flex-row sm:items-center sm:justify-between max-md:border-0 max-md:pb-0">
             <div className="min-w-0 flex-1">
               {(submitError || loadError || (justInstalled && saveStatus === 'success')) ? (
                 <div className={cn(
@@ -620,7 +620,7 @@ export default function ProviderSkills({ selectedProvider, currentProjects }: Pr
                 type="button"
                 variant="outline"
                 size="sm"
-                className="w-full sm:w-auto"
+                className="w-full sm:w-auto max-md:h-12 max-md:rounded-full max-md:border-0 max-md:bg-muted max-md:text-base max-md:font-semibold max-md:shadow-none"
                 disabled={isSubmitting}
                 onClick={() => handleAddDialogOpenChange(false)}
               >
@@ -629,7 +629,7 @@ export default function ProviderSkills({ selectedProvider, currentProjects }: Pr
               <Button
                 type="button"
                 size="sm"
-                className="w-full sm:w-auto"
+                className="w-full sm:w-auto max-md:h-12 max-md:rounded-full max-md:bg-foreground max-md:text-base max-md:font-semibold max-md:text-background max-md:shadow-none"
                 onClick={() => void handleUploadInstall()}
                 disabled={isSubmitting || queuedFiles.length === 0}
               >
@@ -700,7 +700,7 @@ export default function ProviderSkills({ selectedProvider, currentProjects }: Pr
               {group.skills.map((skill) => (
                 <div
                   key={`${skill.command}:${skill.sourcePath}:${skill.projectPath || 'global'}`}
-                  className="min-w-0 rounded-lg border border-border bg-card/50 p-4"
+                  className="min-w-0 rounded-lg border border-border bg-card/50 p-4 max-md:rounded-[20px] max-md:border-0 max-md:bg-card"
                 >
                   <div className="min-w-0 space-y-1">
                     <div className="break-all font-mono text-sm font-semibold text-foreground">{skill.command}</div>

@@ -27,8 +27,13 @@ export default function WizardFooter({
   const { t } = useTranslation();
 
   return (
-    <div className="flex items-center justify-between border-t border-gray-200 p-6 dark:border-gray-700">
-      <Button variant="outline" onClick={step === 1 ? onClose : onBack} disabled={isCreating}>
+    <div className="flex items-center justify-between border-t border-gray-200 p-6 dark:border-gray-700 max-md:sticky max-md:bottom-0 max-md:gap-3 max-md:border-0 max-md:bg-background max-md:px-4 max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)] max-md:pt-3">
+      <Button
+        variant="outline"
+        onClick={step === 1 ? onClose : onBack}
+        disabled={isCreating}
+        className="max-md:h-12 max-md:flex-1 max-md:rounded-full max-md:border-0 max-md:bg-muted max-md:text-base max-md:font-semibold max-md:shadow-none"
+      >
         {step === 1 ? (
           t('projectWizard.buttons.cancel')
         ) : (
@@ -39,7 +44,11 @@ export default function WizardFooter({
         )}
       </Button>
 
-      <Button onClick={step === 2 ? onCreate : onNext} disabled={isCreating}>
+      <Button
+        onClick={step === 2 ? onCreate : onNext}
+        disabled={isCreating}
+        className="max-md:h-12 max-md:flex-1 max-md:rounded-full max-md:bg-foreground max-md:text-base max-md:font-semibold max-md:text-background max-md:shadow-none"
+      >
         {isCreating ? (
           <>
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />

@@ -130,7 +130,7 @@ export function VersionUpgradeModal({
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center max-md:items-end">
             {/* Backdrop */}
             <button
                 className="fixed inset-0 bg-black/50 backdrop-blur-sm"
@@ -139,25 +139,26 @@ export function VersionUpgradeModal({
             />
 
             {/* Modal */}
-            <div className="relative mx-4 max-h-[90vh] w-full max-w-2xl space-y-4 overflow-y-auto rounded-lg border border-gray-200 bg-white p-6 shadow-xl dark:border-gray-700 dark:bg-gray-800">
+            <div className="relative mx-4 max-h-[90vh] w-full max-w-2xl space-y-4 overflow-y-auto rounded-lg border border-gray-200 bg-white p-6 shadow-xl dark:border-gray-700 dark:bg-gray-800 max-md:mx-0 max-md:max-h-[92dvh] max-md:max-w-none max-md:animate-bottom-sheet-content-show max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:bg-background max-md:px-4 max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)] max-md:pt-2 max-md:font-sans max-md:shadow-none max-md:dark:bg-background">
+                <div className="mx-auto h-1 w-10 rounded-full bg-muted-foreground/30 md:hidden" aria-hidden="true" />
                 {/* Header */}
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/30">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/30 max-md:hidden">
                             <svg className="h-5 w-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
                             </svg>
                         </div>
                         <div>
-                            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">{t('versionUpdate.title')}</h2>
-                            <p className="text-sm text-gray-500 dark:text-gray-400">
+                            <h2 className="text-lg font-semibold text-gray-900 dark:text-white max-md:text-xl max-md:text-foreground">{t('versionUpdate.title')}</h2>
+                            <p className="text-sm text-gray-500 dark:text-gray-400 max-md:text-[13px] max-md:text-muted-foreground">
                                 {releaseInfo?.title || t('versionUpdate.newVersionReady')}
                             </p>
                         </div>
                     </div>
                     <button
                         onClick={onClose}
-                        className="rounded-md p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-gray-700 dark:hover:text-gray-300"
+                        className="rounded-md p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-gray-700 dark:hover:text-gray-300 max-md:flex max-md:h-11 max-md:w-11 max-md:items-center max-md:justify-center max-md:rounded-full max-md:p-0 max-md:text-foreground max-md:hover:bg-transparent max-md:dark:hover:bg-transparent"
                     >
                         <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -166,14 +167,14 @@ export function VersionUpgradeModal({
                 </div>
 
                 {/* Version Info */}
-                <div className="space-y-3">
-                    <div className="flex items-center justify-between rounded-lg bg-gray-50 p-3 dark:bg-gray-700/50">
+                <div className="space-y-3 max-md:space-y-0 max-md:divide-y max-md:divide-foreground/[0.08] max-md:overflow-hidden max-md:rounded-[20px] max-md:bg-card">
+                    <div className="flex items-center justify-between rounded-lg bg-gray-50 p-3 dark:bg-gray-700/50 max-md:min-h-[56px] max-md:rounded-none max-md:bg-transparent max-md:px-4 max-md:dark:bg-transparent">
                         <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{t('versionUpdate.currentVersion')}</span>
                         <span className="font-mono text-sm text-gray-900 dark:text-white">{currentVersion}</span>
                     </div>
-                    <div className="flex items-center justify-between rounded-lg border border-blue-200 bg-blue-50 p-3 dark:border-blue-700 dark:bg-blue-900/20">
-                        <span className="text-sm font-medium text-blue-700 dark:text-blue-300">{t('versionUpdate.latestVersion')}</span>
-                        <span className="font-mono text-sm text-blue-900 dark:text-blue-100">{latestVersion}</span>
+                    <div className="flex items-center justify-between rounded-lg border border-blue-200 bg-blue-50 p-3 dark:border-blue-700 dark:bg-blue-900/20 max-md:min-h-[56px] max-md:rounded-none max-md:border-0 max-md:bg-transparent max-md:px-4 max-md:dark:bg-transparent">
+                        <span className="text-sm font-medium text-blue-700 dark:text-blue-300 max-md:text-foreground max-md:dark:text-foreground">{t('versionUpdate.latestVersion')}</span>
+                        <span className="font-mono text-sm text-blue-900 dark:text-blue-100 max-md:text-[#d97757] max-md:dark:text-[#d97757]">{latestVersion}</span>
                     </div>
                 </div>
 
@@ -187,7 +188,7 @@ export function VersionUpgradeModal({
                                     href={releaseInfo.htmlUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex items-center gap-1 text-xs text-blue-600 hover:text-blue-700 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
+                                    className="flex items-center gap-1 text-xs text-blue-600 hover:text-blue-700 hover:underline dark:text-blue-400 dark:hover:text-blue-300 max-md:text-[13px] max-md:text-muted-foreground max-md:dark:text-muted-foreground"
                                 >
                                     {t('versionUpdate.viewFullRelease')}
                                     <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -196,7 +197,7 @@ export function VersionUpgradeModal({
                                 </a>
                             )}
                         </div>
-                        <div className="max-h-64 overflow-y-auto rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-gray-600 dark:bg-gray-700/50">
+                        <div className="max-h-64 overflow-y-auto rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-gray-600 dark:bg-gray-700/50 max-md:rounded-[20px] max-md:border-0 max-md:bg-card max-md:dark:bg-card">
                             <div className="prose prose-sm max-w-none text-sm text-gray-700 dark:prose-invert dark:text-gray-300">
                                 <ReactMarkdown remarkPlugins={[remarkGfm]} components={changelogComponents}>
                                     {cleanChangelog(releaseInfo.body)}
@@ -232,7 +233,7 @@ export function VersionUpgradeModal({
                 {!isUpdating && !updateOutput && (
                     <div className="space-y-3">
                         <h3 className="text-sm font-medium text-gray-900 dark:text-white">{t('versionUpdate.manualUpgrade')}</h3>
-                        <div className="rounded-lg border bg-gray-100 p-3 dark:bg-gray-800">
+                        <div className="rounded-lg border bg-gray-100 p-3 dark:bg-gray-800 max-md:overflow-x-auto max-md:rounded-2xl max-md:border-0 max-md:bg-card max-md:px-4 max-md:dark:bg-card">
                             <code className="font-mono text-sm text-gray-800 dark:text-gray-200">
                                 {upgradeCommand}
                             </code>
@@ -244,10 +245,10 @@ export function VersionUpgradeModal({
                 )}
 
                 {/* Actions */}
-                <div className="flex gap-2 pt-2">
+                <div className="flex gap-2 pt-2 max-md:flex-col-reverse">
                     <button
                         onClick={onClose}
-                        className="flex-1 rounded-md bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
+                        className="flex-1 rounded-md bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600 max-md:h-12 max-md:flex-none max-md:rounded-full max-md:bg-muted max-md:text-base max-md:font-semibold max-md:text-foreground max-md:dark:bg-muted max-md:dark:text-foreground"
                     >
                         {updateOutput ? t('versionUpdate.buttons.close') : t('versionUpdate.buttons.later')}
                     </button>
@@ -255,18 +256,18 @@ export function VersionUpgradeModal({
                         <>
                             <button
                                 onClick={() => copyTextToClipboard(upgradeCommand)}
-                                className="flex-1 rounded-md bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
+                                className="flex-1 rounded-md bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600 max-md:h-12 max-md:flex-none max-md:rounded-full max-md:bg-muted max-md:text-base max-md:font-semibold max-md:text-foreground max-md:dark:bg-muted max-md:dark:text-foreground"
                             >
                                 {t('versionUpdate.buttons.copyCommand')}
                             </button>
                             <button
                                 onClick={handleUpdateNow}
                                 disabled={isUpdating}
-                                className="flex flex-1 items-center justify-center gap-2 rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-400"
+                                className="flex flex-1 items-center justify-center gap-2 rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-400 max-md:h-12 max-md:flex-none max-md:rounded-full max-md:bg-foreground max-md:text-base max-md:font-semibold max-md:text-background max-md:hover:bg-foreground max-md:disabled:bg-foreground/50"
                             >
                                 {isUpdating ? (
                                     <>
-                                        <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                                        <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent max-md:border-background max-md:border-t-transparent" />
                                         {t('versionUpdate.buttons.updating')}
                                     </>
                                 ) : (

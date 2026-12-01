@@ -47,14 +47,14 @@ export default function AgentConnectionsStep({
   const { t } = useTranslation('auth');
   return (
     <div className="space-y-4">
-      <div className="text-center">
-        <h2 className="font-serif text-xl font-bold tracking-tight text-foreground">{t('onboarding.agentsStepTitle')}</h2>
-        <p className="mx-auto mt-1 max-w-sm text-sm leading-relaxed text-muted-foreground">
+      <div className="text-center max-md:text-left">
+        <h2 className="font-serif text-xl font-bold max-md:font-sans max-md:font-semibold tracking-tight text-foreground">{t('onboarding.agentsStepTitle')}</h2>
+        <p className="mx-auto mt-1 max-w-sm text-sm leading-relaxed text-muted-foreground max-md:mx-0 max-md:text-[13px]">
           {t('onboarding.agentsStepDescription')}
         </p>
       </div>
 
-      <div className="-mr-1 max-h-[38vh] space-y-2 overflow-y-auto pr-1">
+      <div className="-mr-1 max-h-[38vh] space-y-2 overflow-y-auto pr-1 max-md:mr-0 max-md:max-h-none max-md:overflow-visible max-md:pr-0">
         {providerCards.map((providerCard) => (
           <AgentConnectionCard
             key={providerCard.provider}
@@ -69,7 +69,7 @@ export default function AgentConnectionsStep({
         ))}
       </div>
 
-      <p className="text-center text-xs text-muted-foreground">{t('onboarding.agentsLaterHint')}</p>
+      <p className="text-center text-xs text-muted-foreground max-md:text-left max-md:text-[13px]">{t('onboarding.agentsLaterHint')}</p>
     </div>
   );
 }

@@ -235,7 +235,7 @@ function PluginCard({
 
   return (
     <div
-      className="relative flex overflow-hidden rounded-lg border border-border bg-card transition-opacity duration-200"
+      className="relative flex overflow-hidden rounded-lg border border-border bg-card transition-opacity duration-200 max-md:rounded-[20px] max-md:border-0"
       style={{
         opacity: plugin.enabled ? 1 : 0.65,
         animationDelay: `${index * 40}ms`,
@@ -410,7 +410,7 @@ function PluginRecommendationCard({
   const iconClass = isOfficial ? 'text-blue-500' : 'text-amber-500';
 
   return (
-    <div className={`relative flex overflow-hidden rounded-lg border border-dashed border-border bg-card transition-all duration-200 ${hoverClass}`}>
+    <div className={`relative flex overflow-hidden rounded-lg border border-dashed border-border bg-card transition-all duration-200 ${hoverClass} max-md:rounded-[20px] max-md:border-0`}>
       <div className={`w-[3px] flex-shrink-0 ${accentClass}`} />
       <div className="min-w-0 flex-1 p-4">
         <div className="flex items-start justify-between gap-3">
@@ -583,7 +583,7 @@ export default function PluginSettingsTab() {
       </div>
 
       {/* Install from Git — compact */}
-      <div className="flex items-center gap-0 overflow-hidden rounded-lg border border-border bg-card">
+      <div className="flex items-center gap-0 overflow-hidden rounded-lg border border-border bg-card max-md:h-[52px] max-md:rounded-2xl max-md:border-0 max-md:pr-1">
         <span className="flex-shrink-0 pl-3 pr-1 text-muted-foreground/40">
           <GitBranch className="h-3.5 w-3.5" />
         </span>
@@ -596,7 +596,7 @@ export default function PluginSettingsTab() {
           }}
           placeholder={t('pluginSettings.installPlaceholder')}
           aria-label={t('pluginSettings.installAriaLabel')}
-          className="flex-1 bg-transparent px-2 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/40 focus:outline-none"
+          className="flex-1 bg-transparent px-2 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/40 focus:outline-none max-md:min-w-0 max-md:text-base"
           onKeyDown={(e) => {
             if (e.key === 'Enter') void handleInstall();
           }}
@@ -604,7 +604,7 @@ export default function PluginSettingsTab() {
         <button
           onClick={handleInstall}
           disabled={installing || !gitUrl.trim()}
-          className="flex-shrink-0 border-l border-border bg-foreground px-4 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90 disabled:opacity-30"
+          className="flex-shrink-0 border-l border-border bg-foreground px-4 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90 disabled:opacity-30 max-md:h-11 max-md:rounded-full max-md:border-0 max-md:py-0 max-md:font-semibold"
         >
           {installing ? (
             <Loader2 className="h-4 w-4 animate-spin" />

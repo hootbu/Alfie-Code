@@ -20,9 +20,9 @@ export default function QuickSettingsPanelHeader({
   const pinLabel = isPinned ? t('quickSettings.unpin') : t('quickSettings.pin');
 
   return (
-    <div className="flex items-center justify-between gap-2 border-b border-border bg-muted/40 p-4">
-      <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground">
-        <Settings2 className="h-5 w-5 text-muted-foreground" />
+    <div className="flex items-center justify-between gap-2 border-b border-border bg-muted/40 p-4 max-md:flex-row-reverse max-md:justify-end max-md:gap-1 max-md:border-0 max-md:bg-background max-md:px-2 max-md:pb-2 max-md:pt-[calc(env(safe-area-inset-top)+0.5rem)]">
+      <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground max-md:text-xl">
+        <Settings2 className="h-5 w-5 text-muted-foreground max-md:hidden" />
         {t('quickSettings.title')}
       </h3>
       <div className="flex items-center gap-1">
@@ -45,9 +45,9 @@ export default function QuickSettingsPanelHeader({
             onClick={onClose}
             aria-label={t('quickSettings.close')}
             title={t('quickSettings.close')}
-            className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+            className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground max-md:flex max-md:h-11 max-md:w-11 max-md:items-center max-md:justify-center max-md:rounded-full max-md:p-0 max-md:text-foreground max-md:hover:bg-transparent"
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4 max-md:h-6 max-md:w-6" />
           </button>
         )}
       </div>

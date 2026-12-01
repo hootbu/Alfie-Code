@@ -41,7 +41,7 @@ export default function QuickSettingsTabs({ activeTab, onSelectTab }: QuickSetti
   };
 
   return (
-    <div role="tablist" aria-label={t('quickSettings.title')} className="flex border-b border-border">
+    <div role="tablist" aria-label={t('quickSettings.title')} className="flex border-b border-border max-md:mx-4 max-md:mb-2 max-md:gap-1 max-md:rounded-full max-md:border-0 max-md:bg-muted max-md:p-1">
       {TABS.map(({ id, labelKey, icon: Icon }) => {
         const isActive = id === activeTab;
         return (
@@ -56,9 +56,9 @@ export default function QuickSettingsTabs({ activeTab, onSelectTab }: QuickSetti
             tabIndex={isActive ? 0 : -1}
             onClick={() => onSelectTab(id)}
             onKeyDown={handleKeyDown}
-            className={`-mb-px flex flex-1 items-center justify-center gap-1.5 border-b-2 px-3 py-2 text-sm font-medium transition-colors ${
+            className={`-mb-px flex flex-1 items-center justify-center gap-1.5 border-b-2 px-3 py-2 text-sm font-medium transition-colors max-md:mb-0 max-md:h-10 max-md:rounded-full max-md:border-0 ${
               isActive
-                ? 'border-primary text-foreground'
+                ? 'border-primary text-foreground max-md:bg-background'
                 : 'border-transparent text-muted-foreground hover:text-foreground'
             }`}
           >

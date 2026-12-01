@@ -334,7 +334,9 @@
     "noSubfolders": "Alt klasör bulunamadı",
     "select": "Seç",
     "pathLabel": "Yol:",
-    "useThisFolder": "Bu klasörü kullan"
+    "useThisFolder": "Bu klasörü kullan",
+    "home": "Ana klasör",
+    "upOneLevel": "Üst klasöre çık"
   },
   "misc": {
     "errorTitle": "Bir şeyler ters gitti",
@@ -394,5 +396,8 @@
     "taskRowNotLoaded": "Bu konuşmada daha önce başlatıldı; yüklemek için tıklayın",
     "taskOfAgent": "Bu oturumun ajanlarından biri tarafından başlatıldı"
   },
-  "cancel": "İptal"
+  "cancel": "İptal",
+  "mobile": {
+    "pressBackAgainToExit": "Çıkmak için tekrar geri basın"
+  }
 }

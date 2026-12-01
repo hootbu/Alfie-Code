@@ -159,9 +159,13 @@ function CommandPalette({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="max-w-xl overflow-hidden p-0">
+      <DialogContent className="max-w-xl overflow-hidden p-0 max-md:h-[88dvh]">
         <DialogTitle>{t('commandPalette.title')}</DialogTitle>
-        <Command label={t('commandPalette.title')} onKeyDown={handleKeyDown}>
+        <Command
+          label={t('commandPalette.title')}
+          onKeyDown={handleKeyDown}
+          className="max-md:min-h-0 max-md:flex-1 max-md:[&_[cmdk-group-heading]]:px-3 max-md:[&_[cmdk-group-heading]]:text-[13px] max-md:[&_[cmdk-input]]:h-[52px] max-md:[&_[cmdk-input]]:text-base max-md:[&_[cmdk-item]]:min-h-[52px] max-md:[&_[cmdk-item]]:rounded-2xl max-md:[&_[cmdk-item]]:px-3 max-md:[&_[cmdk-item]]:text-[15px] max-md:[&_[cmdk-list]]:max-h-none max-md:[&_[cmdk-list]]:flex-1"
+        >
           {page && (
             <div className="flex items-center gap-2 border-b px-3 py-2">
               <span className="inline-flex items-center gap-1 rounded-md bg-accent px-2 py-0.5 text-xs font-medium text-accent-foreground">

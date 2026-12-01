@@ -198,11 +198,13 @@ export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps
           className={cn(
             'fixed left-1/2 top-1/2 z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2',
             'rounded-xl border bg-popover text-popover-foreground shadow-lg',
-            animationClassName ?? 'animate-dialog-content-show',
-            className
+            animationClassName ?? 'animate-dialog-content-show max-md:animate-bottom-sheet-content-show',
+            className,
+            'max-md:bottom-0 max-md:left-0 max-md:top-auto max-md:flex max-md:max-h-[92dvh] max-md:w-full max-md:max-w-none max-md:translate-x-0 max-md:translate-y-0 max-md:flex-col max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:bg-background max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)] max-md:font-sans max-md:shadow-none max-md:backdrop-blur-none'
           )}
           {...props}
         >
+          <div className="mx-auto mb-2 mt-2 h-1 w-10 shrink-0 rounded-full bg-muted-foreground/30 md:hidden" aria-hidden="true" />
           {children}
         </div>
       </div>,

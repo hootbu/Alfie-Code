@@ -153,18 +153,18 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
 
   return (
     <>
-      <div className="relative h-screen overflow-y-auto bg-background">
-        <div aria-hidden className="pointer-events-none fixed inset-0">
+      <div className="relative h-screen overflow-y-auto bg-background max-md:h-[100dvh] max-md:font-sans">
+        <div aria-hidden className="pointer-events-none fixed inset-0 max-md:hidden">
           <div className="absolute -top-40 left-1/2 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
           <div className="absolute -bottom-32 -left-24 h-[26rem] w-[26rem] rounded-full bg-primary/5 blur-3xl" />
           <div className="absolute inset-0 bg-[radial-gradient(hsl(var(--foreground)/0.04)_1px,transparent_1px)] opacity-60 [background-size:22px_22px]" />
         </div>
 
-        <div className="relative mx-auto flex min-h-full w-full max-w-2xl items-center justify-center p-4">
-          <div className="w-full py-6">
+        <div className="relative mx-auto flex min-h-full w-full max-w-2xl items-center justify-center p-4 max-md:items-stretch max-md:p-0">
+          <div className="w-full py-6 max-md:flex max-md:flex-col max-md:py-0 max-md:pt-[env(safe-area-inset-top)]">
           <OnboardingStepProgress currentStep={currentStep} />
 
-          <div className="rounded-2xl border border-border/70 bg-card/90 p-6 shadow-[0_24px_60px_-20px_hsl(var(--foreground)/0.18)] ring-1 ring-foreground/5 backdrop-blur-xl">
+          <div className="rounded-2xl border border-border/70 bg-card/90 p-6 shadow-[0_24px_60px_-20px_hsl(var(--foreground)/0.18)] ring-1 ring-foreground/5 backdrop-blur-xl max-md:flex max-md:flex-1 max-md:flex-col max-md:rounded-none max-md:border-0 max-md:bg-transparent max-md:px-4 max-md:pb-0 max-md:pt-6 max-md:shadow-none max-md:ring-0 max-md:backdrop-blur-none">
             {currentStep === 0 ? (
               <GitConfigurationStep
                 gitName={gitName}
@@ -189,22 +189,22 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
                 </div>
               )}
 
-            <div className="mt-6 flex items-center justify-between border-t border-border pt-5">
+            <div className="mt-6 flex items-center justify-between border-t border-border pt-5 max-md:sticky max-md:bottom-0 max-md:mt-auto max-md:gap-3 max-md:border-0 max-md:bg-background max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)] max-md:pt-3">
               <button
                 onClick={handlePreviousStep}
                 disabled={currentStep === 0 || isSubmitting}
-                className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50 max-md:h-12 max-md:flex-1 max-md:justify-center max-md:rounded-full max-md:bg-muted max-md:text-base max-md:font-semibold max-md:text-foreground"
               >
                 <ChevronLeft className="h-4 w-4" />
                 {t('onboarding.previous')}
               </button>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 max-md:flex-1">
                 {currentStep < 1 ? (
                   <button
                     onClick={handleNextStep}
                     disabled={!isCurrentStepValid || isSubmitting}
-                    className="flex items-center gap-2 rounded-xl bg-primary px-6 py-2.5 font-medium text-primary-foreground shadow-lg shadow-primary/25 transition-all duration-200 hover:brightness-110 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none"
+                    className="flex items-center gap-2 rounded-xl bg-primary px-6 py-2.5 font-medium text-primary-foreground shadow-lg shadow-primary/25 transition-all duration-200 hover:brightness-110 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none max-md:h-12 max-md:w-full max-md:justify-center max-md:rounded-full max-md:bg-foreground max-md:py-0 max-md:text-base max-md:font-semibold max-md:text-background max-md:shadow-none"
                   >
                     {isSubmitting ? (
                       <>
@@ -222,7 +222,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
                   <button
                     onClick={handleFinish}
                     disabled={isSubmitting}
-                    className="flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-2.5 font-medium text-white shadow-lg shadow-emerald-600/25 transition-all duration-200 hover:bg-emerald-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none"
+                    className="flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-2.5 font-medium text-white shadow-lg shadow-emerald-600/25 transition-all duration-200 hover:bg-emerald-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none max-md:h-12 max-md:w-full max-md:justify-center max-md:rounded-full max-md:bg-foreground max-md:py-0 max-md:text-base max-md:font-semibold max-md:text-background max-md:shadow-none max-md:hover:bg-foreground"
                   >
                     {isSubmitting ? (
                       <>

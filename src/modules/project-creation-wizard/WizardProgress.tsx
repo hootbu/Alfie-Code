@@ -14,7 +14,7 @@ export default function WizardProgress({ step }: WizardProgressProps) {
   const steps: WizardStep[] = [1, 2];
 
   return (
-    <div className="px-6 pb-2 pt-4">
+    <div className="px-6 pb-2 pt-4 max-md:hidden">
       <div className="flex items-center justify-between">
         {steps.map((currentStep) => (
           <Fragment key={currentStep}>

@@ -76,7 +76,7 @@ function ConfigLine({ label, children }: { label: string; children: string }) {
 function TeamMcpFeatureCard() {
   const { t } = useTranslation('settings');
   return (
-    <div className="rounded-xl border border-dashed border-border/60 bg-muted/20 p-5">
+    <div className="rounded-xl border border-dashed border-border/60 bg-muted/20 p-5 max-md:rounded-[20px] max-md:border-0 max-md:bg-card max-md:p-4">
       <div className="flex items-start gap-3">
         <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground">
           <Users className="h-5 w-5" />
@@ -137,17 +137,17 @@ export default function McpServers({ selectedProvider, currentProjects }: McpSer
     <div className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex min-w-0 items-start gap-3">
-          <Server className="mt-0.5 h-5 w-5 flex-shrink-0 text-purple-500" />
+          <Server className="mt-0.5 h-5 w-5 flex-shrink-0 text-purple-500 max-md:hidden" />
           <div className="min-w-0 space-y-1">
             <h3 className="text-lg font-medium text-foreground">{t('mcpServers.title')}</h3>
-            <p className="text-sm text-muted-foreground">{description}</p>
+            <p className="text-sm text-muted-foreground max-md:text-[13px]">{description}</p>
           </div>
         </div>
         <ActionMenu
           label={t('mcpServersAdd.menuLabel')}
           icon={Plus}
           className="w-full sm:w-auto"
-          triggerClassName={`w-full sm:w-auto ${MCP_PROVIDER_BUTTON_CLASSES[selectedProvider]}`}
+          triggerClassName={`w-full sm:w-auto ${MCP_PROVIDER_BUTTON_CLASSES[selectedProvider]} max-md:h-12 max-md:rounded-full max-md:bg-foreground max-md:text-base max-md:font-semibold max-md:text-background max-md:shadow-none max-md:hover:bg-foreground`}
           items={[
             {
               key: 'global',
@@ -194,7 +194,7 @@ export default function McpServers({ selectedProvider, currentProjects }: McpSer
           const managed = isManagedServer(server);
 
           return (
-            <div key={getServerKey(server)} className="rounded-lg border border-border bg-card/50 p-4">
+            <div key={getServerKey(server)} className="rounded-lg border border-border bg-card/50 p-4 max-md:rounded-[20px] max-md:border-0 max-md:bg-card">
               <div className="flex items-start justify-between">
                 <div className="min-w-0 flex-1">
                   <div className="mb-2 flex flex-wrap items-center gap-2">
@@ -251,12 +251,12 @@ export default function McpServers({ selectedProvider, currentProjects }: McpSer
                 </div>
 
                 {!managed && (
-                  <div className="ml-4 flex items-center gap-2">
+                  <div className="ml-4 flex items-center gap-2 max-md:ml-2 max-md:gap-0">
                     <Button
                       onClick={() => openForm(server)}
                       variant="ghost"
                       size="sm"
-                      className="text-muted-foreground hover:text-foreground"
+                      className="text-muted-foreground hover:text-foreground max-md:h-11 max-md:w-11 max-md:rounded-full max-md:p-0"
                       title={t('mcpServers.actions.edit')}
                     >
                       <Edit3 className="h-4 w-4" />
@@ -265,7 +265,7 @@ export default function McpServers({ selectedProvider, currentProjects }: McpSer
                       onClick={() => deleteServer(server)}
                       variant="ghost"
                       size="sm"
-                      className="text-red-600 hover:text-red-700"
+                      className="text-red-600 hover:text-red-700 max-md:h-11 max-md:w-11 max-md:rounded-full max-md:p-0"
                       title={t('mcpServers.actions.delete')}
                     >
                       <Trash2 className="h-4 w-4" />
@@ -283,7 +283,7 @@ export default function McpServers({ selectedProvider, currentProjects }: McpSer
       </div>
 
       {selectedProvider === 'codex' && (
-        <div className="rounded-lg border border-border bg-muted/50 p-4">
+        <div className="rounded-lg border border-border bg-muted/50 p-4 max-md:rounded-[20px] max-md:border-0 max-md:bg-card">
           <h4 className="mb-2 font-medium text-foreground">{t('mcpServers.help.title')}</h4>
           <p className="text-sm text-muted-foreground">{t('mcpServers.help.description')}</p>
         </div>

@@ -14,7 +14,7 @@ export default function QuickSettingsSection({
 }: QuickSettingsSectionProps) {
   return (
     <div className={`space-y-2 ${className}`}>
-      <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+      <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground max-md:px-4 max-md:text-[13px] max-md:font-medium max-md:normal-case max-md:tracking-normal">
         {title}
       </h4>
       {children}

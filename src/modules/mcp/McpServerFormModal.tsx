@@ -106,18 +106,18 @@ export default function McpServerFormModal({
   const showCodexOnlyFields = provider === 'codex' && !isGlobalMode;
 
   return createPortal(
-    <div data-escape-layer className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/50 p-4">
-      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg border border-border bg-background">
-        <div className="flex items-center justify-between border-b border-border p-4">
-          <h3 className="text-lg font-medium text-foreground">{modalTitle}</h3>
-          <Button variant="ghost" size="sm" onClick={onClose}>
+    <div data-escape-layer className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/50 p-4 max-md:items-stretch max-md:bg-background max-md:p-0">
+      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg border border-border bg-background max-md:h-full max-md:max-h-none max-md:max-w-none max-md:rounded-none max-md:border-0 max-md:pt-[env(safe-area-inset-top)] max-md:font-sans">
+        <div className="flex items-center justify-between border-b border-border p-4 max-md:flex-row-reverse max-md:justify-end max-md:gap-1 max-md:border-0 max-md:px-2 max-md:py-2">
+          <h3 className="text-lg font-medium text-foreground max-md:min-w-0 max-md:truncate max-md:text-xl max-md:font-semibold">{modalTitle}</h3>
+          <Button variant="ghost" size="sm" onClick={onClose} className="max-md:h-11 max-md:w-11 max-md:shrink-0 max-md:rounded-full max-md:p-0 max-md:[&_svg]:size-6">
             <X className="h-4 w-4" />
           </Button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4 p-4">
+        <form onSubmit={handleSubmit} className="space-y-4 p-4 max-md:space-y-5 max-md:px-4 max-md:pb-0 max-md:pt-2 max-md:[&_input]:h-[52px] max-md:[&_input]:rounded-2xl max-md:[&_input]:border-0 max-md:[&_input]:bg-card max-md:[&_input]:px-4 max-md:[&_input]:text-base max-md:[&_input]:shadow-none max-md:[&_select]:h-[52px] max-md:[&_select]:rounded-2xl max-md:[&_select]:border-0 max-md:[&_select]:bg-card max-md:[&_select]:px-4 max-md:[&_select]:text-base max-md:[&_textarea]:rounded-2xl max-md:[&_textarea]:border-0 max-md:[&_textarea]:bg-card max-md:[&_textarea]:px-4 max-md:[&_textarea]:py-3 max-md:[&_textarea]:text-base max-md:[&_label]:text-[13px] max-md:[&_label]:font-normal max-md:[&_label]:text-muted-foreground">
           {description && (
-            <div className="rounded-lg border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
+            <div className="rounded-lg border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground max-md:rounded-2xl max-md:border-0 max-md:bg-card max-md:px-4 max-md:py-3 max-md:text-[13px]">
               {description}
             </div>
           )}
@@ -127,10 +127,10 @@ export default function McpServerFormModal({
               <button
                 type="button"
                 onClick={() => updateForm('importMode', 'form')}
-                className={`rounded-lg px-4 py-2 font-medium transition-colors ${
+                className={`rounded-lg px-4 py-2 font-medium transition-colors max-md:h-11 max-md:flex-1 max-md:rounded-full max-md:py-0 ${
                   formData.importMode === 'form'
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
+                    ? 'bg-blue-600 text-white max-md:bg-foreground max-md:text-background'
+                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700 max-md:bg-muted max-md:text-foreground max-md:dark:bg-muted max-md:dark:text-foreground'
                 }`}
               >
                 {t('mcpForm.importMode.form')}
@@ -138,10 +138,10 @@ export default function McpServerFormModal({
               <button
                 type="button"
                 onClick={() => updateForm('importMode', 'json')}
-                className={`rounded-lg px-4 py-2 font-medium transition-colors ${
+                className={`rounded-lg px-4 py-2 font-medium transition-colors max-md:h-11 max-md:flex-1 max-md:rounded-full max-md:py-0 ${
                   formData.importMode === 'json'
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
+                    ? 'bg-blue-600 text-white max-md:bg-foreground max-md:text-background'
+                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700 max-md:bg-muted max-md:text-foreground max-md:dark:bg-muted max-md:dark:text-foreground'
                 }`}
               >
                 {t('mcpForm.importMode.json')}
@@ -150,7 +150,7 @@ export default function McpServerFormModal({
           )}
 
           {isEditing && (
-            <div className="rounded-lg border border-gray-200 bg-gray-50 p-3 dark:border-gray-700 dark:bg-gray-900/50">
+            <div className="rounded-lg border border-gray-200 bg-gray-50 p-3 dark:border-gray-700 dark:bg-gray-900/50 max-md:rounded-[20px] max-md:border-0 max-md:bg-card max-md:px-4 max-md:dark:bg-card">
               <label className="mb-2 block text-sm font-medium text-foreground">
                 {t('mcpForm.scope.label')}
               </label>
@@ -177,10 +177,10 @@ export default function McpServerFormModal({
                       key={scope}
                       type="button"
                       onClick={() => updateScope(scope)}
-                      className={`rounded-lg px-4 py-2 font-medium transition-colors ${
+                      className={`rounded-lg px-4 py-2 font-medium transition-colors max-md:h-11 max-md:flex-1 max-md:rounded-full max-md:py-0 ${
                         formData.scope === scope
-                          ? 'bg-blue-600 text-white'
-                          : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
+                          ? 'bg-blue-600 text-white max-md:bg-foreground max-md:text-background'
+                          : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700 max-md:bg-muted max-md:text-foreground max-md:dark:bg-muted max-md:dark:text-foreground'
                       }`}
                     >
                       <div className="flex items-center justify-center gap-2">
@@ -397,14 +397,14 @@ export default function McpServerFormModal({
             </div>
           )}
 
-          <div className="flex justify-end gap-2 pt-4">
-            <Button type="button" variant="outline" onClick={onClose}>
+          <div className="flex justify-end gap-2 pt-4 max-md:sticky max-md:bottom-0 max-md:gap-3 max-md:bg-background max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)] max-md:pt-3">
+            <Button type="button" variant="outline" onClick={onClose} className="max-md:h-12 max-md:flex-1 max-md:rounded-full max-md:border-0 max-md:bg-muted max-md:text-base max-md:font-semibold max-md:shadow-none">
               {t('mcpForm.actions.cancel')}
             </Button>
             <Button
               type="submit"
               disabled={isSubmitting || !canSubmit}
-              className="bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
+              className="bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 max-md:h-12 max-md:flex-1 max-md:rounded-full max-md:bg-foreground max-md:text-base max-md:font-semibold max-md:text-background max-md:shadow-none"
             >
               {isSubmitting
                 ? t('mcpForm.actions.saving')

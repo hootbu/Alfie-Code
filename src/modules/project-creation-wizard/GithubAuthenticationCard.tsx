@@ -17,12 +17,12 @@ type GithubAuthenticationCardProps = {
 };
 
 const getModeClassName = (mode: TokenMode, selectedMode: TokenMode) =>
-  `px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
+  `px-3 py-2 text-sm font-medium rounded-lg transition-colors max-md:h-11 max-md:rounded-full ${
     mode === selectedMode
       ? mode === 'none'
-        ? 'bg-green-500 text-white'
-        : 'bg-blue-500 text-white'
-      : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300'
+        ? 'bg-green-500 text-white max-md:bg-foreground max-md:text-background'
+        : 'bg-blue-500 text-white max-md:bg-foreground max-md:text-background'
+      : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 max-md:bg-muted max-md:text-foreground max-md:dark:bg-muted max-md:dark:text-foreground'
   }`;
 
 /** Rendered by StepConfiguration to choose the GitHub token used when cloning a repository. */
@@ -40,7 +40,7 @@ export default function GithubAuthenticationCard({
   const { t } = useTranslation();
 
   return (
-    <div className="rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-900/50">
+    <div className="rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-900/50 max-md:rounded-[20px] max-md:border-0 max-md:bg-card max-md:dark:bg-card">
       <div className="mb-4 flex items-start gap-3">
         <Key className="mt-0.5 h-5 w-5 flex-shrink-0 text-gray-600 dark:text-gray-400" />
         <div className="flex-1">
@@ -99,7 +99,7 @@ export default function GithubAuthenticationCard({
               <select
                 value={selectedGithubToken}
                 onChange={(event) => onSelectedGithubTokenChange(event.target.value)}
-                className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-800"
+                className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-800 max-md:h-[52px] max-md:rounded-2xl max-md:border-0 max-md:bg-background max-md:px-4 max-md:text-base max-md:dark:bg-background"
               >
                 <option value="">{t('projectWizard.step2.selectTokenPlaceholder')}</option>
                 {availableTokens.map((token) => (
@@ -119,7 +119,7 @@ export default function GithubAuthenticationCard({
                 value={newGithubToken}
                 onChange={(event) => onNewGithubTokenChange(event.target.value)}
                 placeholder="ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-                className="w-full"
+                className="w-full max-md:h-[52px] max-md:rounded-2xl max-md:border-0 max-md:bg-background max-md:px-4 max-md:text-base max-md:shadow-none"
               />
               <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
                 {t('projectWizard.step2.tokenHelp')}
@@ -131,8 +131,8 @@ export default function GithubAuthenticationCard({
 
       {!loadingTokens && availableTokens.length === 0 && (
         <div className="space-y-4">
-          <div className="rounded-lg border border-blue-200 bg-blue-50 p-3 dark:border-blue-800 dark:bg-blue-900/20">
-            <p className="text-sm text-blue-800 dark:text-blue-200">
+          <div className="rounded-lg border border-blue-200 bg-blue-50 p-3 dark:border-blue-800 dark:bg-blue-900/20 max-md:rounded-2xl max-md:border-0 max-md:bg-muted max-md:dark:bg-muted">
+            <p className="text-sm text-blue-800 dark:text-blue-200 max-md:text-[13px] max-md:text-muted-foreground max-md:dark:text-muted-foreground">
               {t('projectWizard.step2.publicRepoInfo')}
             </p>
           </div>
@@ -150,7 +150,7 @@ export default function GithubAuthenticationCard({
                 onTokenModeChange(tokenValue.trim() ? 'new' : 'none');
               }}
               placeholder={t('projectWizard.step2.tokenPublicPlaceholder')}
-              className="w-full"
+              className="w-full max-md:h-[52px] max-md:rounded-2xl max-md:border-0 max-md:bg-background max-md:px-4 max-md:text-base max-md:shadow-none"
             />
             <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
               {t('projectWizard.step2.noTokensHelp')}

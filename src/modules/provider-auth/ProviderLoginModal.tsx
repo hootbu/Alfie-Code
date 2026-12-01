@@ -97,12 +97,12 @@ export default function ProviderLoginModal({
       data-escape-layer
       className="fixed inset-0 z-[9999] flex items-center justify-center bg-black bg-opacity-50 max-md:items-stretch max-md:justify-stretch"
     >
-      <div className="flex h-3/4 w-full max-w-4xl flex-col rounded-lg bg-white shadow-xl dark:bg-gray-800 max-md:m-0 max-md:h-full max-md:max-w-none max-md:rounded-none md:m-4 md:h-3/4 md:max-w-4xl md:rounded-lg">
-        <div className="flex items-center justify-between border-b border-gray-200 p-4 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{title}</h3>
+      <div className="flex h-3/4 w-full max-w-4xl flex-col rounded-lg bg-white shadow-xl dark:bg-gray-800 max-md:m-0 max-md:h-full max-md:max-w-none max-md:rounded-none max-md:bg-background max-md:pb-[env(safe-area-inset-bottom)] max-md:pt-[env(safe-area-inset-top)] max-md:font-sans max-md:shadow-none max-md:dark:bg-background md:m-4 md:h-3/4 md:max-w-4xl md:rounded-lg">
+        <div className="flex items-center justify-between border-b border-gray-200 p-4 dark:border-gray-700 max-md:flex-row-reverse max-md:justify-end max-md:gap-1 max-md:border-0 max-md:px-2 max-md:py-2">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white max-md:min-w-0 max-md:truncate max-md:text-xl max-md:text-foreground">{title}</h3>
           <button
             onClick={onClose}
-            className="text-gray-400 transition-colors hover:text-gray-600 dark:hover:text-gray-300"
+            className="text-gray-400 transition-colors hover:text-gray-600 dark:hover:text-gray-300 max-md:flex max-md:h-11 max-md:w-11 max-md:shrink-0 max-md:items-center max-md:justify-center max-md:rounded-full max-md:text-foreground max-md:active:bg-foreground/[0.06]"
             aria-label={t('common:misc.closeLoginModal')}
           >
             <X className="h-6 w-6" />

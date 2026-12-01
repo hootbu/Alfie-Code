@@ -14,7 +14,7 @@ const onboardingSteps = [
 export default function OnboardingStepProgress({ currentStep }: OnboardingStepProgressProps) {
   const { t } = useTranslation('auth');
   return (
-    <div className="mb-5">
+    <div className="mb-5 max-md:hidden">
       <div className="flex items-center justify-between">
         {onboardingSteps.map((step, index) => {
           const isCompleted = index < currentStep;

@@ -80,8 +80,8 @@ export default function QuickSettingsCommandsTab({
     if (groups.length === 0) return renderStatus(t('quickSettings.commands.noMatches'));
 
     return groups.map((group) => (
-      <div key={group.key} className="space-y-0.5">
-        <h4 className="mb-1 px-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+      <div key={group.key} className="space-y-0.5 max-md:space-y-0">
+        <h4 className="mb-1 px-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground max-md:mb-2 max-md:px-4 max-md:text-[13px] max-md:font-medium max-md:normal-case max-md:tracking-normal">
           {t(group.labelKey)}
         </h4>
         {group.commands.map((command, index) => (
@@ -92,11 +92,11 @@ export default function QuickSettingsCommandsTab({
             type="button"
             onClick={() => onInsertCommand(command)}
             title={t('quickSettings.commands.insertTitle', { command: command.name })}
-            className="flex w-full flex-col items-start rounded-md px-2 py-1.5 text-left transition-colors hover:bg-accent"
+            className="flex w-full flex-col items-start rounded-md px-2 py-1.5 text-left transition-colors hover:bg-accent max-md:min-h-[56px] max-md:justify-center max-md:rounded-none max-md:border-b max-md:border-foreground/[0.08] max-md:bg-card max-md:px-4 max-md:py-2.5 max-md:first-of-type:rounded-t-[20px] max-md:last:rounded-b-[20px] max-md:last:border-b-0 max-md:hover:bg-card max-md:active:bg-muted"
           >
-            <span className="font-mono text-sm text-foreground">{command.name}</span>
+            <span className="font-mono text-sm text-foreground max-md:text-[15px]">{command.name}</span>
             {command.description && (
-              <span className="line-clamp-2 text-xs text-muted-foreground">{command.description}</span>
+              <span className="line-clamp-2 text-xs text-muted-foreground max-md:text-[13px]">{command.description}</span>
             )}
           </button>
         ))}
@@ -106,8 +106,8 @@ export default function QuickSettingsCommandsTab({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col bg-background">
-      <div className="border-b border-border p-3">
-        <label className="flex items-center gap-2 rounded-md border border-border bg-muted/40 px-2 py-1.5 focus-within:border-primary">
+      <div className="border-b border-border p-3 max-md:border-0 max-md:px-4 max-md:py-2">
+        <label className="flex items-center gap-2 rounded-md border border-border bg-muted/40 px-2 py-1.5 focus-within:border-primary max-md:h-[52px] max-md:rounded-2xl max-md:border-0 max-md:bg-card max-md:px-4">
           <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
           <input
             type="search"
@@ -116,11 +116,11 @@ export default function QuickSettingsCommandsTab({
             placeholder={t('quickSettings.commands.searchPlaceholder')}
             aria-label={t('quickSettings.commands.searchPlaceholder')}
             disabled={!hasProject}
-            className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+            className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none max-md:text-base"
           />
         </label>
       </div>
-      <div className="flex-1 space-y-4 overflow-y-auto overflow-x-hidden p-3">
+      <div className="flex-1 space-y-4 overflow-y-auto overflow-x-hidden p-3 max-md:space-y-6 max-md:px-4 max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)]">
         {renderBody()}
       </div>
     </div>

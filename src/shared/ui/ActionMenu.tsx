@@ -187,7 +187,7 @@ export function ActionMenu({
       data-escape-layer
       className={cn(
         portal ? 'fixed z-[70]' : 'absolute top-full z-50 mt-2',
-        'min-w-[220px] rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg',
+        'min-w-[220px] rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg max-md:rounded-2xl max-md:p-1.5',
         'animate-in fade-in-0 zoom-in-95',
         !portal && (align === 'right' ? 'right-0' : 'left-0'),
         menuClassName,
@@ -206,7 +206,7 @@ export function ActionMenu({
               disabled={item.disabled || item.loading}
               onClick={() => runItem(item)}
               className={cn(
-                'flex w-full items-start gap-3 rounded-md px-3 py-2 text-left text-sm transition-colors',
+                'flex w-full items-start gap-3 rounded-md px-3 py-2 text-left text-sm transition-colors max-md:min-h-12 max-md:items-center max-md:rounded-xl max-md:text-[15px]',
                 'focus:outline-none focus-visible:bg-accent',
                 item.disabled || item.loading
                   ? 'cursor-not-allowed opacity-50'

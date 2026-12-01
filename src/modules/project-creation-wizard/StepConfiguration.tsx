@@ -48,7 +48,7 @@ export default function StepConfiguration({
   return (
     <div className="space-y-4">
       <div>
-        <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
+        <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300 max-md:text-[13px] max-md:text-muted-foreground">
           {t('projectWizard.step2.newPath')}
         </label>
 
@@ -59,13 +59,13 @@ export default function StepConfiguration({
           onAdvanceToConfirm={onAdvanceToConfirm}
         />
 
-        <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+        <p className="mt-1 text-xs text-gray-500 dark:text-gray-400 max-md:mt-2 max-md:text-[13px] max-md:text-muted-foreground">
           {t('projectWizard.step2.newHelp')}
         </p>
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
+        <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300 max-md:text-[13px] max-md:text-muted-foreground">
           {t('projectWizard.step2.githubUrl')}
         </label>
         <Input
@@ -73,10 +73,10 @@ export default function StepConfiguration({
           value={githubUrl}
           onChange={(event) => onGithubUrlChange(event.target.value)}
           placeholder="https://github.com/username/repository"
-          className="w-full"
+          className="w-full max-md:h-[52px] max-md:rounded-2xl max-md:border-0 max-md:bg-card max-md:px-4 max-md:text-base max-md:shadow-none"
           disabled={isCreating}
         />
-        <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+        <p className="mt-1 text-xs text-gray-500 dark:text-gray-400 max-md:mt-2 max-md:text-[13px] max-md:text-muted-foreground">
           {t('projectWizard.step2.githubHelp')}
         </p>
       </div>

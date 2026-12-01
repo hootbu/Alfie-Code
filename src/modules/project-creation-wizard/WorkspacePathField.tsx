@@ -25,7 +25,8 @@ export default function WorkspacePathField({
   const { t } = useTranslation();
   const [pathSuggestions, setPathSuggestions] = useState<FolderSuggestion[]>([]);
   const [showPathDropdown, setShowPathDropdown] = useState(false);
-  const [showFolderBrowser, setShowFolderBrowser] = useState(false);
+  const [isMobileViewport] = useState(() => window.matchMedia('(max-width: 767px)').matches);
+  const [showFolderBrowser, setShowFolderBrowser] = useState(() => isMobileViewport && !value);
 
   useEffect(() => {
     if (value.trim().length <= 2) {
@@ -91,17 +92,17 @@ export default function WorkspacePathField({
             value={value}
             onChange={(event) => onChange(event.target.value)}
             placeholder="/path/to/project/workspace"
-            className="w-full"
+            className="w-full max-md:h-[52px] max-md:rounded-2xl max-md:border-0 max-md:bg-card max-md:px-4 max-md:text-base max-md:shadow-none"
             disabled={disabled}
           />
 
           {showPathDropdown && pathSuggestions.length > 0 && (
-            <div className="absolute z-10 mt-1 max-h-60 w-full overflow-y-auto rounded-lg border border-gray-200 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-800">
+            <div className="absolute z-10 mt-1 max-h-60 w-full overflow-y-auto rounded-lg border border-gray-200 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-800 max-md:rounded-2xl max-md:border-foreground/[0.08] max-md:bg-card max-md:shadow-none max-md:dark:border-foreground/[0.08] max-md:dark:bg-card">
               {pathSuggestions.map((suggestion) => (
                 <button
                   key={suggestion.path}
                   onClick={() => handleSuggestionSelect(suggestion)}
-                  className="w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-700"
+                  className="w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-700 max-md:min-h-[56px] max-md:text-[15px]"
                 >
                   <div className="font-medium text-gray-900 dark:text-white">{suggestion.name}</div>
                   <div className="text-xs text-gray-500 dark:text-gray-400">{suggestion.path}</div>
@@ -115,7 +116,7 @@ export default function WorkspacePathField({
           type="button"
           variant="outline"
           onClick={() => setShowFolderBrowser(true)}
-          className="px-3"
+          className="px-3 max-md:h-[52px] max-md:w-[52px] max-md:rounded-2xl max-md:border-0 max-md:bg-card max-md:shadow-none"
           title={t('common:misc.browseFolders')}
           disabled={disabled}
         >
@@ -125,7 +126,7 @@ export default function WorkspacePathField({
 
       <FolderBrowserModal
         isOpen={showFolderBrowser}
-        autoAdvanceOnSelect={false}
+        autoAdvanceOnSelect={isMobileViewport}
         onClose={() => setShowFolderBrowser(false)}
         onFolderSelected={handleFolderSelected}
       />

@@ -79,10 +79,10 @@ export default function QuickSettingsContent({
   );
 
   return (
-    <div className="flex-1 space-y-6 overflow-y-auto overflow-x-hidden bg-background p-4">
+    <div className="flex-1 space-y-6 overflow-y-auto overflow-x-hidden bg-background p-4 max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)]">
       <QuickSettingsSection title={t('quickSettings.sections.appearance')}>
-        <div className={SETTING_ROW_CLASS}>
-          <span className="flex items-center gap-2 text-sm text-foreground">
+        <div className={`${SETTING_ROW_CLASS} max-md:min-h-[56px] max-md:rounded-[20px] max-md:border-0 max-md:bg-card max-md:px-4 max-md:hover:bg-card`}>
+          <span className="flex items-center gap-2 text-sm text-foreground max-md:gap-3 max-md:text-[15px]">
             {isDarkMode ? (
               <Moon className="h-4 w-4 text-muted-foreground" />
             ) : (
@@ -101,7 +101,7 @@ export default function QuickSettingsContent({
 
       <QuickSettingsSection title={t('quickSettings.sections.inputSettings')}>
         {renderToggleRows(inputSettingToggles)}
-        <p className="ml-3 text-xs text-muted-foreground">
+        <p className="ml-3 text-xs text-muted-foreground max-md:ml-4 max-md:text-[13px]">
           {t('quickSettings.sendByCtrlEnterDescription')}
         </p>
       </QuickSettingsSection>
