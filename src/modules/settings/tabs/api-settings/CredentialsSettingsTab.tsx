@@ -44,11 +44,11 @@ export default function CredentialsSettingsTab() {
   });
 
   if (loading) {
-    return <div className="text-muted-foreground">{t('apiKeys.loading')}</div>;
+    return <div className="text-muted-foreground max-md:px-1 max-md:text-[15px]">{t('apiKeys.loading')}</div>;
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 max-md:space-y-7">
       {newlyCreatedKey && (
         <NewApiKeyAlert
           apiKey={newlyCreatedKey}

@@ -1,13 +1,13 @@
-import { Bell, Bot, GitBranch, Info, Key, ListChecks, Mic, MonitorPlay, Palette, Puzzle } from 'lucide-react';
+import { Bell, Bot, ChevronRight, GitBranch, Info, Key, ListChecks, Mic, MonitorPlay, Palette, Puzzle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/shared/utils';
-import { PillBar, Pill } from '@/shared/ui';
 import type { SettingsMainTab } from '@/shared/types';
 
 type SettingsSidebarProps = {
   activeTab: SettingsMainTab;
   onChange: (tab: SettingsMainTab) => void;
+  isMobileListVisible: boolean;
 };
 
 type NavItem = {
@@ -29,8 +29,14 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'about', labelKey: 'mainTabs.about', icon: Info },
 ];
 
+const MOBILE_GROUPS: SettingsMainTab[][] = [
+  ['agents', 'appearance', 'notifications', 'voice'],
+  ['git', 'api', 'tasks', 'browser', 'plugins'],
+  ['about'],
+];
+
 /** Rendered by Settings to switch between the settings dialog's main sections. */
-export default function SettingsSidebar({ activeTab, onChange }: SettingsSidebarProps) {
+export default function SettingsSidebar({ activeTab, onChange, isMobileListVisible }: SettingsSidebarProps) {
   const { t } = useTranslation('settings');
 
   return (
@@ -61,25 +67,31 @@ export default function SettingsSidebar({ activeTab, onChange }: SettingsSidebar
         </nav>
       </aside>
 
-      {/* Mobile horizontal nav — pill bar */}
-      <div className="flex-shrink-0 border-b border-border px-3 py-2 md:hidden">
-        <PillBar className="scrollbar-hide w-full overflow-x-auto">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
+      <div className={cn('min-h-0 flex-1 space-y-6 overflow-y-auto px-4 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] pt-2 md:hidden', !isMobileListVisible && 'hidden')}>
+        {MOBILE_GROUPS.map((group) => (
+          <div key={group[0]} className="divide-y divide-foreground/[0.08] overflow-hidden rounded-[20px] bg-card">
+            {group.map((id) => {
+              const item = NAV_ITEMS.find((navItem) => navItem.id === id);
+              if (!item) {
+                return null;
+              }
+              const Icon = item.icon;
 
-            return (
-              <Pill
-                key={item.id}
-                isActive={activeTab === item.id}
-                onClick={() => onChange(item.id)}
-                className="flex-shrink-0"
-              >
-                <Icon className="h-3.5 w-3.5" />
-                {t(item.labelKey)}
-              </Pill>
-            );
-          })}
-        </PillBar>
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onChange(item.id)}
+                  className="flex min-h-[56px] w-full touch-manipulation items-center gap-4 px-4 text-left active:bg-foreground/[0.05]"
+                >
+                  <Icon className="h-5 w-5 flex-shrink-0 text-muted-foreground" />
+                  <span className="min-w-0 flex-1 truncate text-[15px] text-foreground">{t(item.labelKey)}</span>
+                  <ChevronRight className="h-[18px] w-[18px] flex-shrink-0 text-muted-foreground/70" />
+                </button>
+              );
+            })}
+          </div>
+        ))}
       </div>
     </>
   );

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { cn } from '@/shared/utils';
+import { MOBILE_CARD } from '@/modules/settings/utils/mobileClasses';
 
 type SettingsCardProps = {
   children: ReactNode;
@@ -14,7 +15,8 @@ export default function SettingsCard({ children, className, divided }: SettingsC
     <div
       className={cn(
         'rounded-xl border border-border bg-card/50',
-        divided && 'divide-y divide-border',
+        MOBILE_CARD,
+        divided && 'divide-y divide-border max-md:divide-foreground/[0.08]',
         className,
       )}
     >

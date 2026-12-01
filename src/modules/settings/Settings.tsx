@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { X } from 'lucide-react';
+import { ArrowLeft, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { ProviderLoginModal } from '@/modules/provider-auth';
@@ -43,6 +43,7 @@ function Settings({ isOpen, onClose, projects = [], initialTab = 'agents' }: Set
       : ((window as any).cloudcliDesktopNotifications || null)
   ), []);
   const [desktopNotificationsState, setDesktopNotificationsState] = useState<DesktopNotificationsState | null>(null);
+  const [isMobileSectionOpen, setIsMobileSectionOpen] = useState(false);
   const {
     activeTab,
     setActiveTab,
@@ -77,6 +78,17 @@ function Settings({ isOpen, onClose, projects = [], initialTab = 'agents' }: Set
     subscribe: pushSubscribe,
     unsubscribe: pushUnsubscribe,
   } = useWebPush();
+
+  useEffect(() => {
+    if (isOpen) {
+      setIsMobileSectionOpen(initialTab !== 'agents' && initialTab !== 'tools');
+    }
+  }, [isOpen, initialTab]);
+
+  const handleSelectTab = useCallback((tab: typeof activeTab) => {
+    setActiveTab(tab);
+    setIsMobileSectionOpen(true);
+  }, [setActiveTab]);
 
   const handleEnablePush = async () => {
     await pushSubscribe();
@@ -157,6 +169,29 @@ function Settings({ isOpen, onClose, projects = [], initialTab = 'agents' }: Set
     };
   }, [isOpen, onClose]);
 
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    const handleMobileBack = (event: Event) => {
+      if (document.querySelector('[data-escape-layer]')) {
+        return;
+      }
+      event.preventDefault();
+      if (isMobileSectionOpen) {
+        setIsMobileSectionOpen(false);
+        return;
+      }
+      onClose();
+    };
+
+    window.addEventListener('mobile-back', handleMobileBack);
+    return () => {
+      window.removeEventListener('mobile-back', handleMobileBack);
+    };
+  }, [isOpen, isMobileSectionOpen, onClose]);
+
   // A click only counts as "outside" when it both started and ended on the backdrop:
   // releasing on the backdrop after selecting text inside the panel must not close it.
   const backdropMouseDownRef = useRef(false);
@@ -184,7 +219,7 @@ function Settings({ isOpen, onClose, projects = [], initialTab = 'agents' }: Set
 
   return (
     <div
-      className="modal-backdrop fixed inset-0 z-[9999] flex items-center justify-center bg-background/80 backdrop-blur-sm md:p-4"
+      className="modal-backdrop fixed inset-0 z-[9999] flex items-center justify-center bg-background/80 backdrop-blur-sm md:p-4 max-md:bg-background max-md:backdrop-blur-none"
       onMouseDown={handleBackdropMouseDown}
       onClick={handleBackdropClick}
     >
@@ -193,10 +228,27 @@ function Settings({ isOpen, onClose, projects = [], initialTab = 'agents' }: Set
         role="dialog"
         aria-modal="true"
         aria-label={t('title')}
-        className="flex h-full w-full flex-col overflow-hidden border border-border bg-background shadow-2xl md:h-[90vh] md:max-w-4xl md:rounded-xl"
+        className="flex h-full w-full flex-col overflow-hidden border border-border bg-background shadow-2xl md:h-[90vh] md:max-w-4xl md:rounded-xl max-md:border-0 max-md:pt-[env(safe-area-inset-top)] max-md:font-sans max-md:shadow-none"
       >
+        <div className="flex h-14 flex-shrink-0 items-center gap-1 pl-1 pr-4 md:hidden">
+          <button
+            type="button"
+            onClick={isMobileSectionOpen ? () => setIsMobileSectionOpen(false) : onClose}
+            aria-label={t('common:navigation.back')}
+            className="flex h-11 w-11 flex-shrink-0 touch-manipulation items-center justify-center rounded-full text-foreground active:bg-foreground/10"
+          >
+            <ArrowLeft className="h-[22px] w-[22px]" />
+          </button>
+          <h2 className="min-w-0 flex-1 truncate text-[21px] font-semibold tracking-tight text-foreground">
+            {isMobileSectionOpen ? t(`mainTabs.${activeTab === 'api' ? 'apiTokens' : activeTab}`) : t('title')}
+          </h2>
+          {saveStatus === 'success' && (
+            <span className="animate-in fade-in flex-shrink-0 text-[13px] text-muted-foreground">{t('saveStatus.success')}</span>
+          )}
+        </div>
+
         {/* Header */}
-        <div className="flex flex-shrink-0 items-center justify-between border-b border-border px-4 py-3 md:px-5">
+        <div className="flex flex-shrink-0 items-center justify-between border-b border-border px-4 py-3 md:px-5 max-md:hidden">
           <h2 className="text-base font-semibold text-foreground">{t('title')}</h2>
           <div className="flex items-center gap-2">
             {saveStatus === 'success' && (
@@ -215,11 +267,11 @@ function Settings({ isOpen, onClose, projects = [], initialTab = 'agents' }: Set
 
         {/* Body: sidebar + content */}
         <div className="flex min-h-0 min-w-0 flex-1 flex-col md:flex-row">
-          <SettingsSidebar activeTab={activeTab} onChange={setActiveTab} />
+          <SettingsSidebar activeTab={activeTab} onChange={handleSelectTab} isMobileListVisible={!isMobileSectionOpen} />
 
           {/* Content */}
-          <main className="min-w-0 flex-1 overflow-y-auto overflow-x-hidden">
-            <div key={activeTab} className="settings-content-enter min-w-0 space-y-6 overflow-x-hidden p-4 pb-safe-area-inset-bottom md:space-y-8 md:p-6">
+          <main className={`min-w-0 flex-1 overflow-y-auto overflow-x-hidden ${isMobileSectionOpen ? '' : 'max-md:hidden'}`}>
+            <div key={activeTab} className="settings-content-enter min-w-0 space-y-6 overflow-x-hidden p-4 pb-safe-area-inset-bottom md:space-y-8 md:p-6 max-md:pb-[calc(env(safe-area-inset-bottom)+1.5rem)] max-md:pt-2">
               {activeTab === 'appearance' && (
                 <AppearanceSettingsTab
                   projectSortOrder={projectSortOrder}

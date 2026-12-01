@@ -5,7 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { useNotificationWebhook } from '@/modules/settings/hooks/useNotificationWebhook';
 import { Button, Input } from '@/shared/ui';
 import type { NotificationWebhookDelivery } from '@/shared/types';
-import { copyTextToClipboard } from '@/shared/utils';
+import { cn, copyTextToClipboard } from '@/shared/utils';
+import { MOBILE_CARD, MOBILE_INPUT, MOBILE_PRIMARY_BUTTON, MOBILE_SECONDARY_BUTTON } from '@/modules/settings/utils/mobileClasses';
 
 /** Rendered by NotificationsSettingsTab: the outbound webhook destination, its signing secret and a test event. */
 export default function NotificationWebhookCard() {
@@ -68,13 +69,13 @@ export default function NotificationWebhookCard() {
   };
 
   return (
-    <div className="space-y-4 rounded-lg border border-border bg-card p-4" data-testid="notification-webhook-card">
+    <div className={cn('space-y-4 rounded-lg border border-border bg-card p-4', MOBILE_CARD)} data-testid="notification-webhook-card">
       <div className="space-y-1">
         <div className="flex items-center gap-2">
-          <Webhook className="h-4 w-4 text-blue-600" />
-          <h4 className="font-medium text-foreground">{t('notifications.webhook.title')}</h4>
+          <Webhook className="h-4 w-4 text-blue-600 max-md:hidden" />
+          <h4 className="font-medium text-foreground max-md:text-[15px] max-md:font-semibold">{t('notifications.webhook.title')}</h4>
         </div>
-        <p className="text-sm text-muted-foreground">{t('notifications.webhook.description')}</p>
+        <p className="text-sm text-muted-foreground max-md:text-[13px]">{t('notifications.webhook.description')}</p>
       </div>
 
       {webhook === null ? (
@@ -103,36 +104,37 @@ export default function NotificationWebhookCard() {
                 placeholder={t('notifications.webhook.urlPlaceholder')}
                 value={draft.url}
                 onChange={(event) => updateDraft({ url: event.target.value })}
+                className={MOBILE_INPUT}
               />
             </div>
 
-            <label className="flex items-start gap-2 text-sm text-foreground">
+            <label className="flex items-start gap-2 text-sm text-foreground max-md:gap-3 max-md:py-2 max-md:text-[15px]">
               <input
                 type="checkbox"
                 checked={draft.allowHttp}
                 onChange={(event) => updateDraft({ allowHttp: event.target.checked })}
-                className="mt-0.5 h-4 w-4 shrink-0"
+                className="mt-0.5 h-4 w-4 shrink-0 max-md:h-5 max-md:w-5 max-md:accent-foreground"
               />
               {t('notifications.webhook.allowHttp')}
             </label>
 
-            <label className="flex items-center gap-2 text-sm text-foreground">
+            <label className="flex items-center gap-2 text-sm text-foreground max-md:min-h-[44px] max-md:gap-3 max-md:text-[15px]">
               <input
                 type="checkbox"
                 checked={draft.enabled}
                 onChange={(event) => updateDraft({ enabled: event.target.checked })}
-                className="h-4 w-4"
+                className="h-4 w-4 max-md:h-5 max-md:w-5 max-md:accent-foreground"
               />
               {t('notifications.webhook.enabled')}
             </label>
 
             <div className="flex flex-wrap items-center gap-2">
-              <Button type="button" size="sm" disabled={busy || !canSave} onClick={() => void save()}>
+              <Button type="button" size="sm" disabled={busy || !canSave} onClick={() => void save()} className={cn('max-md:flex-1', MOBILE_PRIMARY_BUTTON)}>
                 {pendingAction === 'save' && <Loader2 className="h-4 w-4 animate-spin" />}
                 {pendingAction === 'save' ? t('notifications.webhook.saving') : t('notifications.webhook.save')}
               </Button>
               {configured && (
-                <Button type="button" size="sm" variant="outline" disabled={busy} onClick={confirmRemove}>
+                <Button type="button" size="sm" variant="outline" disabled={busy} onClick={confirmRemove} className={cn('max-md:flex-1', MOBILE_SECONDARY_BUTTON)}>
                   <Trash2 className="h-4 w-4" />
                   {t('notifications.webhook.remove')}
                 </Button>
@@ -154,7 +156,7 @@ export default function NotificationWebhookCard() {
               <div className="space-y-2 border-t border-border pt-4">
                 {/* The buttons drop below the text when both no longer fit on one line. */}
                 <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                  <div className="min-w-[220px] flex-1 space-y-0.5">
+                  <div className="min-w-[220px] flex-1 space-y-0.5 max-md:min-w-0 max-md:basis-full">
                     <div className="flex flex-wrap items-center gap-x-2">
                       <KeyRound className="h-4 w-4 shrink-0 text-muted-foreground" />
                       <span className="text-sm font-medium text-foreground">{t('notifications.webhook.secret.title')}</span>
@@ -164,12 +166,12 @@ export default function NotificationWebhookCard() {
                     </div>
                     <p className="text-sm text-muted-foreground">{t('notifications.webhook.secret.description')}</p>
                   </div>
-                  <div className="flex shrink-0 flex-wrap gap-2">
-                    <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => void createSecret()}>
+                  <div className="flex shrink-0 flex-wrap gap-2 max-md:w-full">
+                    <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => void createSecret()} className={cn('max-md:flex-1', MOBILE_SECONDARY_BUTTON)}>
                       {webhook.hasSecret ? t('notifications.webhook.secret.rotate') : t('notifications.webhook.secret.generate')}
                     </Button>
                     {webhook.hasSecret && (
-                      <Button type="button" size="sm" variant="ghost" disabled={busy} onClick={() => void removeSecret()}>
+                      <Button type="button" size="sm" variant="ghost" disabled={busy} onClick={() => void removeSecret()} className="max-md:h-12 max-md:flex-1 max-md:rounded-full max-md:text-[15px]">
                         {t('notifications.webhook.secret.remove')}
                       </Button>
                     )}
@@ -208,13 +210,14 @@ export default function NotificationWebhookCard() {
                     variant="outline"
                     disabled={busy || isDirty}
                     onClick={() => void sendTest()}
+                    className={cn('max-md:w-full', MOBILE_SECONDARY_BUTTON)}
                   >
                     {pendingAction === 'test' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                     {pendingAction === 'test' ? t('notifications.webhook.test.sending') : t('notifications.webhook.test.send')}
                   </Button>
                   <span
                     data-testid="notification-webhook-status"
-                    className={`min-w-0 text-sm ${
+                    className={`min-w-0 text-sm max-md:text-[13px] ${
                       webhook.lastDelivery && !webhook.lastDelivery.ok
                         ? 'text-red-600 dark:text-red-400'
                         : 'text-muted-foreground'
@@ -227,7 +230,7 @@ export default function NotificationWebhookCard() {
             </>
           )}
 
-          <div className="space-y-1 text-xs text-muted-foreground">
+          <div className="space-y-1 text-xs text-muted-foreground max-md:text-[13px]">
             <p>{t('notifications.webhook.payloadNote')}</p>
             <p>{t('notifications.webhook.eventsNote')}</p>
           </div>

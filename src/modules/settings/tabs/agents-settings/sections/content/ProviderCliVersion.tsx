@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { useProviderCliVersion } from '@/modules/settings/hooks/useProviderCliVersion';
 import { Badge, Button } from '@/shared/ui';
 import type { AgentProvider, ProviderCliUpdateResult } from '@/shared/types';
+import { MOBILE_PRIMARY_BUTTON, MOBILE_SECONDARY_BUTTON } from '@/modules/settings/utils/mobileClasses';
+import { cn } from '@/shared/utils';
 
 type ProviderCliVersionProps = {
   agent: AgentProvider;
@@ -121,17 +123,17 @@ export default function ProviderCliVersion({ agent, installedVersion, textClass,
   }
 
   return (
-    <div className="border-t border-border/50 pt-4" data-testid="provider-cli-version">
+    <div className="border-t border-border/50 pt-4 max-md:border-foreground/[0.08]" data-testid="provider-cli-version">
       {/* The minimum width wraps the button under the version on phones instead of squeezing it. */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="min-w-48 flex-1">
-          <div className={`font-medium ${textClass}`}>{t('agents.cli.title')}</div>
-          <div className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-sm ${subtextClass}`}>
+        <div className="min-w-48 flex-1 max-md:min-w-0 max-md:basis-full">
+          <div className={`font-medium ${textClass} max-md:text-[15px]`}>{t('agents.cli.title')}</div>
+          <div className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-sm ${subtextClass} max-md:text-[13px] max-md:text-muted-foreground`}>
             <span className="break-all">{versionText}</span>
             {detail && status?.updateAvailable ? (
               <Badge
                 variant="secondary"
-                className="bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300"
+                className="md:bg-amber-100 md:text-amber-800 md:dark:bg-amber-900/30 md:dark:text-amber-300 max-md:rounded-full max-md:bg-[#d97757]/15 max-md:text-[#d97757]"
               >
                 {detail}
               </Badge>
@@ -150,6 +152,7 @@ export default function ProviderCliVersion({ agent, installedVersion, textClass,
               void runUpdate();
             }}
             disabled={updating}
+            className={cn('max-md:w-full', status?.updateAvailable ? MOBILE_PRIMARY_BUTTON : MOBILE_SECONDARY_BUTTON)}
             title={t('agents.cli.runsCommand', { command: updateCommand })}
           >
             {updating ? (

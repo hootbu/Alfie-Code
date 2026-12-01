@@ -8,6 +8,8 @@ import SettingsCard from '@/modules/settings/SettingsCard';
 import SettingsRow from '@/modules/settings/SettingsRow';
 import SettingsSection from '@/modules/settings/SettingsSection';
 import SettingsToggle from '@/modules/settings/SettingsToggle';
+import { MOBILE_PRIMARY_BUTTON } from '@/modules/settings/utils/mobileClasses';
+import { cn } from '@/shared/utils';
 
 type BrowserUseSettings = {
   enabled: boolean;
@@ -117,7 +119,7 @@ export default function BrowserUseSettingsTab() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 max-md:space-y-6">
       <SettingsSection
         title={t('browserUseSettings.sectionTitle')}
         description={t('browserUseSettings.sectionDescription')}
@@ -140,14 +142,14 @@ export default function BrowserUseSettingsTab() {
           </SettingsRow>
 
           <div className="space-y-4 px-4 py-4">
-            <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
-              <span className="rounded-md border border-border px-2 py-1">
+            <div className="flex flex-wrap gap-2 text-xs text-muted-foreground max-md:text-[13px]">
+              <span className="rounded-md border border-border px-2 py-1 max-md:rounded-full max-md:border-0 max-md:bg-muted max-md:px-3 max-md:py-1.5">
                 {t('browserUseSettings.playwrightLabel')}: {runtimeLabel(status?.playwrightInstalled)}
               </span>
-              <span className="rounded-md border border-border px-2 py-1">
+              <span className="rounded-md border border-border px-2 py-1 max-md:rounded-full max-md:border-0 max-md:bg-muted max-md:px-3 max-md:py-1.5">
                 {t('browserUseSettings.chromiumLabel')}: {runtimeLabel(status?.chromiumInstalled)}
               </span>
-              <span className="rounded-md border border-border px-2 py-1">
+              <span className="rounded-md border border-border px-2 py-1 max-md:rounded-full max-md:border-0 max-md:bg-muted max-md:px-3 max-md:py-1.5">
                 {t('browserUseSettings.statusPrefix')}: {isStatusLoading && !status
                   ? t('browserUseSettings.checking')
                   : status?.available
@@ -161,8 +163,8 @@ export default function BrowserUseSettingsTab() {
             {needsBrowserBinaries && (
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0 space-y-1">
-                  <div className="text-sm font-medium text-foreground">{t('browserUseSettings.runtimeRequiredTitle')}</div>
-                  <p className="text-sm text-muted-foreground">
+                  <div className="text-sm font-medium text-foreground max-md:text-[15px]">{t('browserUseSettings.runtimeRequiredTitle')}</div>
+                  <p className="text-sm text-muted-foreground max-md:text-[13px]">
                     {t('browserUseSettings.runtimeRequiredFallback')}
                   </p>
                 </div>
@@ -172,7 +174,7 @@ export default function BrowserUseSettingsTab() {
                   size="sm"
                   onClick={() => void installBrowserBinaries()}
                   disabled={isInstalling || status?.installInProgress}
-                  className="flex-shrink-0"
+                  className={cn('flex-shrink-0 max-md:w-full', MOBILE_PRIMARY_BUTTON)}
                 >
                   {isInstalling || status?.installInProgress ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -187,7 +189,7 @@ export default function BrowserUseSettingsTab() {
             )}
 
             {error && (
-              <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-200">
+              <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-200 max-md:rounded-2xl max-md:px-4 max-md:py-3">
                 {error}
               </div>
             )}

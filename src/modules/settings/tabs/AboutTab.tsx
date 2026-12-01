@@ -5,6 +5,10 @@ import { CLOUDCLI_WORDMARK_FONT_FAMILY } from '@/shared/constants';
 import { IS_PLATFORM } from '@/shared/utils';
 import { useVersionCheck } from '@/shared/hooks/useVersionCheck';
 import PremiumFeatureCard from '@/modules/settings/PremiumFeatureCard';
+import { MOBILE_CARD, MOBILE_HEADING, MOBILE_SECONDARY_BUTTON } from '@/modules/settings/utils/mobileClasses';
+import { cn } from '@/shared/utils';
+
+const linkClass = 'flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground max-md:min-h-[56px] max-md:gap-3 max-md:px-4 max-md:text-[15px] max-md:text-foreground max-md:active:bg-foreground/[0.05]';
 
 const GITHUB_REPO_URL = 'https://github.com/siteboon/claudecodeui';
 const DISCORD_URL = 'https://discord.gg/buxwujPNRE';
@@ -37,11 +41,11 @@ export default function AboutTab() {
     <div className="space-y-6">
       {/* Logo + name + version */}
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-primary/90 shadow-sm">
-          <MessageSquare className="h-5 w-5 text-primary-foreground" />
+        <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-primary/90 shadow-sm max-md:h-12 max-md:w-12 max-md:rounded-[14px] max-md:bg-foreground max-md:shadow-none">
+          <MessageSquare className="h-5 w-5 text-primary-foreground max-md:text-background" />
         </div>
-        <div>
-          <div className="flex items-center gap-2">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
             <span
               className="text-base font-semibold text-foreground"
               style={{ fontFamily: CLOUDCLI_WORDMARK_FONT_FAMILY }}
@@ -61,14 +65,14 @@ export default function AboutTab() {
                 href={releasesUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1 rounded-full bg-green-500/10 px-2 py-0.5 text-[10px] font-medium text-green-600 transition-colors hover:bg-green-500/20 dark:text-green-400"
+                className="flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium transition-colors md:bg-green-500/10 md:text-green-600 md:hover:bg-green-500/20 md:dark:text-green-400 max-md:bg-[#d97757]/15 max-md:text-[12px] max-md:text-[#d97757]"
               >
                 {t('apiKeys.version.updateAvailable', { version: latestVersion })}
                 <ExternalLink className="h-2.5 w-2.5" />
               </a>
             )}
           </div>
-          <p className="mt-0.5 text-sm text-muted-foreground">
+          <p className="mt-0.5 text-sm text-muted-foreground max-md:text-[13px]">
             {t('about.tagline')}
           </p>
         </div>
@@ -79,7 +83,7 @@ export default function AboutTab() {
         href={GITHUB_REPO_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 rounded-lg border border-border/60 bg-background px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
+        className={cn('inline-flex items-center gap-2 rounded-lg border border-border/60 bg-background px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground max-md:w-full max-md:justify-center', MOBILE_SECONDARY_BUTTON)}
       >
         <GitHubIcon className="h-4 w-4" />
         <Star className="h-3.5 w-3.5" />
@@ -87,12 +91,12 @@ export default function AboutTab() {
       </a>
 
       {/* Links */}
-      <div className="flex flex-wrap gap-4 text-sm">
+      <div className={cn('flex flex-wrap gap-4 text-sm max-md:flex-col max-md:gap-0 max-md:divide-y max-md:divide-foreground/[0.08] max-md:overflow-hidden', MOBILE_CARD)}>
         <a
           href={GITHUB_REPO_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+          className={linkClass}
         >
           <GitHubIcon className="h-4 w-4" />
           GitHub
@@ -101,7 +105,7 @@ export default function AboutTab() {
           href={DISCORD_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+          className={linkClass}
         >
           <DiscordIcon className="h-4 w-4" />
           Discord
@@ -110,7 +114,7 @@ export default function AboutTab() {
           href={DOCS_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+          className={linkClass}
         >
           <ExternalLink className="h-3.5 w-3.5" />
           Docs
@@ -119,7 +123,7 @@ export default function AboutTab() {
           href={CLOUDCLI_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+          className={linkClass}
         >
           <ExternalLink className="h-3.5 w-3.5" />
           cloudcli.ai
@@ -128,16 +132,16 @@ export default function AboutTab() {
 
       {/* Hosted CTA (OSS mode only) */}
       {!IS_PLATFORM && (
-        <div className="rounded-xl border border-primary/10 bg-primary/5 p-4">
-          <h4 className="text-sm font-medium text-foreground">{t('about.hostedTitle')}</h4>
-          <p className="mt-1 text-xs text-muted-foreground">
+        <div className={cn('rounded-xl border border-primary/10 bg-primary/5 p-4 max-md:p-5', MOBILE_CARD)}>
+          <h4 className="text-sm font-medium text-foreground max-md:text-[15px] max-md:font-semibold">{t('about.hostedTitle')}</h4>
+          <p className="mt-1 text-xs text-muted-foreground max-md:text-[13px]">
             {t('about.hostedDescription')}
           </p>
           <a
             href={CLOUDCLI_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-primary transition-colors hover:underline"
+            className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-primary transition-colors hover:underline max-md:mt-3 max-md:min-h-[44px] max-md:text-[15px] max-md:text-foreground max-md:underline"
           >
             {t('about.learnMore')}
             <ExternalLink className="h-3 w-3" />
@@ -147,8 +151,8 @@ export default function AboutTab() {
 
       {/* Premium feature placeholders (OSS mode only) */}
       {!IS_PLATFORM && (
-        <div className="space-y-4 border-t border-border/50 pt-6">
-          <h3 className="text-sm font-medium text-foreground">{t('about.proFeaturesTitle')}</h3>
+        <div className="space-y-4 border-t border-border/50 pt-6 max-md:space-y-3 max-md:border-0 max-md:pt-0">
+          <h3 className={cn('text-sm font-medium text-foreground', MOBILE_HEADING)}>{t('about.proFeaturesTitle')}</h3>
           <PremiumFeatureCard
             icon={<Cloud className="h-5 w-5" />}
             title={t('about.syncSettingsTitle')}
@@ -163,8 +167,8 @@ export default function AboutTab() {
       )}
 
       {/* License */}
-      <div className="border-t border-border/50 pt-4">
-        <p className="text-xs text-muted-foreground/60">
+      <div className="border-t border-border/50 pt-4 max-md:border-0 max-md:px-1 max-md:pt-0">
+        <p className="text-xs text-muted-foreground/60 max-md:text-[13px]">
           {t('about.licensed')}
         </p>
       </div>

@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 
 import { useClaudeSettingsPermissionRules } from '@/modules/settings/hooks/useClaudeSettingsPermissionRules';
 import type { ClaudeSettingsPermissionSource } from '@/shared/types';
+import { MOBILE_CARD } from '@/modules/settings/utils/mobileClasses';
+import { cn } from '@/shared/utils';
 
 const RULE_GROUPS = [
   { key: 'allow', chipClassName: 'border-green-200 bg-green-50 text-green-800 dark:border-green-800 dark:bg-green-900/20 dark:text-green-200' },
@@ -15,9 +17,9 @@ function SettingsFileCard({ source }: { source: ClaudeSettingsPermissionSource }
   const hasRules = RULE_GROUPS.some(({ key }) => source[key].length > 0);
 
   return (
-    <div className="space-y-2 rounded-lg border border-border bg-card/50 p-3" data-testid={`claude-settings-file-${source.scope}`}>
+    <div className={cn('space-y-2 rounded-lg border border-border bg-card/50 p-3 max-md:p-4', MOBILE_CARD)} data-testid={`claude-settings-file-${source.scope}`}>
       <div className="min-w-0">
-        <div className="text-sm font-medium text-foreground">{t(`permissions.settingsFiles.sources.${source.scope}`)}</div>
+        <div className="text-sm font-medium text-foreground max-md:text-[15px]">{t(`permissions.settingsFiles.sources.${source.scope}`)}</div>
         <div className="break-all font-mono text-xs text-muted-foreground">{source.path}</div>
       </div>
 
@@ -64,10 +66,10 @@ export default function ClaudeSettingsFileRules() {
   return (
     <div className="space-y-4" data-testid="claude-settings-file-rules">
       <div className="flex items-center gap-3">
-        <FileText className="h-5 w-5 text-blue-500" />
-        <h3 className="text-lg font-medium text-foreground">{t('permissions.settingsFiles.title')}</h3>
+        <FileText className="h-5 w-5 text-blue-500 max-md:hidden" />
+        <h3 className="text-lg font-medium text-foreground max-md:px-1 max-md:text-[17px] max-md:font-semibold">{t('permissions.settingsFiles.title')}</h3>
       </div>
-      <p className="text-sm text-muted-foreground">{t('permissions.settingsFiles.description')}</p>
+      <p className="text-sm text-muted-foreground max-md:px-1 max-md:text-[13px]">{t('permissions.settingsFiles.description')}</p>
 
       {loadFailed && (
         <p className="text-sm text-amber-700 dark:text-amber-300">{t('permissions.settingsFiles.loadFailed')}</p>
@@ -84,7 +86,7 @@ export default function ClaudeSettingsFileRules() {
         </div>
       )}
 
-      <p className="text-xs text-muted-foreground">{t('permissions.settingsFiles.projectNote')}</p>
+      <p className="text-xs text-muted-foreground max-md:px-1 max-md:text-[13px]">{t('permissions.settingsFiles.projectNote')}</p>
     </div>
   );
 }
