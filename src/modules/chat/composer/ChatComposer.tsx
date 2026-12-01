@@ -32,6 +32,7 @@ import ActivityIndicator from '@/modules/chat/composer/ActivityIndicator';
 import ComposerAttachment from '@/modules/chat/composer/ComposerAttachment';
 import AttachmentRejectionNotice from '@/modules/chat/composer/AttachmentRejectionNotice';
 import VoiceInputButton from '@/modules/chat/composer/VoiceInputButton';
+import ContextUsageRing, { readContextPercent } from '@/modules/chat/composer/ContextUsageRing';
 import PermissionRequestsBanner from '@/modules/chat/composer/PermissionRequestsBanner';
 import TokenUsageSummary from '@/modules/chat/composer/TokenUsageSummary';
 import QueuedMessageCard from '@/modules/chat/composer/QueuedMessageCard';
@@ -381,6 +382,22 @@ export default function ChatComposer({
         </div>
       )}
 
+      {!hasQuestionPanel && (readContextPercent(tokenBudget) ?? 0) >= 80 && (
+        <div className="mx-auto mb-2 flex chat-content-width md:hidden">
+          <button
+            type="button"
+            onClick={onShowTokenUsage}
+            className="flex w-full items-center gap-2.5 rounded-2xl bg-card px-4 py-3 text-left text-[13px] leading-snug text-muted-foreground"
+          >
+            <span className="h-2 w-2 flex-shrink-0 rounded-full bg-[#d97757]" />
+            {t('context.nearlyFull', {
+              percent: readContextPercent(tokenBudget),
+              defaultValue: 'Context is {{percent}}% full. Run /compact to summarize or start a new session.',
+            })}
+          </button>
+        </div>
+      )}
+
       {!hasQuestionPanel && <div className="relative mx-auto chat-content-width">
         {showFileDropdown && filteredFiles.length > 0 && (
           <div
@@ -454,7 +471,7 @@ export default function ChatComposer({
                     d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
                   />
                 </svg>
-                <p className="text-sm font-medium">Drop files here</p>
+                <p className="text-sm font-medium">{t('input.dropFilesHere', { defaultValue: 'Drop files here' })}</p>
               </div>
             </div>
           )}
@@ -485,7 +502,7 @@ export default function ChatComposer({
 
           <PromptInputBody>
             <div ref={inputHighlightRef} aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
-              <div className="chat-input-placeholder block w-full whitespace-pre-wrap break-words px-4 py-2 text-sm leading-6 text-transparent max-md:py-4 max-md:pl-14 max-md:pr-14 max-md:text-base">
+              <div className="chat-input-placeholder block w-full whitespace-pre-wrap break-words px-4 py-2 text-sm leading-6 text-transparent max-md:py-4 max-md:pl-14 max-md:pr-[6.25rem] max-md:text-base">
                 {renderInputWithMentions(input)}
               </div>
             </div>
@@ -504,7 +521,7 @@ export default function ChatComposer({
               onInput={onTextareaInput}
               placeholder={isMobile ? t('input.placeholderShort', { defaultValue: 'Write a message' }) : placeholder}
               rows={isMobile ? 1 : undefined}
-              className="max-md:py-4 max-md:pl-14 max-md:pr-14 max-md:text-base"
+              className="max-md:py-4 max-md:pl-14 max-md:pr-[6.25rem] max-md:text-base"
             />
         </PromptInputBody>
 
@@ -518,7 +535,7 @@ export default function ChatComposer({
               <PaperclipIcon />
             </PromptInputButton>
 
-            {onVoiceTranscript && voiceAvailable && (
+            {onVoiceTranscript && voiceAvailable && !isMobile && (
               <VoiceInputButton state={voiceState} onToggle={voiceToggle} errorMsg={voiceError} />
             )}
 
@@ -587,6 +604,8 @@ export default function ChatComposer({
               providerLabel={providerLabel}
             />
             </div>
+
+            <ContextUsageRing usage={tokenBudget} onClick={onShowTokenUsage} />
 
             {(isLoading || activity?.background) && hasAnyInput && !isRecording && !isTranscribing ? (
               // The caret-trigger menu only replaces the plain button when there is

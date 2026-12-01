@@ -51,12 +51,12 @@ const menuBaseStyle: CSSProperties = {
 };
 
 const namespaceLabels: Record<string, string> = {
-  frequent: 'Frequently Used',
-  builtin: 'Built-in Commands',
-  skill: 'Skills',
-  project: 'Project Commands',
-  user: 'User Commands',
-  other: 'Other Commands',
+  frequent: 'chat:commandMenu.namespaces.frequent',
+  builtin: 'chat:commandMenu.namespaces.builtin',
+  skill: 'chat:commandMenu.namespaces.skill',
+  project: 'chat:commandMenu.namespaces.project',
+  user: 'chat:commandMenu.namespaces.user',
+  other: 'chat:commandMenu.namespaces.other',
 };
 
 const namespaceIcons: Record<string, LucideIcon> = {
@@ -101,10 +101,13 @@ const getMenuPosition = (position: { top: number; left: number; bottom?: number 
     return {
       position: 'fixed',
       bottom: `${anchorBottom}px`,
-      left: '16px',
-      right: '16px',
+      left: '12px',
+      right: '12px',
       width: 'auto',
-      maxWidth: 'calc(100vw - 32px)',
+      maxWidth: 'calc(100vw - 24px)',
+      borderRadius: '20px',
+      boxShadow: '0 -8px 30px rgba(0, 0, 0, 0.35)',
+      backdropFilter: 'none',
       maxHeight: `min(54vh, calc(100vh - ${anchorBottom}px - ${MENU_EDGE_GAP}px))`,
     };
   }
@@ -258,7 +261,7 @@ export default function CommandMenu({
           textAlign: 'center',
         }}
       >
-        No commands available
+        {t('chat:commandMenu.noCommands')}
       </div>
     );
   }
@@ -268,15 +271,15 @@ export default function CommandMenu({
       ref={menuRef}
       role="listbox"
       aria-label={t('chat:misc.availableCommands')}
-      className="command-menu border border-border bg-popover/95 text-popover-foreground"
+      className="command-menu border border-border bg-popover/95 text-popover-foreground max-md:rounded-[20px] max-md:border-foreground/[0.08] max-md:bg-card max-md:p-1.5"
       style={{ ...menuBaseStyle, ...menuPosition, opacity: 1, transform: 'translateY(0)' }}
     >
       {orderedNamespaces.map((namespace) => (
         <div key={namespace} className="command-group">
           {orderedNamespaces.length > 1 && (
-            <div className="flex items-center justify-between px-2 pb-1.5 pt-2 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-              <span>{namespaceLabels[namespace] || namespace}</span>
-              <span className="rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">
+            <div className="flex items-center justify-between px-2 pb-1.5 pt-2 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground max-md:px-3 max-md:pb-1 max-md:pt-2.5 max-md:text-[13px] max-md:font-medium max-md:normal-case max-md:tracking-normal">
+              <span>{namespaceLabels[namespace] ? t(namespaceLabels[namespace]) : namespace}</span>
+              <span className="rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground max-md:hidden">
                 {(groupedCommands[namespace] || []).length}
               </span>
             </div>
@@ -293,9 +296,9 @@ export default function CommandMenu({
                 ref={isSelected ? selectedItemRef : null}
                 role="option"
                 aria-selected={isSelected}
-                className={`command-item group relative mb-1 flex cursor-pointer items-start gap-2 rounded-md border px-2.5 py-2 transition-all ${
+                className={`command-item group relative mb-1 flex cursor-pointer items-start gap-2 rounded-md border px-2.5 py-2 transition-all max-md:mb-0 max-md:min-h-[56px] max-md:items-center max-md:rounded-xl max-md:border-0 max-md:px-3 max-md:shadow-none ${
                   isSelected
-                    ? 'border-primary/30 bg-primary/10 shadow-sm'
+                    ? 'border-primary/30 bg-primary/10 shadow-sm max-md:bg-foreground/[0.06]'
                     : 'border-transparent bg-transparent hover:border-border hover:bg-accent'
                 }`}
                 onMouseEnter={() => onSelect && commandIndex >= 0 && onSelect(command, commandIndex, true)}
@@ -303,28 +306,28 @@ export default function CommandMenu({
                 onMouseDown={(event) => event.preventDefault()}
               >
                 {isSelected && (
-                  <span className="absolute bottom-1.5 left-1.5 top-1.5 w-0.5 rounded-full bg-primary" />
+                  <span className="absolute bottom-1.5 left-1.5 top-1.5 w-0.5 rounded-full bg-primary max-md:hidden" />
                 )}
-                <span className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border ${accentClass}`}>
+                <span className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border max-md:hidden ${accentClass}`}>
                   <NamespaceIcon aria-hidden="true" size={14} strokeWidth={2.2} />
                 </span>
                 <div className="min-w-0 flex-1 pr-1">
-                  <div className={`flex min-w-0 items-center gap-2 ${description ? 'mb-1' : 'mb-0'}`}>
+                  <div className={`flex min-w-0 items-center gap-2 ${description ? 'mb-1 max-md:mb-0.5' : 'mb-0'}`}>
                     <span
-                      className="min-w-0 truncate font-mono text-[13px] font-semibold text-foreground"
+                      className="min-w-0 truncate font-mono text-[13px] font-semibold text-foreground max-md:font-sans max-md:text-[15px] max-md:font-medium"
                       title={command.name}
                     >
                       {command.name}
                     </span>
                     {command.metadata?.type && (
-                      <span className="command-metadata-badge shrink-0 rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground shadow-sm">
+                      <span className="command-metadata-badge shrink-0 rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground shadow-sm max-md:hidden">
                         {command.metadata.type}
                       </span>
                     )}
                   </div>
                   {description && (
                     <div
-                      className="truncate whitespace-nowrap text-[12px] leading-4 text-muted-foreground"
+                      className="truncate whitespace-nowrap text-[12px] leading-4 text-muted-foreground max-md:text-[13px] max-md:leading-[18px]"
                       title={description}
                     >
                       {description}
@@ -332,7 +335,7 @@ export default function CommandMenu({
                   )}
                 </div>
                 {isSelected && (
-                  <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded border border-primary/30 bg-card text-primary shadow-sm">
+                  <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded border border-primary/30 bg-card text-primary shadow-sm max-md:hidden">
                     <CornerDownLeft aria-hidden="true" size={13} strokeWidth={2.2} />
                   </span>
                 )}
