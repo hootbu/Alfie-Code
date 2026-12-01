@@ -4,6 +4,7 @@ import type { MouseEvent } from 'react';
 import type { TFunction } from 'i18next';
 
 import { Button, LLMProviderLogo, Tooltip } from '@/shared/ui';
+import { useSessionReadState } from '@/modules/sidebar/hooks/useSessionReadState';
 import { cn } from '@/shared/utils';
 import type { ProjectSession, RecentConversationListItem, SessionRowActions } from '@/shared/types';
 import { formatCompactAge } from '@/modules/sidebar/utils/sidebarProjectFormatting';
@@ -37,9 +38,9 @@ type SidebarRecentConversationsProps = {
   t: TFunction;
 };
 
-function RecentConversationSkeleton() {
+function RecentConversationSkeleton({ t }: { t: TFunction }) {
   return (
-    <div className="space-y-1 px-1" aria-label="Loading recent conversations">
+    <div className="space-y-1 px-1" aria-label={t('recent.loading', 'Loading recent conversations')}>
       {Array.from({ length: 8 }).map((_, index) => (
         <div key={index} className="flex items-center gap-2 rounded-lg px-2 py-2.5">
           <div className="h-7 w-7 animate-pulse rounded-md bg-muted" />
@@ -122,12 +123,13 @@ export default function SidebarRecentConversations({
   }, [canAutoLoadMore, conversationCount]);
 
   const pins = useSessionPins();
+  const { isUnread: isSessionUnread } = useSessionReadState();
   const isPinnedList = listKind === 'pinned';
   const visibleConversations = isPinnedList || !pins || !excludePinned
     ? conversations
     : conversations.filter((conversation) => !pins.pinnedIds.has(conversation.sessionId));
   if (isLoading && conversations.length === 0) {
-    return <RecentConversationSkeleton />;
+    return <RecentConversationSkeleton t={t} />;
   }
 
   if (hasError && conversations.length === 0) {
@@ -181,6 +183,7 @@ export default function SidebarRecentConversations({
           const age = formatCompactAge(conversation.lastActivity, currentTime);
           const hasBackgroundWork = sessionActions.backgroundSessionIds.has(conversation.sessionId);
           const isProcessing = sessionActions.activeSessions.has(conversation.sessionId) && !hasBackgroundWork;
+          const isUnread = !isSelected && !isProcessing && isSessionUnread(conversation.sessionId, conversation.lastActivity);
           const showAttentionIndicator =
             sessionActions.attentionSessionIds.has(conversation.sessionId) && !isSelected;
           // Resolved per row so a keystroke in one rename does not redraw the rest.
@@ -250,11 +253,11 @@ export default function SidebarRecentConversations({
                 </span>
 
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13px] font-normal leading-4 max-md:text-base max-md:font-medium max-md:leading-5 max-md:tracking-tight">
+                  <span className={cn('block truncate text-[13px] font-normal leading-4 max-md:text-base max-md:font-medium max-md:leading-5 max-md:tracking-tight', isUnread && 'font-semibold max-md:font-semibold')}>
                     {conversation.sessionTitle}
                   </span>
                   <span className="mt-0.5 flex min-w-0 items-center gap-1.5 text-[10px] leading-3 text-muted-foreground max-md:mt-1 max-md:text-sm max-md:leading-5">
-                    {isProcessing && <span className="hidden h-2 w-2 flex-shrink-0 rounded-full bg-[#d97757] max-md:block" />}
+                    {(isProcessing || isUnread) && <span className={cn('h-2 w-2 flex-shrink-0 rounded-full bg-[#d97757]', isProcessing && 'hidden animate-pulse max-md:block')} />}
                     <span className="truncate">{conversation.projectDisplayName}</span>
                     {isProcessing ? (
                       <span className="contents max-md:hidden">

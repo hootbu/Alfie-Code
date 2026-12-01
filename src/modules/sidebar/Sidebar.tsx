@@ -13,6 +13,7 @@ import SidebarCollapsed from '@/modules/sidebar/SidebarCollapsed';
 import SidebarContent from '@/modules/sidebar/SidebarContent';
 import SidebarModals from '@/modules/sidebar/SidebarModals';
 import { SessionPinsProvider } from '@/modules/sidebar/SessionPinsProvider';
+import { markSessionViewed } from '@/modules/sidebar/hooks/useSessionReadState';
 
 type SidebarProps = {
   projects: Project[];
@@ -43,6 +44,21 @@ type TaskMasterSidebarContext = {
 };
 
 /** Exported through the sidebar barrel; the project-workspace module renders it as the app's project and session navigation panel. */
+function useMarkSelectedSessionViewed(sessionId: string | undefined) {
+  useEffect(() => {
+    if (!sessionId) return;
+    markSessionViewed(sessionId);
+    const markOnHide = () => {
+      if (document.visibilityState === 'hidden') markSessionViewed(sessionId);
+    };
+    document.addEventListener('visibilitychange', markOnHide);
+    return () => {
+      document.removeEventListener('visibilitychange', markOnHide);
+      markSessionViewed(sessionId);
+    };
+  }, [sessionId]);
+}
+
 function Sidebar({
   projects,
   selectedProject,
@@ -63,6 +79,7 @@ function Sidebar({
   onCloseSettings,
   isMobile,
 }: SidebarProps) {
+  useMarkSelectedSessionViewed(selectedSession?.id);
   const { t } = useTranslation(['sidebar', 'common']);
   const { isPWA } = useDeviceSettings({ trackMobile: false });
   const { updateAvailable, restartRequired, latestVersion, currentVersion, releaseInfo, installMode } = useVersionCheck(

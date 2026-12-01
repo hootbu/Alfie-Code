@@ -5,7 +5,8 @@ import type { TFunction } from 'i18next';
 import { ActionMenu, Button } from '@/shared/ui';
 import { cn } from '@/shared/utils';
 import type { LLMProvider, MCPServerStatus, Project, ProjectSession, SessionWithProvider, SidebarSessionSelection } from '@/shared/types';
-import { getTaskIndicatorStatus } from '@/modules/sidebar/utils/sidebarProjectFormatting';
+import { getAllSessions, getSessionTime, getTaskIndicatorStatus } from '@/modules/sidebar/utils/sidebarProjectFormatting';
+import { useSessionReadState } from '@/modules/sidebar/hooks/useSessionReadState';
 import TaskIndicator from '@/modules/sidebar/TaskIndicator';
 import SidebarProjectSessions from '@/modules/sidebar/SidebarProjectSessions';
 import { useCompactSidebar } from '@/modules/sidebar/hooks/useCompactSidebar';
@@ -115,6 +116,10 @@ function SidebarProjectItem({
   const isSelected = selectedProject?.projectId === project.projectId;
   const totalSessionCount = Number(project.sessionMeta?.total ?? sessions.length);
   const sessionCountDisplay = getSessionCountDisplay(project, sessions);
+  const { isUnread: isSessionUnread } = useSessionReadState();
+  const unreadSessionCount = getAllSessions(project).filter(
+    (session) => session.id !== selectedSession?.id && isSessionUnread(session.id, getSessionTime(session)),
+  ).length;
   const sessionCountLabel = `${sessionCountDisplay} session${totalSessionCount === 1 ? '' : 's'}`;
   const taskStatus = getTaskIndicatorStatus(project, mcpServerStatus);
   const mobileRenameInputRef = useRef<HTMLInputElement>(null);
@@ -247,7 +252,14 @@ function SidebarProjectItem({
                   />
                 </div>
               ) : (
-                <ChevronRight className="mr-2 h-[18px] w-[18px] flex-shrink-0 text-muted-foreground" />
+                <>
+                  {unreadSessionCount > 0 && (
+                    <span className="flex h-[22px] min-w-[22px] items-center justify-center rounded-full bg-[#d97757] px-1.5 text-xs font-semibold tabular-nums text-[#141414]">
+                      {unreadSessionCount}
+                    </span>
+                  )}
+                  <ChevronRight className="mr-2 h-[18px] w-[18px] flex-shrink-0 text-muted-foreground" />
+                </>
               )
             )}
           </div>

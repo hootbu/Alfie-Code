@@ -201,6 +201,18 @@ export default function SidebarProjectSessions({
 
   return (
     <div className={cn(isCompact ? 'mx-3 mb-2 overflow-hidden rounded-[20px] bg-card py-1' : 'ml-1.5 space-y-1 border-l border-border/70 pl-1.5')}>
+      {isCompact && (
+        <button
+          className="flex min-h-[56px] w-full items-center gap-3 border-b border-foreground/[0.08] px-4 text-[15px] font-medium text-[#d97757] active:bg-foreground/5"
+          onClick={() => {
+            onProjectSelect(project);
+            onNewSession(project);
+          }}
+        >
+          <Plus className="h-[18px] w-[18px]" />
+          {t('sessions.newSession')}
+        </button>
+      )}
       {!isCompact && (
         <Button
           variant="default"
@@ -380,23 +392,10 @@ export default function SidebarProjectSessions({
               onClick={() => onLoadMoreSessions(project.projectId)}
               disabled={isLoadingMoreSessions}
             >
-              {isLoadingMoreSessions ? t('sessions.loadingSessions') : 'Load more sessions'}
+              {isLoadingMoreSessions ? t('sessions.loadingSessions') : t('sessions.loadMore', 'Load more sessions')}
             </Button>
           )}
         </>
-      )}
-
-      {isCompact && (
-        <button
-          className="flex min-h-[56px] w-full items-center gap-3 px-4 text-[15px] font-medium text-[#d97757] active:bg-foreground/5"
-          onClick={() => {
-            onProjectSelect(project);
-            onNewSession(project);
-          }}
-        >
-          <Plus className="h-[18px] w-[18px]" />
-          {t('sessions.newSession')}
-        </button>
       )}
     </div>
   );
