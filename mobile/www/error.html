@@ -33,8 +33,9 @@
     <div class="status"><i></i><span id="s">Yeniden deneniyor…</span></div>
   </div>
   <button id="b">Tekrar dene</button>
+<script src="config.js"></script>
 <script>
-  var URL_ = 'https://your-mac.your-tailnet.ts.net/';
+  var URL_ = window.ALFIE_SERVER_URL;
   if (!/^tr\b/i.test(navigator.language || '')) {
     var en = { t: "Can't reach your Mac", d: 'The app will open by itself when the connection is back.', c1: 'Mac is on and not asleep', c2: 'Tailscale is connected on the Mac', c3: 'Tailscale is connected on this phone', s: 'Retrying…', b: 'Try again' };
     Object.keys(en).forEach(function (k) { document.getElementById(k).textContent = en[k]; });

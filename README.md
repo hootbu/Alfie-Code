@@ -56,7 +56,7 @@ Telefonun Mac'e HTTPS ile ulaşması gerekir, örneğin [Tailscale](https://tail
 tailscale serve --bg 3001
 ```
 
-`mobile/capacitor.config.json` içindeki `server.url` değerini kendi adresinizle değiştirin, sonra:
+`mobile/capacitor.config.example.json` dosyasını `capacitor.config.json`, `mobile/www/config.example.js` dosyasını `config.js` olarak kopyalayıp ikisine de kendi adresinizi yazın. İkisi de git'e girmez. Sonra:
 
 ```bash
 cd mobile
@@ -111,7 +111,7 @@ Your phone has to reach the Mac over HTTPS, for example with [Tailscale](https:/
 tailscale serve --bg 3001
 ```
 
-Set `server.url` in `mobile/capacitor.config.json` to your own address, then:
+Copy `mobile/capacitor.config.example.json` to `capacitor.config.json` and `mobile/www/config.example.js` to `config.js`, and put your own address in both. Neither is committed. Then:
 
 ```bash
 cd mobile

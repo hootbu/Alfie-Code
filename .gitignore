@@ -63,3 +63,7 @@ CLAUDE.md
 *.swp
 .DS_Store
 Thumbs.db
+
+# Personal mobile config
+mobile/capacitor.config.json
+mobile/www/config.js
