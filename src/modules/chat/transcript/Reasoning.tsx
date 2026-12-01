@@ -2,6 +2,7 @@ import * as React from 'react';
 import { BrainIcon, ChevronDownIcon } from 'lucide-react';
 
 import { cn } from '@/shared/utils';
+import { i18n } from '@/modules/i18n';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger, Shimmer } from '@/shared/ui';
 
 /* ─── Context ────────────────────────────────────────────────────── */
@@ -134,12 +135,12 @@ export type ReasoningTriggerProps = {
 
 const defaultGetThinkingMessage = (isStreaming: boolean, duration?: number): React.ReactNode => {
   if (isStreaming || duration === 0) {
-    return <Shimmer>Thinking...</Shimmer>;
+    return <Shimmer>{i18n.t('chat:thinking.title', { defaultValue: 'Thinking...' })}</Shimmer>;
   }
   if (duration === undefined) {
-    return <p>Thought for a few seconds</p>;
+    return <p>{i18n.t('chat:transcriptUi.thoughtFewSeconds', { defaultValue: 'Thought for a few seconds' })}</p>;
   }
-  return <p>Thought for {duration} seconds</p>;
+  return <p>{i18n.t('chat:transcriptUi.thoughtForSeconds', { count: duration, defaultValue: 'Thought for {{count}} seconds' })}</p>;
 };
 
 /** Toggle of Reasoning, used by MessageComponent. */

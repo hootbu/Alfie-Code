@@ -1,4 +1,5 @@
 import { Sparkles, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 type CreateTaskModalProps = {
   isOpen: boolean;
@@ -7,6 +8,8 @@ type CreateTaskModalProps = {
 
 /** Rendered by TaskBoard to explain how tasks are created through chat and the TaskMaster CLI. */
 export default function CreateTaskModal({ isOpen, onClose }: CreateTaskModalProps) {
+  const { t } = useTranslation('tasks');
+
   if (!isOpen) {
     return null;
   }
@@ -19,7 +22,7 @@ export default function CreateTaskModal({ isOpen, onClose }: CreateTaskModalProp
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/50 max-md:hidden">
               <Sparkles className="h-4 w-4 text-blue-600 dark:text-blue-400" />
             </div>
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white max-md:text-[17px]">Create AI-Generated Task</h3>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white max-md:text-[17px]">{t('createTaskModal.title')}</h3>
           </div>
           <button
             onClick={onClose}
@@ -36,14 +39,14 @@ export default function CreateTaskModal({ isOpen, onClose }: CreateTaskModalProp
                 <Sparkles className="h-4 w-4 text-blue-600 dark:text-blue-400" />
               </div>
               <div>
-                <h4 className="mb-2 font-semibold text-blue-900 dark:text-blue-100 max-md:text-[15px] max-md:text-foreground dark:max-md:text-foreground">Pro tip: ask Claude Code directly</h4>
+                <h4 className="mb-2 font-semibold text-blue-900 dark:text-blue-100 max-md:text-[15px] max-md:text-foreground dark:max-md:text-foreground">{t('createTaskModal.tipTitle')}</h4>
                 <p className="mb-3 text-sm text-blue-800 dark:text-blue-200 max-md:text-[13px] max-md:text-muted-foreground dark:max-md:text-muted-foreground">
-                  Ask for a task in chat with context and requirements. TaskMaster can generate implementation-ready tasks.
+                  {t('createTaskModal.tipDescription')}
                 </p>
                 <div className="rounded border border-blue-200 bg-white p-3 dark:border-blue-700 dark:bg-gray-800 max-md:rounded-2xl max-md:border-0 max-md:bg-background dark:max-md:bg-background">
-                  <p className="mb-1 text-xs font-medium text-gray-600 dark:text-gray-400">Example:</p>
+                  <p className="mb-1 text-xs font-medium text-gray-600 dark:text-gray-400">{t('createTaskModal.example')}</p>
                   <p className="font-mono text-sm text-gray-900 dark:text-white">
-                    Please add a task for profile image uploads and include best-practice research.
+                    {t('createTaskModal.exampleText')}
                   </p>
                 </div>
               </div>
@@ -57,7 +60,7 @@ export default function CreateTaskModal({ isOpen, onClose }: CreateTaskModalProp
               rel="noopener noreferrer"
               className="inline-block text-sm font-medium text-blue-600 underline hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 max-md:py-2 max-md:text-foreground dark:max-md:text-foreground"
             >
-              View TaskMaster documentation
+              {t('prdEditor.viewDocs')}
             </a>
           </div>
 
@@ -65,7 +68,7 @@ export default function CreateTaskModal({ isOpen, onClose }: CreateTaskModalProp
             onClick={onClose}
             className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600 max-md:h-11 max-md:rounded-full max-md:border-0 max-md:bg-foreground max-md:text-[15px] max-md:font-semibold max-md:text-background dark:max-md:bg-foreground dark:max-md:text-background"
           >
-            Got it
+            {t('prdEditor.gotIt')}
           </button>
         </div>
       </div>

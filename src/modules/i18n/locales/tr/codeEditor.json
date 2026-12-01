@@ -7,7 +7,8 @@
     "showDiff": "Diff vurgusunu göster",
     "settings": "Editör Ayarları",
     "collapse": "Editörü daralt",
-    "expand": "Editörü tüm genişliğe aç"
+    "expand": "Editörü tüm genişliğe aç",
+    "popOut": "Pencerede aç"
   },
   "loading": "{{fileName}} yükleniyor...",
   "header": {
@@ -24,7 +25,11 @@
     "fullscreen": "Tam ekran",
     "close": "Kapat",
     "previewMarkdown": "Markdown önizle",
-    "editMarkdown": "Markdown düzenle"
+    "editMarkdown": "Markdown düzenle",
+    "previewHtml": "HTML önizlemesini yeni sekmede aç",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı!",
+    "dragToResize": "Boyutlandırmak için sürükle"
   },
   "footer": {
     "lines": "Satır:",

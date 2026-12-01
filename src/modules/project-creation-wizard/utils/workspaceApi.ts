@@ -1,3 +1,5 @@
+import { t } from 'i18next';
+
 import { api } from '@/shared/api';
 import type { FolderSuggestion, GithubTokenCredential, TokenMode } from '@/shared/types';
 
@@ -86,7 +88,7 @@ const resolveCreateProjectErrorMessage = (responseData: CreateProjectResponse): 
       && typeof errorObject.details === 'object'
       && typeof (errorObject.details as { projectPath?: unknown }).projectPath === 'string'
     ) {
-      return `Project path already exists: ${(errorObject.details as { projectPath: string }).projectPath}`;
+      return t('projectWizard.errors.pathExists', { path: (errorObject.details as { projectPath: string }).projectPath, defaultValue: 'Project path already exists: {{path}}' });
     }
   }
 
@@ -113,7 +115,7 @@ export const browseFilesystemFolders = async (pathToBrowse: string) => {
   const data = await parseJson<BrowseFilesystemResponse>(response);
 
   if (!response.ok) {
-    throw new Error(data.error || 'Failed to browse filesystem');
+    throw new Error(data.error || t('projectWizard.errors.browseFailed', 'Failed to browse filesystem'));
   }
 
   return {
@@ -127,7 +129,7 @@ export const createFolderInFilesystem = async (folderPath: string) => {
   const data = await parseJson<CreateFolderResponse>(response);
 
   if (!response.ok) {
-    throw new Error(data.error || 'Failed to create folder');
+    throw new Error(data.error || t('projectWizard.errors.failedToCreateFolder', 'Failed to create folder'));
   }
 
   return data.path || folderPath;
@@ -138,7 +140,7 @@ export const createProjectRequest = async (payload: CreateProjectPayload) => {
   const data = await parseJson<CreateProjectResponse>(response);
 
   if (!response.ok) {
-    throw new Error(resolveCreateProjectErrorMessage(data) || 'Failed to create project');
+    throw new Error(resolveCreateProjectErrorMessage(data) || t('projectWizard.errors.createProjectFailed', 'Failed to create project'));
   }
 
   return data.project;
@@ -168,7 +170,7 @@ const startClone = async ({
 
   if (!response.ok || !data.cloneId) {
     const errorMessage = typeof data.error === 'string' ? data.error : data.error?.message;
-    throw new Error(errorMessage || 'Failed to start clone');
+    throw new Error(errorMessage || t('projectWizard.errors.startCloneFailed', 'Failed to start clone'));
   }
 
   return data.cloneId;
@@ -206,7 +208,7 @@ const streamCloneProgress = (
         }
 
         if (payload.type === 'error') {
-          settle(() => reject(new Error(payload.message || 'Failed to clone repository')));
+          settle(() => reject(new Error(payload.message || t('projectWizard.errors.cloneFailed', 'Failed to clone repository'))));
         }
       } catch (error) {
         console.error('Error parsing clone progress event:', error);
@@ -214,7 +216,7 @@ const streamCloneProgress = (
     };
 
     eventSource.onerror = () => {
-      settle(() => reject(new Error('Connection lost during clone')));
+      settle(() => reject(new Error(t('projectWizard.errors.cloneConnectionLost', 'Connection lost during clone'))));
     };
   });
 

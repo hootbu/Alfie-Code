@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { api } from '@/shared/api';
+import { i18n } from '@/modules/i18n';
 import type { ExistingPrdFile } from '@/shared/types';
 import { ensurePrdExtension } from '@/modules/prd-editor/utils/fileName';
 
@@ -50,15 +51,15 @@ export function usePrdSave({
   const savePrd = useCallback(
     async ({ content, fileName, allowOverwrite = false }: SavePrdInput): Promise<SavePrdResult> => {
       if (!content.trim()) {
-        return { status: 'failed', message: 'Please add content before saving.' };
+        return { status: 'failed', message: i18n.t('tasks:prdEditor.errors.emptyContent') };
       }
 
       if (!fileName.trim()) {
-        return { status: 'failed', message: 'Please provide a filename for the PRD.' };
+        return { status: 'failed', message: i18n.t('tasks:prdEditor.errors.emptyFileName') };
       }
 
       if (!projectId) {
-        return { status: 'failed', message: 'No project selected. Please reopen the editor.' };
+        return { status: 'failed', message: i18n.t('tasks:prdEditor.errors.noProject') };
       }
 
       const finalFileName = ensurePrdExtension(fileName.trim());
@@ -78,7 +79,7 @@ export function usePrdSave({
         });
 
         if (!response.ok) {
-          const fallbackMessage = `Save failed: ${response.status}`;
+          const fallbackMessage = i18n.t('tasks:prdEditor.errors.saveFailed', { status: response.status });
 
           try {
             const errorData = (await response.json()) as { message?: string };
@@ -104,8 +105,8 @@ export function usePrdSave({
 
         return { status: 'saved', fileName: finalFileName };
       } catch (error) {
-        const message = error instanceof Error ? error.message : 'Unknown error';
-        return { status: 'failed', message: `Error saving PRD: ${message}` };
+        const message = error instanceof Error ? error.message : i18n.t('tasks:prdEditor.errors.unknown');
+        return { status: 'failed', message: i18n.t('tasks:prdEditor.errors.saveError', { message }) };
       } finally {
         setSaving(false);
       }

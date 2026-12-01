@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   AlertCircle,
   ArrowRight,
@@ -33,7 +34,7 @@ function getStatusStyle(status?: string): TaskStatusStyle {
   if (status === 'done') {
     return {
       icon: CheckCircle,
-      statusText: 'Done',
+      statusText: 'tasks:statuses.done',
       iconColor: 'text-green-600 dark:text-green-400',
       textColor: 'text-green-900 dark:text-green-100',
     };
@@ -42,7 +43,7 @@ function getStatusStyle(status?: string): TaskStatusStyle {
   if (status === 'in-progress') {
     return {
       icon: Clock,
-      statusText: 'In Progress',
+      statusText: 'tasks:statuses.in-progress',
       iconColor: 'text-blue-600 dark:text-blue-400',
       textColor: 'text-blue-900 dark:text-blue-100',
     };
@@ -51,7 +52,7 @@ function getStatusStyle(status?: string): TaskStatusStyle {
   if (status === 'review') {
     return {
       icon: AlertCircle,
-      statusText: 'Review',
+      statusText: 'tasks:statuses.review',
       iconColor: 'text-amber-600 dark:text-amber-400',
       textColor: 'text-amber-900 dark:text-amber-100',
     };
@@ -60,7 +61,7 @@ function getStatusStyle(status?: string): TaskStatusStyle {
   if (status === 'deferred') {
     return {
       icon: Pause,
-      statusText: 'Deferred',
+      statusText: 'tasks:statuses.deferred',
       iconColor: 'text-gray-500 dark:text-gray-400',
       textColor: 'text-gray-700 dark:text-gray-300',
     };
@@ -69,7 +70,7 @@ function getStatusStyle(status?: string): TaskStatusStyle {
   if (status === 'cancelled') {
     return {
       icon: X,
-      statusText: 'Cancelled',
+      statusText: 'tasks:statuses.cancelled',
       iconColor: 'text-red-600 dark:text-red-400',
       textColor: 'text-red-900 dark:text-red-100',
     };
@@ -77,16 +78,16 @@ function getStatusStyle(status?: string): TaskStatusStyle {
 
   return {
     icon: Circle,
-    statusText: 'Pending',
+    statusText: 'tasks:statuses.pending',
     iconColor: 'text-slate-500 dark:text-slate-400',
     textColor: 'text-slate-900 dark:text-slate-100',
   };
 }
 
-function renderPriorityIcon(priority?: string) {
+function renderPriorityIcon(t: (key: string) => string, priority?: string) {
   if (priority === 'high') {
     return (
-      <Tooltip content="High priority">
+      <Tooltip content={t('tasks:taskCard.priorityHigh')}>
         <div className="flex h-4 w-4 items-center justify-center rounded bg-red-100 dark:bg-red-900/30">
           <ChevronUp className="h-2.5 w-2.5 text-red-600 dark:text-red-400" />
         </div>
@@ -96,7 +97,7 @@ function renderPriorityIcon(priority?: string) {
 
   if (priority === 'medium') {
     return (
-      <Tooltip content="Medium priority">
+      <Tooltip content={t('tasks:taskCard.priorityMedium')}>
         <div className="flex h-4 w-4 items-center justify-center rounded bg-amber-100 dark:bg-amber-900/30">
           <Minus className="h-2.5 w-2.5 text-amber-600 dark:text-amber-400" />
         </div>
@@ -106,7 +107,7 @@ function renderPriorityIcon(priority?: string) {
 
   if (priority === 'low') {
     return (
-      <Tooltip content="Low priority">
+      <Tooltip content={t('tasks:taskCard.priorityLow')}>
         <div className="flex h-4 w-4 items-center justify-center rounded bg-blue-100 dark:bg-blue-900/30">
           <Circle className="h-1.5 w-1.5 fill-current text-blue-600 dark:text-blue-400" />
         </div>
@@ -115,7 +116,7 @@ function renderPriorityIcon(priority?: string) {
   }
 
   return (
-    <Tooltip content="No priority set">
+    <Tooltip content={t('tasks:taskCard.noPriority')}>
       <div className="flex h-4 w-4 items-center justify-center rounded bg-gray-100 dark:bg-gray-800">
         <Circle className="h-1.5 w-1.5 text-gray-400 dark:text-gray-500" />
       </div>
@@ -134,7 +135,9 @@ function getSubtaskProgress(task: TaskMasterTask): { completed: number; total: n
 
 /** Rendered by TaskBoardContent for one task tile, showing its status, priority and subtask progress. */
 function TaskCard({ task, onClick = null, showParent = false, className = '' }: TaskCardProps) {
+  const { t } = useTranslation('tasks');
   const statusStyle = getStatusStyle(task.status);
+  const statusText = t(statusStyle.statusText);
   const progress = getSubtaskProgress(task);
 
   return (
@@ -151,7 +154,7 @@ function TaskCard({ task, onClick = null, showParent = false, className = '' }: 
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
           <div className="mb-1 flex items-center gap-2">
-            <Tooltip content={`Task ID: ${task.id}`}>
+            <Tooltip content={t('taskCard.taskId', { id: task.id })}>
               <span className="rounded bg-gray-100 px-2 py-0.5 font-mono text-xs text-gray-500 dark:bg-gray-700 dark:text-gray-400 max-md:bg-transparent max-md:px-0 max-md:text-[13px] max-md:text-muted-foreground dark:max-md:bg-transparent">
                 {task.id}
               </span>
@@ -163,29 +166,29 @@ function TaskCard({ task, onClick = null, showParent = false, className = '' }: 
           </h3>
 
           {showParent && task.parentId && (
-            <span className="text-xs font-medium text-gray-500 dark:text-gray-400 max-md:text-[13px]">Task {task.parentId}</span>
+            <span className="text-xs font-medium text-gray-500 dark:text-gray-400 max-md:text-[13px]">{t('taskCard.task', { id: task.parentId })}</span>
           )}
         </div>
 
-        <div className="flex-shrink-0">{renderPriorityIcon(task.priority)}</div>
+        <div className="flex-shrink-0">{renderPriorityIcon(t, task.priority)}</div>
       </div>
 
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center">
           {Array.isArray(task.dependencies) && task.dependencies.length > 0 && (
-            <Tooltip content={`Depends on: ${task.dependencies.map((dependency) => `Task ${dependency}`).join(', ')}`}>
+            <Tooltip content={t('taskCard.dependsOn', { list: task.dependencies.map((dependency) => t('taskCard.task', { id: dependency })).join(', ') })}>
               <div className="flex min-w-0 items-center gap-1 text-xs text-amber-600 dark:text-amber-400 max-md:text-[13px] max-md:text-muted-foreground dark:max-md:text-muted-foreground">
                 <ArrowRight className="h-3 w-3" />
-                <span className="truncate">Depends on: {task.dependencies.join(', ')}</span>
+                <span className="truncate">{t('taskCard.dependsOn', { list: task.dependencies.join(', ') })}</span>
               </div>
             </Tooltip>
           )}
         </div>
 
-        <Tooltip content={`Status: ${statusStyle.statusText}`}>
+        <Tooltip content={t('taskCard.status', { status: statusText })}>
           <div className="flex shrink-0 items-center gap-1 max-md:gap-1.5">
             <div className={cn('w-2 h-2 rounded-full', statusStyle.iconColor.replace('text-', 'bg-'), task.status === 'in-progress' ? 'max-md:bg-[#d97757]' : 'max-md:bg-foreground/30')} />
-            <span className={cn('text-xs font-medium', statusStyle.textColor, 'max-md:text-[13px] max-md:text-muted-foreground dark:max-md:text-muted-foreground')}>{statusStyle.statusText}</span>
+            <span className={cn('text-xs font-medium', statusStyle.textColor, 'max-md:text-[13px] max-md:text-muted-foreground dark:max-md:text-muted-foreground')}>{statusText}</span>
           </div>
         </Tooltip>
       </div>
@@ -193,8 +196,8 @@ function TaskCard({ task, onClick = null, showParent = false, className = '' }: 
       {progress.total > 0 && (
         <div className="ml-3 max-md:ml-0">
           <div className="mb-1 flex items-center gap-2">
-            <span className="text-xs text-gray-500 dark:text-gray-400">Progress:</span>
-            <div className="h-1.5 flex-1 rounded-full bg-gray-200 dark:bg-gray-700 max-md:bg-foreground/10 dark:max-md:bg-foreground/10" title={`${progress.completed} of ${progress.total} subtasks completed`}>
+            <span className="text-xs text-gray-500 dark:text-gray-400">{t('taskCard.progress')}</span>
+            <div className="h-1.5 flex-1 rounded-full bg-gray-200 dark:bg-gray-700 max-md:bg-foreground/10 dark:max-md:bg-foreground/10" title={t('taskCard.subtasksCompleted', { completed: progress.completed, total: progress.total })}>
               <div
                 className={cn('h-full rounded-full transition-all duration-300', task.status === 'done' ? 'bg-green-500' : 'bg-blue-500', 'max-md:bg-foreground')}
                 style={{ width: `${progress.percentage}%` }}

@@ -1,3 +1,4 @@
+import { t } from 'i18next';
 import {
   expireAuthSession,
   getStoredAuthToken,
@@ -112,7 +113,7 @@ export async function readApiJson<T>(response: Response): Promise<T> {
   if (!response.ok || data.success === false) {
     const raw = data.error ?? data.details;
     const payload = raw && typeof raw === 'object' ? raw : {};
-    const message = (typeof raw === 'string' ? raw : payload?.message) || data.details || `Request failed (${response.status})`;
+    const message = (typeof raw === 'string' ? raw : payload?.message) || data.details || t('common:messages.requestFailed', { status: response.status, defaultValue: 'Request failed ({{status}})' });
     throw new ApiRequestError(message, {
       code: typeof payload?.code === 'string' ? payload.code : undefined,
       details: payload?.details ?? data.details,

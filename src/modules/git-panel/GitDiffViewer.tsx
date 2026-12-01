@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 
 type GitDiffViewerProps = {
   diff: string | null;
@@ -31,13 +32,14 @@ function buildDiffPreview(diff: string): DiffPreview {
 /** Rendered by the git panel's changes, compare and history views to display one file's diff. */
 export default function GitDiffViewer({ diff, isMobile, wrapText }: GitDiffViewerProps) {
   // Render a bounded preview to keep huge commit diffs from freezing the UI thread.
+  const { t } = useTranslation('git');
   const preview = useMemo(() => buildDiffPreview(diff || ''), [diff]);
   const isPreviewTruncated = preview.isCharacterTruncated || preview.isLineTruncated;
 
   if (!diff) {
     return (
       <div className="p-4 text-center text-sm text-muted-foreground">
-        No diff available
+        {t('diffViewer.noDiff', 'No diff available')}
       </div>
     );
   }
@@ -66,7 +68,7 @@ export default function GitDiffViewer({ diff, isMobile, wrapText }: GitDiffViewe
     <div className="diff-viewer">
       {isPreviewTruncated && (
         <div className="mb-2 rounded-md border border-border bg-card px-3 py-2 text-xs text-muted-foreground max-md:mx-3 max-md:mt-2 max-md:rounded-2xl max-md:border-0 max-md:text-[13px]">
-          Large diff preview: rendering is limited to keep the tab responsive.
+          {t('diffViewer.truncated', 'Large diff preview: rendering is limited to keep the tab responsive.')}
         </div>
       )}
       {preview.lines.map((line, index) => renderDiffLine(line, index))}

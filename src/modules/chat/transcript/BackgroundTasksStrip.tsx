@@ -89,7 +89,7 @@ function describeTask(message: ChatMessage, t: TFunction) {
   const summary = live?.summary && live.summary !== description && live.summary !== name ? live.summary : '';
   const progress = agentsProgress
     || summary
-    || (live?.usage ? `${live.usage.toolUses} ${live.usage.toolUses === 1 ? 'tool' : 'tools'}` : '')
+    || (live?.usage ? t('chat:subagent.toolCount', { count: live.usage.toolUses, defaultValue: '{{count}} tools' }) : '')
     || (message.workflow && message.workflow.agentCounts.total > 0
       ? `${message.workflow.agentCounts.completed + message.workflow.agentCounts.failed}/${message.workflow.agentCounts.total}`
       : '');

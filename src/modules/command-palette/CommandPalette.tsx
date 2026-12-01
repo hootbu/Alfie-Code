@@ -261,16 +261,19 @@ function CommandPalette({
 
             {showActions && (
               <CommandGroup heading={t('commandPalette.groupSettings')}>
-                {SETTINGS_MAIN_TABS.map(({ id, label, keywords, icon: Icon }) => (
-                  <CommandItem
-                    key={id}
-                    value={`Settings ${label} ${keywords}`}
-                    onSelect={() => run(() => onOpenSettings(id))}
-                  >
-                    <Icon className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-                    <span className="flex-1">{t('commandPalette.settingsItem', { label })}</span>
-                  </CommandItem>
-                ))}
+                {SETTINGS_MAIN_TABS.map(({ id, label, keywords, icon: Icon }) => {
+                  const tabLabel = t(`settings:mainTabs.${id === 'api' ? 'apiTokens' : id}`, label);
+                  return (
+                    <CommandItem
+                      key={id}
+                      value={`Settings ${label} ${tabLabel} ${keywords}`}
+                      onSelect={() => run(() => onOpenSettings(id))}
+                    >
+                      <Icon className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+                      <span className="flex-1">{t('commandPalette.settingsItem', { label: tabLabel })}</span>
+                    </CommandItem>
+                  );
+                })}
               </CommandGroup>
             )}
 

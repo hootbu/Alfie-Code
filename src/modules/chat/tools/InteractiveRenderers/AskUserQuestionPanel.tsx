@@ -255,7 +255,7 @@ export const AskUserQuestionPanel: React.FC<PermissionPanelProps> = ({
             {q.question}
           </p>
           {multi && (
-            <span className="text-[10px] text-gray-400 dark:text-gray-500">Select all that apply</span>
+            <span className="text-[10px] text-gray-400 dark:text-gray-500">{t('chat:askUserQuestion.selectAll', { defaultValue: 'Select all that apply' })}</span>
           )}
         </div>
 
@@ -336,7 +336,7 @@ export const AskUserQuestionPanel: React.FC<PermissionPanelProps> = ({
                     ? 'font-medium text-gray-900 dark:text-gray-100'
                     : 'text-gray-500 dark:text-gray-400'
                 }`}>
-                  Other...
+                  {t('chat:askUserQuestion.other', { defaultValue: 'Other...' })}
                 </span>
                 {isOtherOn && (
                   <svg className="ml-auto h-4 w-4 flex-shrink-0 text-blue-500 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
@@ -399,7 +399,7 @@ export const AskUserQuestionPanel: React.FC<PermissionPanelProps> = ({
                 <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
                 </svg>
-                Back
+                {t('chat:askUserQuestion.back', { defaultValue: 'Back' })}
               </button>
             )}
 
@@ -410,7 +410,7 @@ export const AskUserQuestionPanel: React.FC<PermissionPanelProps> = ({
                 disabled={!hasCurrentSelection && !Object.keys(buildAnswers()).length}
                 className="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-blue-600 to-blue-500 px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-sm transition-all duration-200 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-30 disabled:shadow-none dark:from-blue-500 dark:to-blue-600"
               >
-                Submit
+                {t('chat:askUserQuestion.submit', { defaultValue: 'Submit' })}
                 <span className="ml-0.5 font-mono text-[9px] opacity-70">Enter</span>
               </button>
             ) : (
@@ -419,7 +419,7 @@ export const AskUserQuestionPanel: React.FC<PermissionPanelProps> = ({
                 onClick={() => setCurrentStep(s => s + 1)}
                 className="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-blue-600 to-blue-500 px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-sm transition-all duration-200 hover:shadow-md dark:from-blue-500 dark:to-blue-600"
               >
-                Next
+                {t('chat:askUserQuestion.next', { defaultValue: 'Next' })}
                 <span className="ml-0.5 font-mono text-[9px] opacity-70">Enter</span>
               </button>
             )}

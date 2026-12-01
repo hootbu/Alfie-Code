@@ -1,5 +1,6 @@
 import type { ChatMessage, DiffLine, LLMProvider } from '@/shared/types';
 import { getToolConfig } from '@/modules/chat/tools';
+import { i18n } from '@/modules/i18n';
 import { parseToolPayload, summarizeDiff } from '@/modules/chat/utils/messageTransforms';
 
 type BuildTranscriptMarkdownInput = {
@@ -80,7 +81,10 @@ function renderToolCall(
 
   const result = readString(message.toolResult?.content);
   if (result.trim()) {
-    lines.push('', message.toolResult?.isError ? '_Failed:_' : '_Result:_', '', codeBlock(result));
+    const resultLabel = message.toolResult?.isError
+      ? i18n.t('chat:exportHtml.failed', { defaultValue: 'Failed' })
+      : i18n.t('chat:exportHtml.result', { defaultValue: 'Result' });
+    lines.push('', `_${resultLabel}:_`, '', codeBlock(result));
   }
 
   return lines.join('\n');
@@ -91,11 +95,11 @@ function renderToolCall(
  * on any Markdown host, with tool calls, diffs and thinking blocks intact.
  */
 export function buildTranscriptMarkdown(input: BuildTranscriptMarkdownInput): string {
-  const providerLabel = PROVIDER_LABELS[String(input.provider)] ?? 'Assistant';
+  const providerLabel = PROVIDER_LABELS[String(input.provider)] ?? i18n.t('chat:exportHtml.assistant', { defaultValue: 'Assistant' });
   const sections: string[] = [
     `# ${input.sessionTitle}`,
     '',
-    `_${input.messages.length} messages · exported ${input.exportedAt.toLocaleString()}_`,
+    `_${i18n.t('chat:exportHtml.meta', { count: input.messages.length, exportedAt: input.exportedAt.toLocaleString(), defaultValue: '{{count}} messages · exported {{exportedAt}}' })}_`,
     '',
     '---',
   ];
@@ -109,30 +113,30 @@ export function buildTranscriptMarkdown(input: BuildTranscriptMarkdownInput): st
     }
 
     if (message.type === 'user') {
-      sections.push(`### You`);
+      sections.push(`### ${i18n.t('chat:exportHtml.you', { defaultValue: 'You' })}`);
       sections.push('', readString(message.content));
       if (message.images?.length) {
-        sections.push('', `_${message.images.length} image attachment(s)_`);
+        sections.push('', `_${i18n.t('chat:exportHtml.imageAttachments', { count: message.images.length, defaultValue: '{{count}} image attachment(s)' })}_`);
       }
       if (message.files?.length) {
-        sections.push('', `_Attached: ${message.files.map((file) => file.name).join(', ')}_`);
+        sections.push('', `_${i18n.t('chat:exportHtml.attached', { files: message.files.map((file) => file.name).join(', '), defaultValue: 'Attached: {{files}}' })}_`);
       }
       continue;
     }
 
     if (message.type === 'error') {
-      sections.push('### Error', '', codeBlock(readString(message.content)));
+      sections.push(`### ${i18n.t('chat:exportHtml.error', { defaultValue: 'Error' })}`, '', codeBlock(readString(message.content)));
       continue;
     }
 
     if (message.isThinking) {
-      sections.push(`### ${providerLabel} — thinking`, '', readString(message.content));
+      sections.push(`### ${providerLabel} — ${i18n.t('chat:exportHtml.thinking', { defaultValue: 'thinking' })}`, '', readString(message.content));
       continue;
     }
 
     sections.push(`### ${providerLabel}`);
     if (message.reasoning) {
-      sections.push('', '<details><summary>Reasoning</summary>', '', readString(message.reasoning), '', '</details>');
+      sections.push('', `<details><summary>${i18n.t('chat:exportHtml.reasoning', { defaultValue: 'Reasoning' })}</summary>`, '', readString(message.reasoning), '', '</details>');
     }
     sections.push('', readString(message.content));
   }

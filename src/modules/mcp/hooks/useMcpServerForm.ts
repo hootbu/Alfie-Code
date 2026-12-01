@@ -239,7 +239,7 @@ export function useMcpServerForm({
       // lines or partial KEY=value entries without the form rewriting them.
       await onSubmit(createSubmitFormData(), editingServer);
     } catch (error) {
-      alert(`Error: ${getErrorMessage(error)}`);
+      alert(t('mcpForm.submitError', { message: getErrorMessage(error), defaultValue: 'Error: {{message}}' }));
     } finally {
       setIsSubmitting(false);
     }

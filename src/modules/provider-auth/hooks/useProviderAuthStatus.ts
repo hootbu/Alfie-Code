@@ -1,3 +1,4 @@
+import { t } from 'i18next';
 import { useCallback, useState } from 'react';
 
 import { api } from '@/shared/api';
@@ -31,11 +32,9 @@ type ProviderAuthStatusApiResponse = {
   data: ProviderAuthStatusPayload;
 };
 
-const FALLBACK_STATUS_ERROR = 'Failed to check authentication status';
-const FALLBACK_UNKNOWN_ERROR = 'Unknown error';
 
 const toErrorMessage = (error: unknown): string => (
-  error instanceof Error ? error.message : FALLBACK_UNKNOWN_ERROR
+  error instanceof Error ? error.message : t('settings:agents.authStatus.unknownError', 'Unknown error')
 );
 
 const toProviderAuthStatus = (
@@ -97,7 +96,7 @@ export function useProviderAuthStatus(
           email: null,
           method: null,
           loading: false,
-          error: FALLBACK_STATUS_ERROR,
+          error: t('settings:agents.authStatus.checkFailed', 'Failed to check authentication status'),
         };
         setProviderStatus(provider, status);
         return status;

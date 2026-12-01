@@ -36,7 +36,8 @@
     "completed": "Completed",
     "inProgress": "In Progress",
     "reconnecting": "Reconnecting...",
-    "chatConnectionLost": "Chat connection lost. Reconnecting..."
+    "chatConnectionLost": "Chat connection lost. Reconnecting...",
+    "macConnectionLost": "Mac connection lost, reconnecting…"
   },
   "messages": {
     "savedSuccessfully": "Saved successfully",
@@ -48,7 +49,8 @@
     "notFound": "Not found",
     "invalidInput": "Invalid input",
     "requiredField": "This field is required",
-    "unknownError": "An unknown error occurred"
+    "unknownError": "An unknown error occurred",
+    "requestFailed": "Request failed ({{status}})"
   },
   "navigation": {
     "settings": "Settings",
@@ -94,7 +96,7 @@
     "openInEditor": "Open in Editor"
   },
   "mainContent": {
-    "loading": "Loading CloudCLI",
+    "loading": "Loading Alfie Code",
     "settingUpWorkspace": "Setting up your workspace...",
     "chooseProject": "Choose Your Project",
     "selectProjectDescription": "Select a project from the sidebar to start coding with Claude. Each project contains your chat sessions and file history.",
@@ -151,7 +153,9 @@
       "title": "Delete {{type}}",
       "folderWarning": "This folder and all its contents will be permanently deleted.",
       "fileWarning": "This file will be permanently deleted.",
-      "confirm": "Delete"
+      "confirm": "Delete",
+      "folder": "Folder",
+      "file": "File"
     },
     "uploadingFiles": "Uploading files",
     "uploadComplete": "Upload complete",
@@ -171,9 +175,30 @@
       "folderCreated": "Folder created successfully",
       "pathCopied": "Path copied to clipboard",
       "copyFailed": "Failed to copy path",
-      "folderDownloaded": "Folder downloaded as ZIP"
+      "folderDownloaded": "Folder downloaded as ZIP",
+      "renameFailed": "Failed to rename",
+      "deleteFailed": "Failed to delete",
+      "createFailed": "Failed to create",
+      "downloadFailed": "Failed to download file",
+      "zipDownloadFailed": "Failed to download \"{{name}}\" for ZIP export"
     },
-    "uploadFiles": "Upload files (max {{size}} each)"
+    "uploadFiles": "Upload files (max {{size}} each)",
+    "imageLoading": "Loading image...",
+    "imageLoadFailed": "Unable to load image",
+    "treeLoadFailed": "Unable to load the file tree for this project.",
+    "uploadMessages": {
+      "tooMany": "You can upload up to {{count}} files at once.",
+      "tooLarge": "{{name}} is larger than {{size}}.",
+      "partial_one": "Uploaded {{uploaded}} of {{count}} file",
+      "partial_other": "Uploaded {{uploaded}} of {{count}} files",
+      "success_one": "Uploaded {{count}} file successfully",
+      "success_other": "Uploaded {{count}} files successfully",
+      "failedWithStatus": "Upload failed with status {{status}}",
+      "networkError": "Upload failed. Check your connection and try again.",
+      "canceled": "Upload canceled.",
+      "selectProject": "Select a project before uploading files.",
+      "readDropFailed": "Could not read dropped files"
+    }
   },
   "projectWizard": {
     "title": "Create New Project",
@@ -246,7 +271,14 @@
       "selectType": "Please select whether you have an existing workspace or want to create a new one",
       "providePath": "Please provide a workspace path",
       "failedToCreate": "Failed to create workspace",
-      "failedToCreateFolder": "Failed to create folder"
+      "failedToCreateFolder": "Failed to create folder",
+      "pathExists": "Project path already exists: {{path}}",
+      "loadGithubTokensFailed": "Failed to load GitHub tokens",
+      "browseFailed": "Failed to browse filesystem",
+      "createProjectFailed": "Failed to create project",
+      "startCloneFailed": "Failed to start clone",
+      "cloneFailed": "Failed to clone repository",
+      "cloneConnectionLost": "Connection lost during clone"
     }
   },
   "notifications": {
@@ -390,7 +422,8 @@
     "unknownProvider": "Unknown",
     "browseFolders": "Browse folders",
     "closeLoginModal": "Close login modal",
-    "pluginLoadFailed": "Plugin failed to load: {{error}}"
+    "pluginLoadFailed": "Plugin failed to load: {{error}}",
+    "cliLoginTitle": "{{provider}} CLI Login"
   },
   "workflow": {
     "title": "Workflow",

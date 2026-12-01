@@ -1,4 +1,5 @@
 import { Sparkles, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const PRD_DOCS_URL =
   'https://github.com/eyaltoledano/claude-task-master/blob/main/docs/examples.md';
@@ -15,6 +16,8 @@ export default function GenerateTasksModal({
   fileName,
   onClose,
 }: GenerateTasksModalProps) {
+  const { t } = useTranslation('tasks');
+
   if (!isOpen) {
     return null;
   }
@@ -28,7 +31,7 @@ export default function GenerateTasksModal({
               <Sparkles className="h-4 w-4 text-purple-600 dark:text-purple-400" />
             </div>
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white max-md:text-[17px]">
-              Generate Tasks from PRD
+              {t('prdEditor.generateModal.title')}
             </h3>
           </div>
           <button
@@ -42,16 +45,16 @@ export default function GenerateTasksModal({
         <div className="space-y-4 p-6 max-md:px-4 max-md:pb-4 max-md:pt-1">
           <div className="rounded-lg border border-purple-200 bg-purple-50 p-4 dark:border-purple-800 dark:bg-purple-900/20 max-md:rounded-[20px] max-md:border-foreground/[0.08] max-md:bg-card dark:max-md:border-foreground/[0.08] dark:max-md:bg-card">
             <h4 className="mb-2 font-semibold text-purple-900 dark:text-purple-100 max-md:text-[15px] max-md:text-foreground dark:max-md:text-foreground">
-              Ask Claude Code directly
+              {t('prdEditor.generateModal.askTitle')}
             </h4>
             <p className="mb-3 text-sm text-purple-800 dark:text-purple-200 max-md:text-[13px] max-md:text-muted-foreground dark:max-md:text-muted-foreground">
-              Save this PRD, then ask Claude Code in chat to parse the file and create your initial tasks.
+              {t('prdEditor.generateModal.askDescription')}
             </p>
 
             <div className="rounded border border-purple-200 bg-white p-3 dark:border-purple-700 dark:bg-gray-800 max-md:rounded-2xl max-md:border-0 max-md:bg-background dark:max-md:bg-background">
-              <p className="mb-1 text-xs font-medium text-gray-600 dark:text-gray-400">Example prompt</p>
+              <p className="mb-1 text-xs font-medium text-gray-600 dark:text-gray-400">{t('prdEditor.generateModal.examplePrompt')}</p>
               <p className="font-mono text-xs text-gray-900 dark:text-white">
-                I have a PRD at .taskmaster/docs/{fileName}. Parse it and create the initial tasks.
+                {t('prdEditor.generateModal.exampleText', { fileName })}
               </p>
             </div>
           </div>
@@ -63,7 +66,7 @@ export default function GenerateTasksModal({
               rel="noopener noreferrer"
               className="inline-block text-sm font-medium text-purple-600 underline hover:text-purple-700 dark:text-purple-400 dark:hover:text-purple-300 max-md:py-2 max-md:text-foreground dark:max-md:text-foreground"
             >
-              View TaskMaster documentation
+              {t('prdEditor.viewDocs')}
             </a>
           </div>
 
@@ -71,7 +74,7 @@ export default function GenerateTasksModal({
             onClick={onClose}
             className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600 max-md:h-11 max-md:rounded-full max-md:border-0 max-md:bg-foreground max-md:text-[15px] max-md:font-semibold max-md:text-background dark:max-md:bg-foreground dark:max-md:text-background"
           >
-            Got it
+            {t('prdEditor.gotIt')}
           </button>
         </div>
       </div>

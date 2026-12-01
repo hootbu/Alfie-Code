@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Check, ChevronDown, ChevronRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import type { LLMProvider, ProviderModelOption } from "@/shared/types";
 import { Badge, CommandGroup, CommandItem, LLMProviderLogo } from "@/shared/ui";
@@ -49,6 +50,7 @@ export default function ModelGroupList({
   onSelect,
   loadingLabel,
 }: ModelGroupListProps) {
+  const { t } = useTranslation("chat");
   const [collapsedKeys, setCollapsedKeys] = useState<string[]>(readCollapsed);
   const collapsed = useMemo(() => new Set(collapsedKeys), [collapsedKeys]);
 
@@ -119,7 +121,7 @@ export default function ModelGroupList({
                 onSelect={() => toggle(group.key)}
                 className="ml-4 border-l border-border/40 pl-4 text-[11px] text-muted-foreground"
               >
-                {group.models.length} hidden — click to show
+                {t("modelGroupList.hiddenCount", { count: group.models.length })}
               </CommandItem>
             ) : null}
 
@@ -137,7 +139,7 @@ export default function ModelGroupList({
                     <div className="flex min-w-0 items-center gap-2">
                       <span className="truncate">{model.label}</span>
                       {model.isCustom && (
-                        <Badge className="h-4 shrink-0 rounded-full px-1.5 text-[8px]">Custom</Badge>
+                        <Badge className="h-4 shrink-0 rounded-full px-1.5 text-[8px]">{t("modelLibrary.customBadge")}</Badge>
                       )}
                     </div>
                     {model.label !== model.value && (

@@ -1,4 +1,5 @@
 import React, { memo, useMemo, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import type { DiffLine, Project,ToolStatus } from '@/shared/types';
 import { formatToolDisplayName, getToolConfig } from '@/modules/chat/tools/configs/toolConfigs';
@@ -93,6 +94,7 @@ export const ToolRenderer: React.FC<ToolRendererProps> = memo(({
   toolStatus: reportedStatus,
   disablePluginRenderer = false,
 }) => {
+  const { t } = useTranslation();
   const config = getToolConfig(toolName);
   const displayConfig: any = mode === 'input' ? config.input : config.result;
   // Namespaced MCP ids are unreadable as-is; every renderer gets the friendly
@@ -220,7 +222,7 @@ export const ToolRenderer: React.FC<ToolRendererProps> = memo(({
   if (displayConfig.type === 'plan') {
     const title = typeof displayConfig.title === 'function'
       ? displayConfig.title(parsedData)
-      : displayConfig.title || 'Plan';
+      : displayConfig.title || t('chat:toolUi.plan', { defaultValue: 'Plan' });
 
     const contentProps = displayConfig.getContentProps?.(parsedData, {
       selectedProject,
@@ -247,7 +249,7 @@ export const ToolRenderer: React.FC<ToolRendererProps> = memo(({
   if (displayConfig.type === 'collapsible') {
     const title = typeof displayConfig.title === 'function'
       ? displayConfig.title(parsedData)
-      : displayConfig.title || 'Details';
+      : displayConfig.title || t('chat:toolUi.details', { defaultValue: 'Details' });
 
     const defaultOpen = displayConfig.defaultOpen !== undefined
       ? displayConfig.defaultOpen
@@ -322,7 +324,7 @@ export const ToolRenderer: React.FC<ToolRendererProps> = memo(({
         break;
 
       case 'success-message': {
-        const msg = displayConfig.getMessage?.(parsedData) || 'Success';
+        const msg = displayConfig.getMessage?.(parsedData) || t('chat:toolUi.success', { defaultValue: 'Success' });
         contentComponent = (
           <div className="flex items-center gap-1.5 text-xs text-green-600 dark:text-green-400">
             <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -446,13 +446,13 @@ export function useChatComposerState({
           if (data.error) {
             addMessage({
               type: 'assistant',
-              content: `Warning: ${data.message}`,
+              content: t('composerHooks.warning', { message: data.message }),
               timestamp: Date.now(),
             });
           } else {
             addMessage({
               type: 'assistant',
-              content: `${data.message}\n\nPath: \`${data.path}\``,
+              content: `${data.message}\n\n${t('composerHooks.path')}: \`${data.path}\``,
               timestamp: Date.now(),
             });
             if (data.exists && onFileOpen) {
@@ -473,7 +473,7 @@ export function useChatComposerState({
           console.warn('Unknown built-in command action:', action);
       }
     },
-    [onClearContext, onFileOpen, onShowSettings, addMessage],
+    [onClearContext, onFileOpen, onShowSettings, addMessage, t],
   );
 
   const closeCommandModal = useCallback(() => {
@@ -485,12 +485,12 @@ export function useChatComposerState({
 
     if (hasBashCommands) {
       const confirmed = window.confirm(
-        'This command contains bash commands that will be executed. Do you want to proceed?',
+        t('composerHooks.bashConfirm'),
       );
       if (!confirmed) {
         addMessage({
           type: 'assistant',
-          content: 'Command execution cancelled',
+          content: t('composerHooks.commandCancelled'),
           timestamp: Date.now(),
         });
         return;
@@ -508,7 +508,7 @@ export function useChatComposerState({
         handleSubmitRef.current(createFakeSubmitEvent(), undefined, { skipCommandInterception: true });
       }
     }, 0);
-  }, [addMessage]);
+  }, [addMessage, t]);
 
   const executeCommand = useCallback(
     async (command: SlashCommand, rawInput?: string, options?: { preserveInput?: boolean }) => {
@@ -551,7 +551,7 @@ export function useChatComposerState({
         });
 
         if (!response.ok) {
-          let errorMessage = `Failed to execute command (${response.status})`;
+          let errorMessage = t('composerHooks.executeFailed', { status: response.status });
           try {
             const errorData = await response.json();
             errorMessage = errorData?.message || errorData?.error || errorMessage;
@@ -572,11 +572,11 @@ export function useChatComposerState({
           await handleCustomCommand(result);
         }
       } catch (error) {
-        const message = error instanceof Error ? error.message : 'Unknown error';
+        const message = error instanceof Error ? error.message : t('composerHooks.unknownError');
         console.error('Error executing command:', error);
         addMessage({
           type: 'assistant',
-          content: `Error executing command: ${message}`,
+          content: t('composerHooks.executeError', { message }),
           timestamp: Date.now(),
         });
       }
@@ -592,6 +592,7 @@ export function useChatComposerState({
       selectedSession?.id,
       addMessage,
       tokenBudget,
+      t,
     ],
   );
 
@@ -682,7 +683,7 @@ export function useChatComposerState({
         console.warn('Invalid file object:', file);
         return;
       }
-      const fileName = file.name || 'Unknown file';
+      const fileName = file.name || t('composerHooks.unknownFile');
       if (file.size > MAX_CHAT_ATTACHMENT_SIZE_BYTES) {
         rejections.push({ fileName, reason: 'too-large' });
         return;
@@ -699,7 +700,7 @@ export function useChatComposerState({
     if (accepted.length > 0) {
       setAttachedFiles((previous) => [...previous, ...accepted]);
     }
-  }, [attachedFiles]);
+  }, [attachedFiles, t]);
 
   const dismissAttachmentRejections = useCallback(() => {
     setAttachmentRejections([]);
@@ -944,7 +945,7 @@ export function useChatComposerState({
             options: queuedMessage.options,
           };
         } catch (error) {
-          const message = error instanceof Error ? error.message : 'Unknown error';
+          const message = error instanceof Error ? error.message : t('composerHooks.unknownError');
           console.error('Failed to queue message:', error);
           addMessage({
             type: 'error',
@@ -952,7 +953,7 @@ export function useChatComposerState({
             // the user's language; any other failure shows the server's text.
             content: error instanceof ApiRequestError && error.code === 'QUEUED_MESSAGE_NOT_COMBINABLE'
               ? t('input.queue.notCombinable')
-              : `Failed to queue message: ${message}`,
+              : t('composerHooks.queueFailed', { message }),
             timestamp: new Date(),
           });
           const withTypedSince = (typedSince: string) => (
@@ -1204,11 +1205,11 @@ export function useChatComposerState({
         try {
           uploadedAttachments = await uploadAttachmentFiles(currentAttachments, createSteerMessageId());
         } catch (error) {
-          const message = error instanceof Error ? error.message : 'Unknown error';
+          const message = error instanceof Error ? error.message : t('composerHooks.unknownError');
           console.error('Queued file upload failed:', error);
           addMessage({
             type: 'error',
-            content: `Failed to upload files: ${message}`,
+            content: t('composerHooks.uploadFailed', { message }),
             timestamp: new Date(),
           });
           return;
@@ -1276,11 +1277,11 @@ export function useChatComposerState({
         try {
           uploadedAttachments = await uploadAttachmentFiles(currentAttachments, createSteerMessageId());
         } catch (error) {
-          const message = error instanceof Error ? error.message : 'Unknown error';
+          const message = error instanceof Error ? error.message : t('composerHooks.unknownError');
           console.error('File upload failed:', error);
           addMessage({
             type: 'error',
-            content: `Failed to upload files: ${message}`,
+            content: t('composerHooks.uploadFailed', { message }),
             timestamp: new Date(),
           });
           return;
@@ -1322,11 +1323,11 @@ export function useChatComposerState({
             createdSessionName = returnedSessionName;
           }
         } catch (error) {
-          const message = error instanceof Error ? error.message : 'Unknown error';
+          const message = error instanceof Error ? error.message : t('composerHooks.unknownError');
           console.error('Session creation failed:', error);
           addMessage({
             type: 'error',
-            content: `Failed to start a new session: ${message}`,
+            content: t('composerHooks.sessionStartFailed', { message }),
             timestamp: new Date(),
           });
           return;
@@ -1335,7 +1336,7 @@ export function useChatComposerState({
         if (!targetSessionId) {
           addMessage({
             type: 'error',
-            content: 'Failed to start a new session: no session id returned.',
+            content: t('composerHooks.sessionStartNoId'),
             timestamp: new Date(),
           });
           return;

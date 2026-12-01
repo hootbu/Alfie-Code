@@ -314,7 +314,7 @@ export default function FileTree({ selectedProject, onFileOpen, revealDirectory 
               <div>
                 <h3 className="font-medium text-foreground max-md:text-[17px] max-md:font-semibold">
                   {t('fileTree.delete.title', 'Delete {{type}}', {
-                    type: operations.deleteConfirmation.item.type === 'directory' ? 'Folder' : 'File'
+                    type: operations.deleteConfirmation.item.type === 'directory' ? t('fileTree.delete.folder', 'Folder') : t('fileTree.delete.file', 'File')
                   })}
                 </h3>
                 <p className="text-sm text-muted-foreground max-md:break-all max-md:text-[13px]">

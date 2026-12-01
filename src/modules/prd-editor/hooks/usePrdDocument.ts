@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
 import { api } from '@/shared/api';
+import { i18n } from '@/modules/i18n';
 import type { PrdEditorFile } from '@/shared/types';
 import { createDefaultPrdName, sanitizeFileName, stripPrdExtension } from '@/modules/prd-editor/utils/fileName';
 
@@ -163,13 +164,13 @@ export function usePrdDocument({
         setContent(data.content || PRD_TEMPLATE);
         setLoadError(null);
       } catch (error) {
-        const message = error instanceof Error ? error.message : 'Unknown error';
+        const message = error instanceof Error ? error.message : i18n.t('tasks:prdEditor.errors.unknown');
         if (!isMounted) {
           return;
         }
 
         setContent(initialContent || PRD_TEMPLATE);
-        setLoadError(`Unable to load file content: ${message}`);
+        setLoadError(i18n.t('tasks:prdEditor.errors.loadContent', { message }));
       } finally {
         if (isMounted) {
           setLoading(false);

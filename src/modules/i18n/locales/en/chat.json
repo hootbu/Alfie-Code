@@ -133,7 +133,11 @@
   },
   "plan": {
     "viewPlan": "📋 View implementation plan",
-    "title": "Implementation Plan"
+    "title": "Implementation Plan",
+    "toggle": "Toggle plan",
+    "generating": "Generating plan...",
+    "revise": "Revise",
+    "build": "Build"
   },
   "usageLimit": {
     "resetAt": "Claude usage limit reached. Your limit will reset at **{{time}} {{timezone}}** - {{date}}"
@@ -162,7 +166,13 @@
     "transcribing": "Transcribing…",
     "speak": "Read aloud",
     "stopSpeaking": "Stop",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "recordingTooShort": "Recording too short",
+    "noSpeech": "No speech detected",
+    "transcriptionFailed": "Transcription failed: {{message}}",
+    "micError": "Mic error: {{message}}",
+    "micDenied": "Microphone access denied.",
+    "noMic": "No microphone found."
   },
   "input": {
     "placeholder": "Type / for commands, @ for files, or ask {{provider}} anything...",
@@ -206,7 +216,8 @@
       "attachments_other": "{{count}} files attached"
     },
     "moreOptions": "More options",
-    "placeholderShort": "Write a message"
+    "placeholderShort": "Write a message",
+    "dropFilesHere": "Drop files here"
   },
   "composer": {
     "reasoning": "Reasoning",
@@ -258,7 +269,8 @@
     "manageModels": "Manage models",
     "noModelsFound": "No models found.",
     "loadingModels": "Loading models…",
-    "clickToChange": "Click to change model"
+    "clickToChange": "Click to change model",
+    "modelSelector": "Model Selector"
   },
   "session": {
     "continue": {
@@ -340,7 +352,8 @@
     "resumeSession": "Resume session: {{displayName}}...",
     "runCommand": "Run {{command}} in {{projectName}}",
     "startCli": "Starting Claude CLI in {{projectName}}",
-    "defaultCommand": "command"
+    "defaultCommand": "command",
+    "error": "Shell error"
   },
   "claudeStatus": {
     "actions": {
@@ -375,7 +388,9 @@
         "queue": "Queue",
         "sendAnyway": "Send anyway",
         "sideQuestion": "Side question"
-      }
+      },
+      "finished": "Background task finished",
+      "update": "Background task update"
     },
     "controls": {
       "stopGeneration": "Stop Generation",
@@ -501,7 +516,36 @@
     "customModelsOnly": "Use only my models",
     "customModelsOnlyHint": "Hide the built-in {{provider}} models from every model picker and make your first model the default. Built-in models stay listed until you add a model.",
     "builtInModelsHidden": "Hidden from model pickers while “Use only my models” is on.",
-    "customModelsOnlyFailed": "Unable to change this setting."
+    "customModelsOnlyFailed": "Unable to change this setting.",
+    "customBadge": "Custom",
+    "idNoSpaces": "Model IDs cannot contain spaces.",
+    "updated": "{{model}} was updated.",
+    "added": "{{model}} was added.",
+    "deleted": "{{model}} was deleted.",
+    "title": "Model library",
+    "subtitle": "Add model IDs supported by your provider. Built-in models stay locked.",
+    "backToModels": "Back to models",
+    "editCustom": "Edit custom model",
+    "addCustom": "Add a custom model",
+    "idSentAsWritten": "The ID is sent to {{provider}} exactly as written.",
+    "modelName": "Model name",
+    "modelNamePlaceholder": "e.g. GPT-5.5 Pro",
+    "modelId": "Model ID",
+    "modelIdPlaceholder": "e.g. gpt-5.5-pro",
+    "idHint": "Use the exact identifier accepted by the provider CLI. IDs cannot contain spaces.",
+    "saving": "Saving…",
+    "saveChanges": "Save changes",
+    "yourModels": "Your models",
+    "yourModelsHint": "Editable and stored in auth.db",
+    "noCustomModels": "No custom models yet",
+    "noCustomModelsHint": "Add one with the form and it will appear in every model picker.",
+    "editModel": "Edit {{model}}",
+    "deleteModel": "Delete {{model}}",
+    "deleteConfirm": "Delete this model from all pickers?",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "builtInModels": "Built-in models",
+    "builtInModelsHint": "Maintained by CloudCLI and read-only"
   },
   "permissionBanner": {
     "title": "Permission required",
@@ -512,5 +556,220 @@
     "allowRemember": "Allow & remember",
     "allowSaved": "Allow (saved)",
     "allowOnce": "Allow once"
+  },
+  "commandResult": {
+    "noCommandsMatch": "No commands match that filter.",
+    "syntax": "Syntax",
+    "passesAllArgs": "passes all args.",
+    "positionalArgs": "pass positional args.",
+    "includesFile": "includes file contents.",
+    "quickTip": "Quick tip",
+    "tipBefore": "Type",
+    "tipAfter": "in the composer to open the command palette, then use arrows and Enter to run a command.",
+    "sessionNowUses": "This session now uses {{model}}.",
+    "defaultModelSet": "Default {{provider}} model set to {{model}}.",
+    "unknown": "Unknown",
+    "activeModel": "Active model · {{provider}}",
+    "nextModel": "→ {{model}} next",
+    "searchModels": "Search {{provider}} models...",
+    "selectModel": "Select model {{model}}",
+    "currentSelection": "Current selection",
+    "sessionModel": "Session model",
+    "noModelsMatch": "No models match that search.",
+    "totalTokens": "Total tokens used",
+    "inputTokens": "Input tokens",
+    "outputTokens": "Output tokens",
+    "breakdown": "Breakdown",
+    "unavailable": "Unavailable",
+    "contextWindow": "Context window",
+    "provider": "Provider",
+    "package": "Package",
+    "version": "Version",
+    "uptime": "Uptime",
+    "platform": "Platform",
+    "memory": "Memory",
+    "runtimeOnline": "Runtime online",
+    "processResponding": "Process #{{pid}} is responding.",
+    "processStatusResponding": "Process status is responding.",
+    "healthy": "Healthy"
+  },
+  "commandMenu": {
+    "namespaces": {
+      "frequent": "Frequently Used",
+      "builtin": "Built-in Commands",
+      "skill": "Skills",
+      "project": "Project Commands",
+      "user": "User Commands",
+      "other": "Other Commands"
+    },
+    "noCommands": "No commands available"
+  },
+  "composerAttachment": {
+    "remove": "Remove {{name}}"
+  },
+  "modelGroupList": {
+    "hiddenCount_one": "{{count}} hidden — click to show",
+    "hiddenCount_other": "{{count}} hidden — click to show"
+  },
+  "composerHooks": {
+    "warning": "Warning: {{message}}",
+    "path": "Path",
+    "bashConfirm": "This command contains bash commands that will be executed. Do you want to proceed?",
+    "commandCancelled": "Command execution cancelled",
+    "executeFailed": "Failed to execute command ({{status}})",
+    "unknownError": "Unknown error",
+    "executeError": "Error executing command: {{message}}",
+    "unknownFile": "Unknown file",
+    "queueFailed": "Failed to queue message: {{message}}",
+    "uploadFailed": "Failed to upload files: {{message}}",
+    "sessionStartFailed": "Failed to start a new session: {{message}}",
+    "sessionStartNoId": "Failed to start a new session: no session id returned.",
+    "requestFailed": "Request failed"
+  },
+  "toolUi": {
+    "rawParams": "raw params",
+    "plan": "Plan",
+    "details": "Details",
+    "success": "Success",
+    "taskProgress": "{{completed}}/{{total}} completed",
+    "taskStatus": {
+      "pending": "pending",
+      "in_progress": "in progress",
+      "completed": "completed"
+    },
+    "todoListCount_one": "Todo List ({{count}} item)",
+    "todoListCount_other": "Todo List ({{count}} items)",
+    "diffStats": "{{added}} lines added, {{removed}} removed",
+    "status": {
+      "running": "Running",
+      "completed": "Completed",
+      "error": "Error",
+      "denied": "Denied"
+    },
+    "parameters": "Parameters",
+    "checklist": "Checklist",
+    "question": "Question",
+    "labels": {
+      "search": "Search",
+      "fetch": "Fetch",
+      "task": "Task",
+      "tasks": "Tasks"
+    },
+    "searchResults": "Search results",
+    "fetchedPage": "Fetched page",
+    "file": "file",
+    "badges": {
+      "edit": "Edit",
+      "new": "New",
+      "patch": "Patch"
+    },
+    "foundFiles_one": "Found {{count}} file",
+    "foundFiles_other": "Found {{count}} files",
+    "inPath": "in {{path}}",
+    "updatingChecklist": "Updating checklist",
+    "checklistDone": "Done — {{done}}/{{total}}",
+    "checklistProgress": "{{done}}/{{total}} done",
+    "readingList": "reading list",
+    "creatingTask": "Creating task",
+    "updating": "updating",
+    "listingTasks": "listing tasks",
+    "taskList": "Task list",
+    "fetching": "fetching",
+    "taskDetails": "Task details",
+    "subagent": "Subagent",
+    "agent": "Agent",
+    "runningTask": "Running task",
+    "subagentTitle": "Subagent / {{type}}: {{description}}",
+    "model": "Model",
+    "prompt": "Prompt",
+    "resumingFrom": "Resuming from",
+    "subagentResult": "Subagent result",
+    "noResponseText": "No response text",
+    "noResponse": "No response",
+    "questionsAnswered_one": "{{count}} question — {{answered}} answered",
+    "questionsAnswered_other": "{{count}} questions — {{answered}} answered",
+    "questionsCount_one": "{{count}} question",
+    "questionsCount_other": "{{count}} questions",
+    "implementationPlan": "Implementation plan",
+    "sandboxScript": "Sandbox script",
+    "output": "Output"
+  },
+  "askUserQuestion": {
+    "custom": "(custom)",
+    "skipped": "Skipped",
+    "noAnswer": "No answer provided",
+    "selectAll": "Select all that apply",
+    "other": "Other...",
+    "back": "Back",
+    "submit": "Submit",
+    "next": "Next"
+  },
+  "subagent": {
+    "agent": "Agent",
+    "running": "running",
+    "failed": "failed",
+    "noResultHint": "The run ended before this agent reported back",
+    "noResult": "no result",
+    "toolCount_one": "{{count}} tool",
+    "toolCount_other": "{{count}} tools",
+    "done": "done",
+    "task": "Task",
+    "result": "Result",
+    "showMoreSteps_one": "Show {{count}} more step",
+    "showMoreSteps_other": "Show {{count}} more steps",
+    "stepsNotIncluded_one": "{{count}} earlier step is not included",
+    "stepsNotIncluded_other": "{{count}} earlier steps are not included"
+  },
+  "transcriptUi": {
+    "attachedFile": "Attached file",
+    "downloadFile": "Download {{name}}",
+    "fileAttachment": "File attachment",
+    "attachedImage": "Attached image",
+    "usedMemories_one": "Used {{count}} memory",
+    "usedMemories_other": "Used {{count}} memories",
+    "thoughtFewSeconds": "Thought for a few seconds",
+    "thoughtForSeconds_one": "Thought for {{count}} second",
+    "thoughtForSeconds_other": "Thought for {{count}} seconds"
+  },
+  "exportHtml": {
+    "meta_one": "{{count}} message · exported {{exportedAt}}",
+    "meta_other": "{{count}} messages · exported {{exportedAt}}",
+    "toggleTheme": "Toggle theme",
+    "assistant": "Assistant",
+    "you": "You",
+    "imageAttachments_one": "{{count}} image attachment",
+    "imageAttachments_other": "{{count}} image attachments",
+    "attached": "Attached: {{files}}",
+    "error": "Error",
+    "thinking": "thinking",
+    "reasoning": "Reasoning",
+    "failed": "Failed",
+    "result": "Result"
+  },
+  "share": {
+    "title": "Share",
+    "close": "Close",
+    "cancel": "Cancel",
+    "selectAll": "Select all",
+    "selectedCount_one": "{{count}} message selected",
+    "selectedCount_other": "{{count}} messages selected",
+    "shareAsImage": "Share as image",
+    "styleChat": "Chat",
+    "styleQuote": "Quote",
+    "background": "Background",
+    "backgrounds": {
+      "clay": "Clay",
+      "night": "Night",
+      "sand": "Sand"
+    },
+    "save": "Save",
+    "share": "Share",
+    "saved": "Saved to Documents/Claude",
+    "failed": "Could not create the image",
+    "selectMessages": "Share messages"
+  },
+  "context": {
+    "ringLabel": "Context {{percent}}% full",
+    "nearlyFull": "Context is {{percent}}% full. Run /compact to summarize or start a new session."
   }
 }

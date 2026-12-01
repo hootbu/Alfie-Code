@@ -2,6 +2,7 @@ import { createElement } from 'react';
 
 import type { ChatMessage, DiffLine, LLMProvider, Project } from '@/shared/types';
 import { TranscriptExportDocument } from '@/modules/chat/export/TranscriptExportDocument';
+import { i18n } from '@/modules/i18n';
 
 type BuildTranscriptHtmlInput = {
   messages: ChatMessage[];
@@ -75,8 +76,8 @@ export async function buildTranscriptHtml(input: BuildTranscriptHtmlInput): Prom
   const styles = dropUnresolvableUrls(collectDocumentStyles());
   const title = escapeHtml(input.sessionTitle);
   const isDark = document.documentElement.classList.contains('dark');
-  const exportedAt = escapeHtml(input.exportedAt.toLocaleString());
-  const messageCount = input.messages.length;
+  const meta = escapeHtml(i18n.t('chat:exportHtml.meta', { count: input.messages.length, exportedAt: input.exportedAt.toLocaleString(), defaultValue: '{{count}} messages · exported {{exportedAt}}' }));
+  const toggleTheme = escapeHtml(i18n.t('chat:exportHtml.toggleTheme', { defaultValue: 'Toggle theme' }));
 
   return `<!DOCTYPE html>
 <html lang="en" class="${isDark ? 'dark' : ''}">
@@ -116,9 +117,9 @@ ${styles}
   <header class="chat-export-header">
     <div>
       <h1 class="chat-export-title">${title}</h1>
-      <p class="chat-export-meta">${messageCount} messages · exported ${exportedAt}</p>
+      <p class="chat-export-meta">${meta}</p>
     </div>
-    <button type="button" class="chat-export-theme-toggle" onclick="document.documentElement.classList.toggle('dark')">Toggle theme</button>
+    <button type="button" class="chat-export-theme-toggle" onclick="document.documentElement.classList.toggle('dark')">${toggleTheme}</button>
   </header>
   ${body}
 </div>

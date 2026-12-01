@@ -105,13 +105,14 @@
         "skills": "Beceriler"
       },
       "insertTitle": "{{command}} komutunu sohbete ekle"
-    }
+    },
+    "toggleDarkMode": "Karanlık modu aç/kapat"
   },
   "terminalShortcuts": {
     "title": "Terminal Kısayolları",
     "sectionKeys": "Tuşlar",
     "sectionNavigation": "Gezinme",
-    "escape": "Escape",
+    "escape": "Esc",
     "tab": "Tab",
     "shiftTab": "Shift+Tab",
     "arrowUp": "Yukarı Ok",
@@ -120,7 +121,8 @@
     "handle": {
       "closePanel": "Kısayol panelini kapat",
       "openPanel": "Kısayol panelini aç"
-    }
+    },
+    "paste": "Yapıştır"
   },
   "mainTabs": {
     "label": "Ayarlar",
@@ -308,7 +310,8 @@
       "invalidJson": "Geçersiz JSON formatı",
       "jsonHelp": "MCP sunucu yapılandırmanı JSON formatında yapıştır. Örnek formatlar:",
       "jsonExampleStdio": "• stdio: {\"type\":\"stdio\",\"command\":\"npx\",\"args\":[\"@upstash/context7-mcp\"]}",
-      "jsonExampleHttp": "• http/sse: {\"type\":\"http\",\"url\":\"https://api.example.com/mcp\"}"
+      "jsonExampleHttp": "• http/sse: {\"type\":\"http\",\"url\":\"https://api.example.com/mcp\"}",
+      "notObject": "JSON yapılandırması bir nesne olmalı"
     },
     "configDetails": "Yapılandırma Detayları ({{configFile}} dosyasından)",
     "projectPath": "Yol: {{path}}",
@@ -334,7 +337,9 @@
     "addToProvider": "{{provider}} için {{action}}",
     "workingDirectory": "Çalışma Dizini",
     "envVarNames": "Ortam Değişkeni Adları",
-    "bearerTokenEnvVar": "Bearer Token Ortam Değişkeni"
+    "bearerTokenEnvVar": "Bearer Token Ortam Değişkeni",
+    "submitError": "Hata: {{message}}",
+    "providerUnsupportedTransport": "{{provider}}, {{transport}} MCP sunucularını desteklemiyor"
   },
   "saveStatus": {
     "success": "Ayarlar başarıyla kaydedildi!",
@@ -443,7 +448,9 @@
       "disconnected": "Bağlantı kesildi",
       "checkingAuth": "Kimlik doğrulama durumu kontrol ediliyor...",
       "loggedInAs": "{{email}} olarak giriş yapıldı",
-      "authenticatedUser": "kimliği doğrulanmış kullanıcı"
+      "authenticatedUser": "kimliği doğrulanmış kullanıcı",
+      "checkFailed": "Kimlik doğrulama durumu kontrol edilemedi",
+      "unknownError": "Bilinmeyen hata"
     },
     "account": {
       "claude": {
@@ -754,7 +761,10 @@
     "disable": "Devre Dışı Bırak",
     "installAriaLabel": "Eklenti git deposu URL'si",
     "tab": "sekme",
-    "runningStatus": "çalışıyor"
+    "runningStatus": "çalışıyor",
+    "fetchFailed": "Eklentiler alınamadı",
+    "fetchFailedWithStatus": "Eklentiler alınamadı ({{status}})",
+    "toggleFailedWithStatus": "Açma/kapama başarısız ({{status}})"
   },
   "skillsPage": {
     "description": "{{provider}} becerilerini yerel dosyalardan, tam klasörlerden ve projeye özel konumlardan yönetin.",
@@ -804,7 +814,8 @@
       "readFailed": "Beceri klasörü okunamadı",
       "dropMarkdown": "Bir veya daha fazla markdown dosyası ya da SKILL.md içeren bir klasör bırakın.",
       "addFirst": "Önce bir veya daha fazla markdown dosyası ekleyin.",
-      "importFailed": "Beceriler içe aktarılamadı"
+      "importFailed": "Beceriler içe aktarılamadı",
+      "loadFailed": "Beceriler yüklenemedi"
     },
     "scopes": {
       "user": "Kullanıcı",

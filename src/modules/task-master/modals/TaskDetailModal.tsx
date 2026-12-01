@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   AlertCircle,
   ArrowRight,
@@ -30,12 +31,12 @@ type TaskDetailModalProps = {
 };
 
 const STATUS_OPTIONS = [
-  { value: 'pending', label: 'Pending' },
-  { value: 'in-progress', label: 'In Progress' },
-  { value: 'review', label: 'Review' },
-  { value: 'done', label: 'Done' },
-  { value: 'deferred', label: 'Deferred' },
-  { value: 'cancelled', label: 'Cancelled' },
+  { value: 'pending' },
+  { value: 'in-progress' },
+  { value: 'review' },
+  { value: 'done' },
+  { value: 'deferred' },
+  { value: 'cancelled' },
 ];
 
 function getStatusIcon(status?: string) {
@@ -64,6 +65,7 @@ export default function TaskDetailModal({
   onStatusChange = null,
   onTaskClick = null,
 }: TaskDetailModalProps) {
+  const { t } = useTranslation('tasks');
   const { currentProject, refreshTasks } = useTaskMaster();
 
   const [isEditMode, setIsEditMode] = useState(false);
@@ -112,7 +114,7 @@ export default function TaskDetailModal({
       const response = await api.taskmaster.updateTask(currentProject.projectId, task.id, updates);
       if (!response.ok) {
         const errorPayload = (await response.json()) as { message?: string };
-        throw new Error(errorPayload.message ?? 'Failed to update task');
+        throw new Error(errorPayload.message ?? t('taskDetailUi.failedToUpdate'));
       }
 
       setIsEditMode(false);
@@ -120,7 +122,7 @@ export default function TaskDetailModal({
       onEdit?.(editableTask);
     } catch (error) {
       console.error('Failed to save task changes:', error);
-      alert(error instanceof Error ? error.message : 'Failed to update task');
+      alert(error instanceof Error ? error.message : t('taskDetailUi.failedToUpdate'));
     } finally {
       setIsSaving(false);
     }
@@ -135,14 +137,14 @@ export default function TaskDetailModal({
       const response = await api.taskmaster.updateTask(currentProject.projectId, task.id, { status: nextStatus });
       if (!response.ok) {
         const errorPayload = (await response.json()) as { message?: string };
-        throw new Error(errorPayload.message ?? 'Failed to update task status');
+        throw new Error(errorPayload.message ?? t('taskDetailUi.failedToUpdateStatus'));
       }
 
       await refreshTasks();
       onStatusChange?.(task.id, nextStatus);
     } catch (error) {
       console.error('Failed to update task status:', error);
-      alert(error instanceof Error ? error.message : 'Failed to update task status');
+      alert(error instanceof Error ? error.message : t('taskDetailUi.failedToUpdateStatus'));
     }
   };
 
@@ -162,9 +164,9 @@ export default function TaskDetailModal({
               <button
                 onClick={() => copyTextToClipboard(String(task.id))}
                 className="mb-2 inline-flex items-center gap-1 rounded bg-gray-100 px-2 py-1 text-xs text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700 max-md:mb-1 max-md:rounded-full max-md:bg-muted max-md:px-2.5 max-md:text-[13px] max-md:text-muted-foreground dark:max-md:bg-muted dark:max-md:text-muted-foreground"
-                title="Copy task ID"
+                title={t('taskDetailUi.copyTaskId')}
               >
-                <span>Task {task.id}</span>
+                <span>{t('taskCard.task', { id: task.id })}</span>
                 <Copy className="h-3 w-3" />
               </button>
 
@@ -188,7 +190,7 @@ export default function TaskDetailModal({
                   onClick={handleSaveChanges}
                   disabled={isSaving}
                   className="rounded-md p-2 text-green-600 hover:bg-green-50 disabled:opacity-50 dark:hover:bg-green-950 max-md:flex max-md:h-11 max-md:w-11 max-md:items-center max-md:justify-center max-md:rounded-full max-md:p-0 max-md:active:bg-foreground/10 max-md:text-foreground"
-                  title="Save"
+                  title={t('common:buttons.save')}
                 >
                   <Save className={cn('w-5 h-5', isSaving && 'animate-spin')} />
                 </button>
@@ -199,7 +201,7 @@ export default function TaskDetailModal({
                   }}
                   disabled={isSaving}
                   className="rounded-md p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 max-md:flex max-md:h-11 max-md:w-11 max-md:items-center max-md:justify-center max-md:rounded-full max-md:p-0 max-md:active:bg-foreground/10 max-md:text-foreground"
-                  title="Cancel editing"
+                  title={t('taskDetailUi.cancelEditing')}
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -208,12 +210,12 @@ export default function TaskDetailModal({
               <button
                 onClick={() => setIsEditMode(true)}
                 className="rounded-md p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 max-md:flex max-md:h-11 max-md:w-11 max-md:items-center max-md:justify-center max-md:rounded-full max-md:p-0 max-md:active:bg-foreground/10 max-md:text-foreground"
-                title="Edit task"
+                title={t('taskDetailUi.editTask')}
               >
                 <Edit className="h-5 w-5" />
               </button>
             )}
-            <button onClick={onClose} className="rounded-md p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 max-md:flex max-md:h-11 max-md:w-11 max-md:items-center max-md:justify-center max-md:rounded-full max-md:p-0 max-md:active:bg-foreground/10 max-md:text-foreground" title="Close">
+            <button onClick={onClose} className="rounded-md p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 max-md:flex max-md:h-11 max-md:w-11 max-md:items-center max-md:justify-center max-md:rounded-full max-md:p-0 max-md:active:bg-foreground/10 max-md:text-foreground" title={t('common:buttons.close')}>
               <X className="h-5 w-5" />
             </button>
           </div>
@@ -222,7 +224,7 @@ export default function TaskDetailModal({
         <div className="flex-1 space-y-6 overflow-y-auto p-4 md:p-6 max-md:space-y-5 max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)]">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <div className="space-y-2">
-              <label className="text-sm font-medium text-gray-700 dark:text-gray-300 max-md:text-[13px] max-md:text-muted-foreground dark:max-md:text-muted-foreground">Status</label>
+              <label className="text-sm font-medium text-gray-700 dark:text-gray-300 max-md:text-[13px] max-md:text-muted-foreground dark:max-md:text-muted-foreground">{t('taskDetailUi.status')}</label>
               <select
                 value={task.status ?? 'pending'}
                 onChange={(event) => {
@@ -232,21 +234,21 @@ export default function TaskDetailModal({
               >
                 {STATUS_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
-                    {option.label}
+                    {t(`statuses.${option.value}`)}
                   </option>
                 ))}
               </select>
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium text-gray-700 dark:text-gray-300 max-md:text-[13px] max-md:text-muted-foreground dark:max-md:text-muted-foreground">Priority</label>
+              <label className="text-sm font-medium text-gray-700 dark:text-gray-300 max-md:text-[13px] max-md:text-muted-foreground dark:max-md:text-muted-foreground">{t('taskDetailUi.priority')}</label>
               <div className={cn('px-3 py-2 rounded-md text-sm font-medium capitalize', getPriorityBadgeClass(task.priority), 'max-md:flex max-md:h-12 max-md:items-center max-md:rounded-2xl max-md:bg-card max-md:px-4 max-md:text-[15px] max-md:text-foreground dark:max-md:bg-card dark:max-md:text-foreground')}>
-                {task.priority ?? 'Not set'}
+                {task.priority ? t(`priorities.${task.priority}`, { defaultValue: task.priority }) : t('taskDetailUi.notSet')}
               </div>
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium text-gray-700 dark:text-gray-300 max-md:text-[13px] max-md:text-muted-foreground dark:max-md:text-muted-foreground">Dependencies</label>
+              <label className="text-sm font-medium text-gray-700 dark:text-gray-300 max-md:text-[13px] max-md:text-muted-foreground dark:max-md:text-muted-foreground">{t('taskDetailUi.dependencies')}</label>
               {Array.isArray(task.dependencies) && task.dependencies.length > 0 ? (
                 <div className="flex flex-wrap gap-1">
                   {task.dependencies.map((dependency) => (
@@ -261,13 +263,13 @@ export default function TaskDetailModal({
                   ))}
                 </div>
               ) : (
-                <span className="text-sm text-gray-500 dark:text-gray-400">No dependencies</span>
+                <span className="text-sm text-gray-500 dark:text-gray-400">{t('taskDetailUi.noDependencies')}</span>
               )}
             </div>
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300 max-md:text-[13px] max-md:text-muted-foreground dark:max-md:text-muted-foreground">Description</label>
+            <label className="text-sm font-medium text-gray-700 dark:text-gray-300 max-md:text-[13px] max-md:text-muted-foreground dark:max-md:text-muted-foreground">{t('taskDetailUi.description')}</label>
             {isEditMode ? (
               <textarea
                 rows={4}
@@ -276,7 +278,7 @@ export default function TaskDetailModal({
                 className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 dark:border-gray-600 dark:bg-gray-800 max-md:rounded-2xl max-md:border-foreground/[0.08] max-md:bg-card max-md:px-4 max-md:py-3 max-md:text-base dark:max-md:border-foreground/[0.08] dark:max-md:bg-card"
               />
             ) : (
-              <p className="whitespace-pre-wrap text-gray-700 dark:text-gray-300 max-md:text-[15px] max-md:text-foreground dark:max-md:text-foreground">{task.description || 'No description provided'}</p>
+              <p className="whitespace-pre-wrap text-gray-700 dark:text-gray-300 max-md:text-[15px] max-md:text-foreground dark:max-md:text-foreground">{task.description || t('taskDetailUi.noDescription')}</p>
             )}
           </div>
 
@@ -286,7 +288,7 @@ export default function TaskDetailModal({
                 onClick={() => setShowDetails((current) => !current)}
                 className="flex w-full items-center justify-between p-4 text-left hover:bg-gray-50 dark:hover:bg-gray-800 max-md:min-h-[52px] max-md:py-3 max-md:active:bg-foreground/[0.04]"
               >
-                <span className="text-sm font-medium text-gray-700 dark:text-gray-300 max-md:text-[15px] max-md:text-foreground dark:max-md:text-foreground">Implementation Details</span>
+                <span className="text-sm font-medium text-gray-700 dark:text-gray-300 max-md:text-[15px] max-md:text-foreground dark:max-md:text-foreground">{t('taskDetailUi.implementationDetails')}</span>
                 {showDetails ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
               </button>
               {showDetails && (
@@ -303,7 +305,7 @@ export default function TaskDetailModal({
                 onClick={() => setShowTestStrategy((current) => !current)}
                 className="flex w-full items-center justify-between p-4 text-left hover:bg-gray-50 dark:hover:bg-gray-800 max-md:min-h-[52px] max-md:py-3 max-md:active:bg-foreground/[0.04]"
               >
-                <span className="text-sm font-medium text-gray-700 dark:text-gray-300 max-md:text-[15px] max-md:text-foreground dark:max-md:text-foreground">Test Strategy</span>
+                <span className="text-sm font-medium text-gray-700 dark:text-gray-300 max-md:text-[15px] max-md:text-foreground dark:max-md:text-foreground">{t('taskDetailUi.testStrategy')}</span>
                 {showTestStrategy ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
               </button>
               {showTestStrategy && (

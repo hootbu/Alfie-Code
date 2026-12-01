@@ -245,5 +245,24 @@
     "explainerTitle": "Dallar üzerinde paralel çalışın",
     "explainerDescription": "Çalışma ağacı bir dalı kendi klasöründe açar; böylece ayrı sohbet oturumlarını yan yana çalıştırıp hazır olduklarında sonuçları geri birleştirebilirsiniz.",
     "createFirst": "İlk çalışma ağacınızı oluşturun"
+  },
+  "errors": {
+    "operationFailed": "Git işlemi başarısız",
+    "deleteBranchFailed": "Dal silinemedi",
+    "fetchFailed": "Fetch başarısız",
+    "pullFailed": "Pull başarısız",
+    "pushFailed": "Push başarısız",
+    "stageFailed": "Hazırlama başarısız",
+    "unstageFailed": "Hazırlıktan çıkarma başarısız",
+    "initRepositoryFailed": "Depo başlatılamadı",
+    "initialCommitFailed": "İlk commit oluşturulamadı",
+    "createWorktreeFailed": "Worktree oluşturulamadı",
+    "openWorktreeFailed": "Worktree açılamadı",
+    "mergeFailed": "Birleştirme başarısız",
+    "removeWorktreeFailed": "Worktree kaldırılamadı"
+  },
+  "diffViewer": {
+    "noDiff": "Fark yok",
+    "truncated": "Büyük fark önizlemesi: sekmenin akıcı kalması için gösterim sınırlandı."
   }
 }

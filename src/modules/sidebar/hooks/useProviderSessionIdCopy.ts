@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { api } from '@/shared/api';
 import { copyTextToClipboard } from '@/shared/utils';
@@ -19,6 +20,7 @@ type CopyState = 'loading' | 'idle' | 'copying' | 'copied' | 'error';
  * effects, which would otherwise be torn down and rebuilt on every keystroke.
  */
 export function useProviderSessionIdCopy(sessionId: string, providerLabel: string) {
+  const { t } = useTranslation('sidebar');
   const [copyState, setCopyState] = useState<CopyState>('idle');
   const [providerSessionId, setProviderSessionId] = useState<string | null>(null);
   const requestRef = useRef(0);
@@ -81,14 +83,14 @@ export function useProviderSessionIdCopy(sessionId: string, providerLabel: strin
   }, [copy, copyState, load, providerSessionId]);
 
   const copyLabel = copyState === 'loading'
-    ? `Loading ${providerLabel} session ID…`
+    ? t('sessionId.loading', { provider: providerLabel, defaultValue: 'Loading {{provider}} session ID…' })
     : copyState === 'copied'
-      ? `${providerLabel} session ID copied`
+      ? t('sessionId.copied', { provider: providerLabel, defaultValue: '{{provider}} session ID copied' })
       : copyState === 'error'
         ? providerSessionId
-          ? `Couldn't copy ${providerLabel} session ID`
-          : `${providerLabel} session ID unavailable`
-        : `Copy ${providerLabel} session ID`;
+          ? t('sessionId.copyFailed', { provider: providerLabel, defaultValue: "Couldn't copy {{provider}} session ID" })
+          : t('sessionId.unavailable', { provider: providerLabel, defaultValue: '{{provider}} session ID unavailable' })
+        : t('sessionId.copy', { provider: providerLabel, defaultValue: 'Copy {{provider}} session ID' });
 
   return {
     copyState,

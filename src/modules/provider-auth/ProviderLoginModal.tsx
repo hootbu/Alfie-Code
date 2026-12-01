@@ -62,12 +62,11 @@ const getProviderCommand = ({
   return 'claude --dangerously-skip-permissions /login';
 };
 
-const getProviderTitle = (provider: LLMProvider) => {
-  if (provider === 'claude') return 'Claude CLI Login';
-  if (provider === 'cursor') return 'Cursor CLI Login';
-  if (provider === 'codex') return 'Codex CLI Login';
-  if (provider === 'opencode') return 'OpenCode CLI Login';
-  return 'Claude CLI Login';
+const getProviderName = (provider: LLMProvider) => {
+  if (provider === 'cursor') return 'Cursor';
+  if (provider === 'codex') return 'Codex';
+  if (provider === 'opencode') return 'OpenCode';
+  return 'Claude';
 };
 
 /** Used by the onboarding and settings modules to run a provider's CLI login command in an embedded shell. */
@@ -85,7 +84,7 @@ export default function ProviderLoginModal({
   }
 
   const command = getProviderCommand({ provider, customCommand, isAuthenticated });
-  const title = getProviderTitle(provider);
+  const title = t('common:misc.cliLoginTitle', { provider: getProviderName(provider), defaultValue: '{{provider}} CLI Login' });
 
   const handleComplete = (exitCode: number) => {
     onComplete?.(exitCode);

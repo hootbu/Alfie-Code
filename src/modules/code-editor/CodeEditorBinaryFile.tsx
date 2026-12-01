@@ -18,6 +18,8 @@ type CodeEditorBinaryFileProps = {
     downloading: string;
     downloadFailed: string;
     close: string;
+    fullscreen: string;
+    exitFullscreen: string;
   };
 };
 
@@ -158,7 +160,7 @@ export default function CodeEditorBinaryFile({
               type="button"
               onClick={onToggleFullscreen}
               className="max-md:!hidden flex items-center justify-center rounded-md p-1.5 max-md:h-11 max-md:w-11 max-md:rounded-full max-md:text-foreground max-md:active:bg-foreground/10 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
-              title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+              title={isFullscreen ? labels.exitFullscreen : labels.fullscreen}
             >
               {isFullscreen ? (
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

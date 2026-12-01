@@ -245,5 +245,24 @@
     "explainerTitle": "Work on branches in parallel",
     "explainerDescription": "A worktree checks out a branch in its own folder, so you can run separate chat sessions side by side and merge the results back when they're ready.",
     "createFirst": "Create your first worktree"
+  },
+  "errors": {
+    "operationFailed": "Git operation failed",
+    "deleteBranchFailed": "Delete branch failed",
+    "fetchFailed": "Fetch failed",
+    "pullFailed": "Pull failed",
+    "pushFailed": "Push failed",
+    "stageFailed": "Stage failed",
+    "unstageFailed": "Unstage failed",
+    "initRepositoryFailed": "Failed to initialize repository",
+    "initialCommitFailed": "Failed to create initial commit",
+    "createWorktreeFailed": "Failed to create worktree",
+    "openWorktreeFailed": "Failed to open worktree",
+    "mergeFailed": "Merge failed",
+    "removeWorktreeFailed": "Failed to remove worktree"
+  },
+  "diffViewer": {
+    "noDiff": "No diff available",
+    "truncated": "Large diff preview: rendering is limited to keep the tab responsive."
   }
 }

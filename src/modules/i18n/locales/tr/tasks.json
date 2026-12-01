@@ -128,7 +128,8 @@
     "done": "Tamamlandı",
     "blocked": "Engellendi",
     "deferred": "Ertelendi",
-    "cancelled": "İptal Edildi"
+    "cancelled": "İptal Edildi",
+    "review": "İncelemede"
   },
   "priorities": {
     "high": "Yüksek",
@@ -153,6 +154,94 @@
     "viewTaskDetails": "Görev ayrıntılarını gör",
     "viewAllTasks": "Tüm görevleri gör",
     "allComplete": "Tüm görevler tamamlandı",
-    "noPending": "Bekleyen görev yok"
+    "noPending": "Bekleyen görev yok",
+    "task": "Görev {{id}}",
+    "review": "Gözden geçir"
+  },
+  "taskCard": {
+    "priorityHigh": "Yüksek öncelik",
+    "priorityMedium": "Orta öncelik",
+    "priorityLow": "Düşük öncelik",
+    "noPriority": "Öncelik belirlenmedi",
+    "taskId": "Görev ID: {{id}}",
+    "task": "Görev {{id}}",
+    "dependsOn": "Bağımlı: {{list}}",
+    "status": "Durum: {{status}}",
+    "progress": "İlerleme:",
+    "subtasksCompleted": "{{total}} alt görevden {{completed}} tamamlandı"
+  },
+  "createTaskModal": {
+    "title": "Yapay Zekâ ile Görev Oluştur",
+    "tipTitle": "İpucu: doğrudan Claude Code'a sor",
+    "tipDescription": "Sohbette bağlam ve gereksinimlerle birlikte bir görev iste. TaskMaster uygulamaya hazır görevler oluşturabilir.",
+    "example": "Örnek:",
+    "exampleText": "Profil resmi yükleme için bir görev ekle ve en iyi uygulama araştırmasını da dahil et."
+  },
+  "taskDetailUi": {
+    "failedToUpdate": "Görev güncellenemedi",
+    "failedToUpdateStatus": "Görev durumu güncellenemedi",
+    "copyTaskId": "Görev ID'sini kopyala",
+    "cancelEditing": "Düzenlemeyi iptal et",
+    "editTask": "Görevi düzenle",
+    "status": "Durum",
+    "priority": "Öncelik",
+    "notSet": "Belirlenmedi",
+    "dependencies": "Bağımlılıklar",
+    "noDependencies": "Bağımlılık yok",
+    "description": "Açıklama",
+    "noDescription": "Açıklama girilmedi",
+    "implementationDetails": "Uygulama Ayrıntıları",
+    "testStrategy": "Test Stratejisi"
+  },
+  "prdEditor": {
+    "lines": "Satır: {{count}}",
+    "characters": "Karakter: {{count}}",
+    "words": "Kelime: {{count}}",
+    "format": "Biçim: Markdown",
+    "shortcutHint": "Kaydetmek için Ctrl+S, kapatmak için Esc",
+    "fileNamePlaceholder": "PRD dosya adını gir",
+    "save": "PRD'yi kaydet",
+    "saved": "Kaydedildi!",
+    "saving": "Kaydediliyor...",
+    "moreOptions": "Diğer seçenekler",
+    "switchToEdit": "Düzenleme moduna geç",
+    "previewMarkdown": "Markdown önizlemesi",
+    "disableWordWrap": "Satır kaydırmayı kapat",
+    "enableWordWrap": "Satır kaydırmayı aç",
+    "toggleTheme": "Temayı değiştir",
+    "download": "PRD'yi indir",
+    "generateTasks": "Görev Oluştur",
+    "generateTasksTitle": "PRD içeriğinden görev oluştur",
+    "focusFileName": "Dosya adı alanına odaklan",
+    "newBadge": "Yeni",
+    "subtitle": "Ürün Gereksinimleri Belgesi",
+    "wrapBadge": "KAYDIR",
+    "exitFullscreen": "Tam ekrandan çık",
+    "fullscreen": "Tam ekran",
+    "loading": "PRD yükleniyor...",
+    "generateModal": {
+      "title": "PRD'den Görev Oluştur",
+      "askTitle": "Doğrudan Claude Code'a sor",
+      "askDescription": "Bu PRD'yi kaydet, ardından sohbette Claude Code'dan dosyayı ayrıştırıp ilk görevlerini oluşturmasını iste.",
+      "examplePrompt": "Örnek istem",
+      "exampleText": ".taskmaster/docs/{{fileName}} konumunda bir PRD var. Bunu ayrıştır ve ilk görevleri oluştur."
+    },
+    "viewDocs": "TaskMaster belgelerini görüntüle",
+    "gotIt": "Anladım",
+    "overwrite": {
+      "title": "Dosya Zaten Var",
+      "message": "\"{{fileName}}\" adlı bir PRD zaten var. Üzerine yazmak istiyor musun?",
+      "confirm": "Üzerine yaz"
+    },
+    "addContentBeforeGenerate": "Görev oluşturmadan önce lütfen PRD'ye içerik ekle.",
+    "errors": {
+      "unknown": "Bilinmeyen hata",
+      "loadContent": "Dosya içeriği yüklenemedi: {{message}}",
+      "emptyContent": "Kaydetmeden önce lütfen içerik ekle.",
+      "emptyFileName": "Lütfen PRD için bir dosya adı gir.",
+      "noProject": "Proje seçilmedi. Lütfen düzenleyiciyi yeniden aç.",
+      "saveFailed": "Kaydetme başarısız: {{status}}",
+      "saveError": "PRD kaydedilirken hata: {{message}}"
+    }
   }
 }

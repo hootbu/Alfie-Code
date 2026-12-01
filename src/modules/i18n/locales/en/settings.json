@@ -105,7 +105,8 @@
         "skills": "Skills"
       },
       "insertTitle": "Insert {{command}} into the chat"
-    }
+    },
+    "toggleDarkMode": "Toggle dark mode"
   },
   "terminalShortcuts": {
     "title": "Terminal Shortcuts",
@@ -308,7 +309,8 @@
       "invalidJson": "Invalid JSON format",
       "jsonHelp": "Paste your MCP server configuration in JSON format. Example formats:",
       "jsonExampleStdio": "• stdio: {\"type\":\"stdio\",\"command\":\"npx\",\"args\":[\"@upstash/context7-mcp\"]}",
-      "jsonExampleHttp": "• http/sse: {\"type\":\"http\",\"url\":\"https://api.example.com/mcp\"}"
+      "jsonExampleHttp": "• http/sse: {\"type\":\"http\",\"url\":\"https://api.example.com/mcp\"}",
+      "notObject": "JSON configuration must be an object"
     },
     "configDetails": "Configuration Details (from {{configFile}})",
     "projectPath": "Path: {{path}}",
@@ -334,7 +336,9 @@
     "addToProvider": "{{action}} to {{provider}}",
     "workingDirectory": "Working Directory",
     "envVarNames": "Environment Variable Names",
-    "bearerTokenEnvVar": "Bearer Token Environment Variable"
+    "bearerTokenEnvVar": "Bearer Token Environment Variable",
+    "submitError": "Error: {{message}}",
+    "providerUnsupportedTransport": "{{provider}} does not support {{transport}} MCP servers"
   },
   "saveStatus": {
     "success": "Settings saved successfully!",
@@ -443,7 +447,9 @@
       "disconnected": "Disconnected",
       "checkingAuth": "Checking authentication status...",
       "loggedInAs": "Logged in as {{email}}",
-      "authenticatedUser": "authenticated user"
+      "authenticatedUser": "authenticated user",
+      "checkFailed": "Failed to check authentication status",
+      "unknownError": "Unknown error"
     },
     "account": {
       "claude": {
@@ -754,7 +760,10 @@
     "disable": "Disable",
     "installAriaLabel": "Plugin git repository URL",
     "tab": "tab",
-    "runningStatus": "running"
+    "runningStatus": "running",
+    "fetchFailed": "Failed to fetch plugins",
+    "fetchFailedWithStatus": "Failed to fetch plugins ({{status}})",
+    "toggleFailedWithStatus": "Toggle failed ({{status}})"
   },
   "skillsPage": {
     "description": "Manage {{provider}} skills from local files, complete folders, and project-aware locations.",
@@ -804,7 +813,8 @@
       "readFailed": "Failed to read skill folder",
       "dropMarkdown": "Drop one or more markdown files or a folder containing SKILL.md.",
       "addFirst": "Add one or more markdown files first.",
-      "importFailed": "Failed to import skills"
+      "importFailed": "Failed to import skills",
+      "loadFailed": "Failed to load skills"
     },
     "scopes": {
       "user": "User",

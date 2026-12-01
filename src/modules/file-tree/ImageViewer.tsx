@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
+import { t as translate } from 'i18next';
+import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/shared/ui';
 import { api } from '@/shared/api';
@@ -12,6 +14,7 @@ type ImageViewerProps = {
 
 /** Rendered by FileTree to preview an image file picked in the tree. */
 export default function ImageViewer({ file, onClose }: ImageViewerProps) {
+  const { t } = useTranslation();
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -42,7 +45,7 @@ export default function ImageViewer({ file, onClose }: ImageViewerProps) {
           return;
         }
         console.error('Error loading image:', loadError);
-        setError('Unable to load image');
+        setError(translate('fileTree.imageLoadFailed', 'Unable to load image'));
       } finally {
         setLoading(false);
       }
@@ -71,7 +74,7 @@ export default function ImageViewer({ file, onClose }: ImageViewerProps) {
         <div className="flex min-h-[400px] items-center justify-center bg-gray-50 p-4 dark:bg-gray-900 max-md:min-h-0 max-md:flex-1 max-md:bg-background max-md:dark:bg-background">
           {loading && (
             <div className="text-center text-gray-500 dark:text-gray-400">
-              <p>Loading image...</p>
+              <p>{t('fileTree.imageLoading', 'Loading image...')}</p>
             </div>
           )}
           {!loading && imageUrl && (
@@ -83,7 +86,7 @@ export default function ImageViewer({ file, onClose }: ImageViewerProps) {
           )}
           {!loading && !imageUrl && (
             <div className="text-center text-gray-500 dark:text-gray-400">
-              <p>{error || 'Unable to load image'}</p>
+              <p>{error || t('fileTree.imageLoadFailed', 'Unable to load image')}</p>
               <p className="mt-2 break-all text-sm">{file.path}</p>
             </div>
           )}

@@ -1,4 +1,10 @@
 {
+  "pinned": {
+    "title": "Sabitlenmiş oturumlar",
+    "pin": "Oturumu sabitle",
+    "unpin": "Sabitlemeyi kaldır",
+    "error": "Oturum sabitlemeleri yüklenemedi veya kaydedilemedi. Lütfen tekrar dene."
+  },
   "projects": {
     "title": "Projeler",
     "newProject": "Yeni Proje",
@@ -20,7 +26,7 @@
     "runClaudeCli": "Başlamak için bir proje dizininde Claude CLI çalıştır"
   },
   "app": {
-    "title": "CloudCLI",
+    "title": "Alfie Code",
     "subtitle": "AI kodlama asistanı arayüzü"
   },
   "sessions": {
@@ -40,7 +46,8 @@
     "deleteSelected_one": "{{count}} oturumu sil",
     "deleteSelected_other": "{{count}} oturumu sil",
     "expandForks": "{{session}} dallarını genişlet",
-    "collapseForks": "{{session}} dallarını daralt"
+    "collapseForks": "{{session}} dallarını daralt",
+    "loadMore": "Daha fazla oturum yükle"
   },
   "tooltips": {
     "viewEnvironments": "Ortamları Görüntüle",
@@ -59,7 +66,8 @@
     "clearSearch": "Aramayı temizle",
     "openCommandPalette": "Komut paletini aç",
     "attentionRequiredIndicator": "Oturum ilgi bekliyor",
-    "backgroundWorkIndicator": "Arka planda çalışan iş var"
+    "backgroundWorkIndicator": "Arka planda çalışan iş var",
+    "processingSessionIndicator": "Oturum işleniyor"
   },
   "navigation": {
     "chat": "Sohbet",
@@ -79,7 +87,9 @@
     "rename": "Yeniden Adlandır",
     "joinCommunity": "Topluluğa Katıl",
     "reportIssue": "Sorun Bildir",
-    "starOnGithub": "GitHub'da Yıldızla"
+    "starOnGithub": "GitHub'da Yıldızla",
+    "star": "Yıldızla",
+    "dismiss": "Kapat"
   },
   "branding": {
     "openSource": "Açık Kaynak"
@@ -146,7 +156,11 @@
     "matches_one": "{{count}} eşleşme",
     "matches_other": "{{count}} eşleşme",
     "projectsScanned_one": "{{count}} proje tarandı",
-    "projectsScanned_other": "{{count}} proje tarandı"
+    "projectsScanned_other": "{{count}} proje tarandı",
+    "runningTooltip": "Çalışan oturumlar",
+    "archiveOnlyTooltip": "Yalnızca arşiv",
+    "archivedPlaceholder": "Arşivlenmiş oturumlarda ara...",
+    "runningPlaceholder": "Çalışan oturumlarda ara..."
   },
   "recent": {
     "title": "Son konuşmalar",
@@ -154,7 +168,8 @@
     "emptyDescription": "En son güncellenen konuşmalarınız burada görünecek.",
     "loadFailed": "Son konuşmalar yüklenemedi",
     "loadMore": "Daha eski konuşmaları yükle",
-    "loadingMore": "Daha fazlası yükleniyor..."
+    "loadingMore": "Daha fazlası yükleniyor...",
+    "loading": "Son sohbetler yükleniyor"
   },
   "deleteConfirmation": {
     "deleteProject": "Projeyi Kaldır",
@@ -179,5 +194,55 @@
     "archiveSessions_other": "{{count}} oturumu arşivle",
     "archiveSessionsNotice_one": "Arşivleme, oturumu etkin listeden çıkarır ancak geçmişini korur.",
     "archiveSessionsNotice_other": "Arşivleme, oturumları etkin listeden çıkarır ancak geçmişlerini korur."
+  },
+  "running": {
+    "emptyTitle": "Çalışan oturum yok",
+    "noMatchingSessions": "Bu aramayla eşleşen çalışan oturum yok.",
+    "emptyDescription": "Bir sağlayıcı çalışırken aktif işler burada görünür.",
+    "title": "Şu an çalışıyor"
+  },
+  "archived": {
+    "loadingTitle": "Arşiv yükleniyor...",
+    "loadingDescription": "Daha sonra geri yükleyebileceğin gizli çalışma alanları ve oturumlar getiriliyor.",
+    "noMatchingSessions": "Eşleşen arşiv öğesi yok",
+    "emptyTitle": "Arşivde öğe yok",
+    "tryDifferentSearch": "Farklı bir arama terimi dene.",
+    "emptyDescription": "Aktif listeden gizlediğin çalışma alanları ve oturumlar burada görünür.",
+    "title": "Arşiv",
+    "restoreHint": "Öğeleri istediğin zaman geri yükle",
+    "restoreProject": "Çalışma alanını geri yükle",
+    "restoreAction": "Geri yükle",
+    "restore": "Oturumu geri yükle",
+    "deletePermanently": "Kalıcı olarak sil"
+  },
+  "sessionOptions": {
+    "title": "Oturum seçenekleri",
+    "ariaLabel": "{{name}} oturum seçenekleri",
+    "providerSession": "{{provider}} oturumu",
+    "sessionName": "Oturum adı",
+    "rename": "Oturumu yeniden adlandır",
+    "tapToRetry": "Tekrar denemek için dokun.",
+    "clickToRetry": "Tekrar denemek için tıkla.",
+    "fork": "Oturumu çatalla",
+    "forkDescription": "Bir kopyadan devam et, bu oturum olduğu gibi kalsın.",
+    "archive": "Oturumu arşivle",
+    "delete": "Oturumu sil"
+  },
+  "taskIndicator": {
+    "ready": "TaskMaster hazır",
+    "readyTitle": "TaskMaster, MCP sunucusuyla tamamen yapılandırıldı",
+    "initialized": "TaskMaster başlatıldı",
+    "initializedTitle": "TaskMaster başlatıldı, MCP sunucusunun kurulması gerekiyor",
+    "mcpReady": "MCP hazır",
+    "mcpReadyTitle": "MCP sunucusu yapılandırıldı, TaskMaster'ın başlatılması gerekiyor",
+    "notConfigured": "TaskMaster yok",
+    "notConfiguredTitle": "TaskMaster yapılandırılmadı"
+  },
+  "sessionId": {
+    "loading": "{{provider}} oturum kimliği yükleniyor…",
+    "copied": "{{provider}} oturum kimliği kopyalandı",
+    "copyFailed": "{{provider}} oturum kimliği kopyalanamadı",
+    "unavailable": "{{provider}} oturum kimliği kullanılamıyor",
+    "copy": "{{provider}} oturum kimliğini kopyala"
   }
 }

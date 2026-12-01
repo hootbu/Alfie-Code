@@ -133,7 +133,7 @@ export function useFileTreeOperations({
 
       if (!response.ok) {
         const data = await response.json();
-        throw new Error(data.error || 'Failed to rename');
+        throw new Error(data.error || t('fileTree.toast.renameFailed', 'Failed to rename'));
       }
 
       showToast(t('fileTree.toast.renamed', 'Renamed successfully'), 'success');
@@ -168,7 +168,7 @@ export function useFileTreeOperations({
 
       if (!response.ok) {
         const data = await response.json();
-        throw new Error(data.error || 'Failed to delete');
+        throw new Error(data.error || t('fileTree.toast.deleteFailed', 'Failed to delete'));
       }
 
       showToast(
@@ -220,7 +220,7 @@ export function useFileTreeOperations({
 
       if (!response.ok) {
         const data = await response.json();
-        throw new Error(data.error || 'Failed to create');
+        throw new Error(data.error || t('fileTree.toast.createFailed', 'Failed to create'));
       }
 
       showToast(
@@ -259,12 +259,12 @@ export function useFileTreeOperations({
     const response = await api.readFileBlob(selectedProject.projectId, item.path);
 
     if (!response.ok) {
-      throw new Error('Failed to download file');
+      throw new Error(t('fileTree.toast.downloadFailed', 'Failed to download file'));
     }
 
     const blob = await response.blob();
     downloadBlob(blob, item.name);
-  }, [selectedProject]);
+  }, [selectedProject, t]);
 
   // Download folder as ZIP
   const downloadFolderAsZip = useCallback(async (folder: FileTreeNode) => {
@@ -279,7 +279,7 @@ export function useFileTreeOperations({
       if (node.type === 'file') {
         const response = await api.readFileBlob(selectedProject.projectId, node.path);
         if (!response.ok) {
-          throw new Error(`Failed to download "${node.name}" for ZIP export`);
+          throw new Error(t('fileTree.toast.zipDownloadFailed', { name: node.name, defaultValue: 'Failed to download "{{name}}" for ZIP export' }));
         }
 
         // Store raw bytes in the archive so binary files stay intact.

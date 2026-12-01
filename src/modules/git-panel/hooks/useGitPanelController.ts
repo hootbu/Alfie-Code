@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { t } from 'i18next';
 
 import { api } from '@/shared/api';
 import type { FileOpenHandler, GitApiErrorResponse, GitCommitSummary, GitDiffMap, GitFileDiffResponse, GitOperationResponse, GitPanelView, GitRemoteStatus, GitStatusResponse, Project } from '@/shared/types';
@@ -231,7 +232,7 @@ export function useGitPanelController({
       }
 
       console.error('Error fetching git status:', error);
-      setGitStatus({ error: 'Git operation failed', details: String(error) });
+      setGitStatus({ error: t('git:errors.operationFailed', 'Git operation failed'), details: String(error) });
       setCurrentBranch('');
     } finally {
       setIsLoading(false);
@@ -355,14 +356,14 @@ export function useGitPanelController({
 
         const data = await readJson<GitOperationResponse>(response);
         if (!data.success) {
-          setOperationError(data.error ?? 'Delete branch failed');
+          setOperationError(data.error ?? t('git:errors.deleteBranchFailed', 'Delete branch failed'));
           return false;
         }
 
         void fetchBranches();
         return true;
       } catch (error) {
-        setOperationError(error instanceof Error ? error.message : 'Delete branch failed');
+        setOperationError(error instanceof Error ? error.message : t('git:errors.deleteBranchFailed', 'Delete branch failed'));
         return false;
       }
     },
@@ -386,9 +387,9 @@ export function useGitPanelController({
         return;
       }
 
-      setOperationError(data.error ?? 'Fetch failed');
+      setOperationError(data.error ?? t('git:errors.fetchFailed', 'Fetch failed'));
     } catch (error) {
-      setOperationError(error instanceof Error ? error.message : 'Fetch failed');
+      setOperationError(error instanceof Error ? error.message : t('git:errors.fetchFailed', 'Fetch failed'));
     } finally {
       setIsFetching(false);
     }
@@ -410,9 +411,9 @@ export function useGitPanelController({
         return;
       }
 
-      setOperationError(data.error ?? 'Pull failed');
+      setOperationError(data.error ?? t('git:errors.pullFailed', 'Pull failed'));
     } catch (error) {
-      setOperationError(error instanceof Error ? error.message : 'Pull failed');
+      setOperationError(error instanceof Error ? error.message : t('git:errors.pullFailed', 'Pull failed'));
     } finally {
       setIsPulling(false);
     }
@@ -434,9 +435,9 @@ export function useGitPanelController({
         return;
       }
 
-      setOperationError(data.error ?? 'Push failed');
+      setOperationError(data.error ?? t('git:errors.pushFailed', 'Push failed'));
     } catch (error) {
-      setOperationError(error instanceof Error ? error.message : 'Push failed');
+      setOperationError(error instanceof Error ? error.message : t('git:errors.pushFailed', 'Push failed'));
     } finally {
       setIsPushing(false);
     }
@@ -523,7 +524,7 @@ export function useGitPanelController({
 
         const data = await readJson<GitOperationResponse>(response);
         if (!data.success) {
-          setOperationError(data.error ?? 'Stage failed');
+          setOperationError(data.error ?? t('git:errors.stageFailed', 'Stage failed'));
           return false;
         }
 
@@ -531,7 +532,7 @@ export function useGitPanelController({
         await fetchGitStatus();
         return true;
       } catch (error) {
-        setOperationError(error instanceof Error ? error.message : 'Stage failed');
+        setOperationError(error instanceof Error ? error.message : t('git:errors.stageFailed', 'Stage failed'));
         return false;
       }
     },
@@ -549,14 +550,14 @@ export function useGitPanelController({
 
         const data = await readJson<GitOperationResponse>(response);
         if (!data.success) {
-          setOperationError(data.error ?? 'Unstage failed');
+          setOperationError(data.error ?? t('git:errors.unstageFailed', 'Unstage failed'));
           return false;
         }
 
         await fetchGitStatus();
         return true;
       } catch (error) {
-        setOperationError(error instanceof Error ? error.message : 'Unstage failed');
+        setOperationError(error instanceof Error ? error.message : t('git:errors.unstageFailed', 'Unstage failed'));
         return false;
       }
     },
@@ -685,7 +686,7 @@ export function useGitPanelController({
         return true;
       }
 
-      throw new Error(data.error || 'Failed to create initial commit');
+      throw new Error(data.error || t('git:errors.initialCommitFailed', 'Failed to create initial commit'));
     } catch (error) {
       console.error('Error creating initial commit:', error);
       throw error;
@@ -709,7 +710,7 @@ export function useGitPanelController({
         return false;
       }
       if (!data.success) {
-        setOperationError(data.error ?? 'Failed to initialize repository');
+        setOperationError(data.error ?? t('git:errors.initRepositoryFailed', 'Failed to initialize repository'));
         return false;
       }
 
@@ -719,7 +720,7 @@ export function useGitPanelController({
       return true;
     } catch (error) {
       if (selectedProjectIdRef.current === projectId) {
-        setOperationError(error instanceof Error ? error.message : 'Failed to initialize repository');
+        setOperationError(error instanceof Error ? error.message : t('git:errors.initRepositoryFailed', 'Failed to initialize repository'));
       }
       return false;
     } finally {

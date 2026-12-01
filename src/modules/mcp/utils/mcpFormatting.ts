@@ -1,3 +1,5 @@
+import { t } from 'i18next';
+
 import { MCP_SUPPORTED_TRANSPORTS, MCP_SUPPORTS_WORKING_DIRECTORY } from '@/shared/constants';
 import type { KeyValueMap, McpFormState, McpProvider, McpScope, McpTransport, UpsertProviderMcpServerPayload } from '@/shared/types';
 
@@ -76,7 +78,7 @@ export const getProjectPath = (project: { fullPath?: string; path?: string }): s
 );
 
 export const getErrorMessage = (error: unknown): string => (
-  error instanceof Error ? error.message : 'Unknown error'
+  error instanceof Error ? error.message : t('settings:mcpServersAddErrors.unknownError', 'Unknown error')
 );
 
 const assertSupportedTransport = (
@@ -90,7 +92,7 @@ const assertSupportedTransport = (
   }
 
   throw new Error(
-    options?.unsupportedTransportMessage?.(transport) ?? `${provider} does not support ${transport} MCP servers`,
+    options?.unsupportedTransportMessage?.(transport) ?? t('settings:mcpForm.providerUnsupportedTransport', { provider, transport, defaultValue: '{{provider}} does not support {{transport}} MCP servers' }),
   );
 };
 
@@ -101,23 +103,23 @@ export const parseJsonMcpPayload = (
 ): UpsertProviderMcpServerPayload => {
   const parsed = JSON.parse(formData.jsonInput) as unknown;
   if (!isRecord(parsed)) {
-    throw new Error('JSON configuration must be an object');
+    throw new Error(t('settings:mcpForm.validation.notObject', 'JSON configuration must be an object'));
   }
 
   const transportInput = readString(parsed.transport) ?? readString(parsed.type);
   const transport = isMcpTransport(transportInput) ? transportInput : undefined;
   if (!transport) {
-    throw new Error('Missing required field: type');
+    throw new Error(t('settings:mcpForm.validation.missingType', 'Missing required field: type'));
   }
 
   assertSupportedTransport(provider, transport, options);
 
   if (transport === 'stdio' && !readString(parsed.command)) {
-    throw new Error('stdio type requires a command field');
+    throw new Error(t('settings:mcpForm.validation.stdioRequiresCommand', 'stdio type requires a command field'));
   }
 
   if ((transport === 'http' || transport === 'sse') && !readString(parsed.url)) {
-    throw new Error(`${transport} type requires a url field`);
+    throw new Error(t('settings:mcpForm.validation.httpRequiresUrl', { type: transport, defaultValue: '{{type}} type requires a url field' }));
   }
 
   return {

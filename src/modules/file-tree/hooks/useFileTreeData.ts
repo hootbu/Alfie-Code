@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { t } from 'i18next';
 
 import { api } from '@/shared/api';
 import type { Project,FileTreeNode } from '@/shared/types';
@@ -10,7 +11,7 @@ type UseFileTreeDataResult = {
   refreshFiles: () => void;
 };
 
-const DEFAULT_LOAD_ERROR = 'Unable to load the file tree for this project.';
+const getDefaultLoadError = () => t('fileTree.treeLoadFailed', 'Unable to load the file tree for this project.');
 
 // The API reports refusals such as FILE_TREE_TOO_LARGE as { error: message }.
 // Surfacing that message tells the user why the tree is missing and what to do
@@ -72,7 +73,7 @@ export function useFileTreeData(selectedProject: Project | null): UseFileTreeDat
           console.error('File fetch failed:', response.status, errorText);
           if (isActive) {
             setFiles([]);
-            setError(readResponseErrorMessage(errorText) ?? DEFAULT_LOAD_ERROR);
+            setError(readResponseErrorMessage(errorText) ?? getDefaultLoadError());
           }
           return;
         }
@@ -89,7 +90,7 @@ export function useFileTreeData(selectedProject: Project | null): UseFileTreeDat
         console.error('Error fetching files:', error);
         if (isActive) {
           setFiles([]);
-          setError(DEFAULT_LOAD_ERROR);
+          setError(getDefaultLoadError());
         }
       } finally {
         if (isActive) {

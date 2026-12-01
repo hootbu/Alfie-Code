@@ -26,7 +26,7 @@
     "runClaudeCli": "Run Claude CLI in a project directory to get started"
   },
   "app": {
-    "title": "CloudCLI",
+    "title": "Alfie Code",
     "subtitle": "AI coding assistant interface"
   },
   "sessions": {
@@ -46,7 +46,8 @@
     "deleteSelected_one": "Delete {{count}} session",
     "deleteSelected_other": "Delete {{count}} sessions",
     "expandForks": "Expand forks of {{session}}",
-    "collapseForks": "Collapse forks of {{session}}"
+    "collapseForks": "Collapse forks of {{session}}",
+    "loadMore": "Load more sessions"
   },
   "tooltips": {
     "viewEnvironments": "View Environments",
@@ -86,7 +87,9 @@
     "rename": "Rename",
     "joinCommunity": "Join Community",
     "reportIssue": "Report Issue",
-    "starOnGithub": "Star on GitHub"
+    "starOnGithub": "Star on GitHub",
+    "star": "Star",
+    "dismiss": "Dismiss"
   },
   "branding": {
     "openSource": "Open Source"
@@ -165,7 +168,8 @@
     "emptyDescription": "Your most recently updated conversations will appear here.",
     "loadFailed": "Could not load recent conversations",
     "loadMore": "Load older conversations",
-    "loadingMore": "Loading more..."
+    "loadingMore": "Loading more...",
+    "loading": "Loading recent conversations"
   },
   "deleteConfirmation": {
     "deleteProject": "Remove Project",
@@ -210,5 +214,35 @@
     "restoreAction": "Restore",
     "restore": "Restore session",
     "deletePermanently": "Delete permanently"
+  },
+  "sessionOptions": {
+    "title": "Session options",
+    "ariaLabel": "Session options for {{name}}",
+    "providerSession": "{{provider}} session",
+    "sessionName": "Session name",
+    "rename": "Rename session",
+    "tapToRetry": "Tap to try again.",
+    "clickToRetry": "Click to try again.",
+    "fork": "Fork session",
+    "forkDescription": "Continue from a copy, leaving this one untouched.",
+    "archive": "Archive session",
+    "delete": "Delete session"
+  },
+  "taskIndicator": {
+    "ready": "TaskMaster Ready",
+    "readyTitle": "TaskMaster fully configured with MCP server",
+    "initialized": "TaskMaster Init",
+    "initializedTitle": "TaskMaster initialized, MCP server needs setup",
+    "mcpReady": "MCP Ready",
+    "mcpReadyTitle": "MCP server configured, TaskMaster needs initialization",
+    "notConfigured": "No TaskMaster",
+    "notConfiguredTitle": "TaskMaster not configured"
+  },
+  "sessionId": {
+    "loading": "Loading {{provider}} session ID…",
+    "copied": "{{provider}} session ID copied",
+    "copyFailed": "Couldn't copy {{provider}} session ID",
+    "unavailable": "{{provider}} session ID unavailable",
+    "copy": "Copy {{provider}} session ID"
   }
 }

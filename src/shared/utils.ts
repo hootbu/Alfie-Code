@@ -1,3 +1,4 @@
+import { t } from 'i18next';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
@@ -226,10 +227,10 @@ const DEFAULT_PAGE_TITLE = 'CloudCLI UI';
 export const getSessionTitle = (session: ProjectSession): string => {
   const title = (session.summary as string) || (session.name as string);
   if (session.__provider === 'cursor') {
-    return title || 'Untitled Session';
+    return title || t('sidebar:projects.untitledSession', 'Untitled Session');
   }
 
-  return title || 'New Session';
+  return title || t('sidebar:projects.newSession', 'New Session');
 };
 
 /**

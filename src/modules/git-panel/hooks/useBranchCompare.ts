@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { t } from 'i18next';
 
 import { api } from '@/shared/api';
 import type { GitBranchDiffFile, GitBranchDiffResponse, GitDiffMap, GitFileDiffResponse, GitStatusResponse } from '@/shared/types';
@@ -228,7 +229,7 @@ export function useBranchCompare({
             requestKey,
             files: [],
             mergeBase: null,
-            error: { code: data.code ?? null, message: data.details || data.error || 'Git operation failed' },
+            error: { code: data.code ?? null, message: data.details || data.error || t('git:errors.operationFailed', 'Git operation failed') },
           });
           setFileDiffState({ requestKey, diffs: {}, errors: {} });
           return;

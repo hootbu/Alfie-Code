@@ -1,5 +1,7 @@
 import { AlertCircle, CheckCircle, Settings, X } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import type { TFunction } from 'i18next';
+import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/shared/utils';
 
@@ -41,15 +43,15 @@ const paddingClassNames: Record<TaskIndicatorSize, string> = {
   lg: 'p-2',
 };
 
-const getIndicatorConfig = (status: TaskIndicatorStatus): IndicatorConfig => {
+const getIndicatorConfig = (status: TaskIndicatorStatus, t: TFunction): IndicatorConfig => {
   // Keep color and label mapping centralized so status display remains consistent in sidebar UIs.
   if (status === 'fully-configured') {
     return {
       icon: CheckCircle,
       colorClassName: 'text-green-500 dark:text-green-400',
       backgroundClassName: 'bg-green-50 dark:bg-green-950',
-      label: 'TaskMaster Ready',
-      title: 'TaskMaster fully configured with MCP server',
+      label: t('taskIndicator.ready', 'TaskMaster Ready'),
+      title: t('taskIndicator.readyTitle', 'TaskMaster fully configured with MCP server'),
     };
   }
 
@@ -58,8 +60,8 @@ const getIndicatorConfig = (status: TaskIndicatorStatus): IndicatorConfig => {
       icon: Settings,
       colorClassName: 'text-blue-500 dark:text-blue-400',
       backgroundClassName: 'bg-blue-50 dark:bg-blue-950',
-      label: 'TaskMaster Init',
-      title: 'TaskMaster initialized, MCP server needs setup',
+      label: t('taskIndicator.initialized', 'TaskMaster Init'),
+      title: t('taskIndicator.initializedTitle', 'TaskMaster initialized, MCP server needs setup'),
     };
   }
 
@@ -68,8 +70,8 @@ const getIndicatorConfig = (status: TaskIndicatorStatus): IndicatorConfig => {
       icon: AlertCircle,
       colorClassName: 'text-amber-500 dark:text-amber-400',
       backgroundClassName: 'bg-amber-50 dark:bg-amber-950',
-      label: 'MCP Ready',
-      title: 'MCP server configured, TaskMaster needs initialization',
+      label: t('taskIndicator.mcpReady', 'MCP Ready'),
+      title: t('taskIndicator.mcpReadyTitle', 'MCP server configured, TaskMaster needs initialization'),
     };
   }
 
@@ -77,8 +79,8 @@ const getIndicatorConfig = (status: TaskIndicatorStatus): IndicatorConfig => {
     icon: X,
     colorClassName: 'text-gray-400 dark:text-gray-500',
     backgroundClassName: 'bg-gray-50 dark:bg-gray-900',
-    label: 'No TaskMaster',
-    title: 'TaskMaster not configured',
+    label: t('taskIndicator.notConfigured', 'No TaskMaster'),
+    title: t('taskIndicator.notConfiguredTitle', 'TaskMaster not configured'),
   };
 };
 
@@ -89,7 +91,8 @@ export default function TaskIndicator({
   className = '',
   showLabel = false,
 }: TaskIndicatorProps) {
-  const indicatorConfig = getIndicatorConfig(status);
+  const { t } = useTranslation('sidebar');
+  const indicatorConfig = getIndicatorConfig(status, t);
   const Icon = indicatorConfig.icon;
 
   if (showLabel) {

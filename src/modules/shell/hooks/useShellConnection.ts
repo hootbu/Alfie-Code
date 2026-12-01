@@ -1,3 +1,4 @@
+import { t } from 'i18next';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { MutableRefObject } from 'react';
 import type { FitAddon } from '@xterm/addon-fit';
@@ -116,7 +117,7 @@ export function useShellConnection({
         // the very message being surfaced here.
         const detail = typeof message.message === 'string' && message.message
           ? message.message
-          : 'Shell error';
+          : t('chat:shell.error', 'Shell error');
         terminalRef.current?.write(`\r\n\x1b[31m${detail}\x1b[0m\r\n`);
         return;
       }

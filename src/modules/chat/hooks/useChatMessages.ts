@@ -4,6 +4,7 @@
  */
 
 import type { ChatMessage, LiveTaskStatus, NormalizedMessage, SubagentActivity } from '@/shared/types';
+import { i18n } from '@/modules/i18n';
 import { formatUsageLimitText } from '@/modules/chat/utils/chatFormatting';
 
 function formatToolResultContent(content: unknown): string {
@@ -67,7 +68,7 @@ function parseTaskNotification(content: string): ParsedTaskNotification | null {
 
   return {
     status: statusMatch?.[1]?.trim() || 'completed',
-    summary: summaryMatch?.[1]?.trim() || 'Background task finished',
+    summary: summaryMatch?.[1]?.trim() || i18n.t('chat:claudeStatus.backgroundTask.finished'),
     result,
   };
 }
@@ -512,7 +513,7 @@ export function normalizedToChatMessages(messages: NormalizedMessage[]): ChatMes
       case 'error':
         converted.push({
           type: 'error',
-          content: msg.content || 'Unknown error',
+          content: msg.content || i18n.t('chat:composerHooks.unknownError'),
           timestamp: msg.timestamp,
           ...sharedMetadata,
         });
@@ -521,7 +522,7 @@ export function normalizedToChatMessages(messages: NormalizedMessage[]): ChatMes
       case 'task_notification':
         converted.push({
           type: 'assistant',
-          content: msg.summary || 'Background task update',
+          content: msg.summary || i18n.t('chat:claudeStatus.backgroundTask.update'),
           timestamp: msg.timestamp,
           isTaskNotification: true,
           taskNotificationStatus: msg.status || 'completed',

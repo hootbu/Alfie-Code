@@ -9,7 +9,9 @@
     "copied": "Mesaj kopyalandı",
     "selectFormat": "Kopyalama biçimini seç",
     "copyAsMarkdown": "Markdown olarak kopyala",
-    "copyAsText": "Metin olarak kopyala"
+    "copyAsText": "Metin olarak kopyala",
+    "markdownShort": "MD",
+    "textShort": "TXT"
   },
   "messageTypes": {
     "user": "S",
@@ -131,7 +133,11 @@
   },
   "plan": {
     "viewPlan": "📋 Uygulama planını göster",
-    "title": "Uygulama Planı"
+    "title": "Uygulama Planı",
+    "toggle": "Planı aç/kapat",
+    "generating": "Plan oluşturuluyor...",
+    "revise": "Revize et",
+    "build": "Uygula"
   },
   "usageLimit": {
     "resetAt": "Claude kullanım limitin doldu. Limitin **{{time}} {{timezone}}** — {{date}} tarihinde sıfırlanacak"
@@ -160,13 +166,26 @@
     "transcribing": "Yazıya dökülüyor…",
     "speak": "Sesli oku",
     "stopSpeaking": "Durdur",
-    "loading": "Yükleniyor…"
+    "loading": "Yükleniyor…",
+    "recordingTooShort": "Kayıt çok kısa",
+    "noSpeech": "Konuşma algılanmadı",
+    "transcriptionFailed": "Yazıya dökme başarısız: {{message}}",
+    "micError": "Mikrofon hatası: {{message}}",
+    "micDenied": "Mikrofon erişimi reddedildi.",
+    "noMic": "Mikrofon bulunamadı."
   },
   "input": {
     "placeholder": "Komutlar için /, dosyalar için @ yaz ya da {{provider}}'a her şeyi sor...",
     "placeholderDefault": "Mesajını yaz...",
     "disabled": "Girdi devre dışı",
     "attachFiles": "Dosya ekle",
+    "attachmentRejected": {
+      "title_one": "{{count}} dosya eklenemedi",
+      "title_other": "{{count}} dosya eklenemedi",
+      "tooLarge": "{{maxSize}} MB sınırından büyük",
+      "tooMany": "{{maxCount}} dosya sınırını aşıyor",
+      "dismiss": "Kapat"
+    },
     "attachImages": "Resim ekle",
     "send": "Gönder",
     "stop": "Durdur",
@@ -197,7 +216,8 @@
       "attachments_other": "{{count}} dosya eklendi"
     },
     "moreOptions": "Diğer seçenekler",
-    "placeholderShort": "Mesaj yaz"
+    "placeholderShort": "Mesaj yaz",
+    "dropFilesHere": "Dosyaları buraya bırak"
   },
   "composer": {
     "reasoning": "Düşünme",
@@ -212,6 +232,15 @@
       "title": "Önceki bir mesaj değiştiriliyor",
       "filesNotReverted": "zaten değiştirilen dosyalar geri alınmaz",
       "cancel": "İptal"
+    },
+    "commands": {
+      "help": "Claude Code yardım belgelerini göster",
+      "models": "Geçerli sağlayıcının modellerini görüntüle",
+      "clear": "Bu oturumun bağlamını temizle, geçmişi koru",
+      "cost": "Token kullanım bilgisini göster",
+      "memory": "CLAUDE.md bellek dosyasını düzenlemek için aç",
+      "config": "Ayarları ve yapılandırmayı aç",
+      "status": "Sistem durumu ve sürüm bilgisini göster"
     }
   },
   "providerSelection": {
@@ -240,7 +269,8 @@
     "manageModels": "Modelleri yönet",
     "noModelsFound": "Model bulunamadı.",
     "loadingModels": "Modeller yükleniyor…",
-    "clickToChange": "Modeli değiştirmek için tıklayın"
+    "clickToChange": "Modeli değiştirmek için tıklayın",
+    "modelSelector": "Model Seçici"
   },
   "session": {
     "continue": {
@@ -322,7 +352,8 @@
     "resumeSession": "Oturuma devam et: {{displayName}}...",
     "runCommand": "{{projectName}} içinde {{command}} çalıştır",
     "startCli": "{{projectName}} içinde Claude CLI başlatılıyor",
-    "defaultCommand": "komut"
+    "defaultCommand": "komut",
+    "error": "Kabuk hatası"
   },
   "claudeStatus": {
     "actions": {
@@ -357,7 +388,9 @@
         "queue": "Sıraya al",
         "sendAnyway": "Yine de gönder",
         "sideQuestion": "Ara soru"
-      }
+      },
+      "finished": "Arka plan görevi bitti",
+      "update": "Arka plan görevi güncellemesi"
     },
     "controls": {
       "stopGeneration": "Üretmeyi Durdur",
@@ -463,6 +496,12 @@
     "tokensUsed_one": "{{count}} token kullanıldı",
     "tokensUsed_other": "{{count}} token kullanıldı",
     "compacted": "Özetlendi",
+    "contextCleared": "Bağlam temizlendi",
+    "clearContext": "Bağlamı temizle",
+    "clearContextConfirm": "Bu oturumun bağlamı temizlensin mi? Sohbet burada kalır, ancak sonraki mesaj sıfırdan başlar.",
+    "clearContextEmpty": "Bağlam zaten temiz.",
+    "clearContextFailed": "Bağlam temizlenemedi: {{message}}",
+    "clearContextUnsupported": "Bu sağlayıcıda bağlam temizleme kullanılamıyor.",
     "compactionSummary": "tam özet",
     "expandImage": "{{name}} görselini büyüt",
     "tokensLabel_one": "token",
@@ -477,7 +516,36 @@
     "customModelsOnly": "Yalnızca kendi modellerimi kullan",
     "customModelsOnlyHint": "Yerleşik {{provider}} modellerini tüm model seçicilerde gizler ve ilk modelinizi varsayılan yapar. Bir model ekleyene kadar yerleşik modeller listede kalır.",
     "builtInModelsHidden": "“Yalnızca kendi modellerimi kullan” açıkken model seçicilerde gizlenir.",
-    "customModelsOnlyFailed": "Bu ayar değiştirilemedi."
+    "customModelsOnlyFailed": "Bu ayar değiştirilemedi.",
+    "customBadge": "Özel",
+    "idNoSpaces": "Model kimlikleri boşluk içeremez.",
+    "updated": "{{model}} güncellendi.",
+    "added": "{{model}} eklendi.",
+    "deleted": "{{model}} silindi.",
+    "title": "Model kitaplığı",
+    "subtitle": "Sağlayıcının desteklediği model kimliklerini ekle. Yerleşik modeller kilitli kalır.",
+    "backToModels": "Modellere dön",
+    "editCustom": "Özel modeli düzenle",
+    "addCustom": "Özel model ekle",
+    "idSentAsWritten": "Kimlik {{provider}} sağlayıcısına yazıldığı gibi gönderilir.",
+    "modelName": "Model adı",
+    "modelNamePlaceholder": "ör. GPT-5.5 Pro",
+    "modelId": "Model kimliği",
+    "modelIdPlaceholder": "ör. gpt-5.5-pro",
+    "idHint": "Sağlayıcı CLI'ının kabul ettiği kimliği aynen kullan. Kimlikler boşluk içeremez.",
+    "saving": "Kaydediliyor…",
+    "saveChanges": "Değişiklikleri kaydet",
+    "yourModels": "Modellerin",
+    "yourModelsHint": "Düzenlenebilir, auth.db içinde saklanır",
+    "noCustomModels": "Henüz özel model yok",
+    "noCustomModelsHint": "Formla bir tane ekle, tüm model seçicilerde görünür.",
+    "editModel": "{{model}} düzenle",
+    "deleteModel": "{{model}} sil",
+    "deleteConfirm": "Bu model tüm seçicilerden silinsin mi?",
+    "cancel": "İptal",
+    "delete": "Sil",
+    "builtInModels": "Yerleşik modeller",
+    "builtInModelsHint": "CloudCLI tarafından yönetilir, salt okunur"
   },
   "permissionBanner": {
     "title": "İzin gerekiyor",
@@ -488,5 +556,220 @@
     "allowRemember": "İzin ver ve hatırla",
     "allowSaved": "İzin ver (kayıtlı)",
     "allowOnce": "Bir kez izin ver"
+  },
+  "commandResult": {
+    "noCommandsMatch": "Bu filtreyle eşleşen komut yok.",
+    "syntax": "Söz dizimi",
+    "passesAllArgs": "tüm argümanları iletir.",
+    "positionalArgs": "konumsal argümanları iletir.",
+    "includesFile": "dosya içeriğini ekler.",
+    "quickTip": "Hızlı ipucu",
+    "tipBefore": "Komut paletini açmak için mesaj kutusuna",
+    "tipAfter": "yaz, ardından oklarla seçip Enter ile komutu çalıştır.",
+    "sessionNowUses": "Bu oturum artık {{model}} kullanıyor.",
+    "defaultModelSet": "Varsayılan {{provider}} modeli {{model}} olarak ayarlandı.",
+    "unknown": "Bilinmiyor",
+    "activeModel": "Aktif model · {{provider}}",
+    "nextModel": "→ sıradaki: {{model}}",
+    "searchModels": "{{provider}} modellerinde ara...",
+    "selectModel": "{{model}} modelini seç",
+    "currentSelection": "Geçerli seçim",
+    "sessionModel": "Oturum modeli",
+    "noModelsMatch": "Bu aramayla eşleşen model yok.",
+    "totalTokens": "Kullanılan toplam token",
+    "inputTokens": "Giriş token'ları",
+    "outputTokens": "Çıkış token'ları",
+    "breakdown": "Dağılım",
+    "unavailable": "Mevcut değil",
+    "contextWindow": "Bağlam penceresi",
+    "provider": "Sağlayıcı",
+    "package": "Paket",
+    "version": "Sürüm",
+    "uptime": "Çalışma süresi",
+    "platform": "Platform",
+    "memory": "Bellek",
+    "runtimeOnline": "Çalışma ortamı çevrimiçi",
+    "processResponding": "#{{pid}} işlemi yanıt veriyor.",
+    "processStatusResponding": "İşlem yanıt veriyor.",
+    "healthy": "Sağlıklı"
+  },
+  "commandMenu": {
+    "namespaces": {
+      "frequent": "Sık kullanılanlar",
+      "builtin": "Yerleşik komutlar",
+      "skill": "Yetenekler",
+      "project": "Proje komutları",
+      "user": "Kullanıcı komutları",
+      "other": "Diğer komutlar"
+    },
+    "noCommands": "Kullanılabilir komut yok"
+  },
+  "composerAttachment": {
+    "remove": "{{name}} kaldır"
+  },
+  "modelGroupList": {
+    "hiddenCount_one": "{{count}} gizli, göstermek için tıkla",
+    "hiddenCount_other": "{{count}} gizli, göstermek için tıkla"
+  },
+  "composerHooks": {
+    "warning": "Uyarı: {{message}}",
+    "path": "Yol",
+    "bashConfirm": "Bu komut çalıştırılacak bash komutları içeriyor. Devam etmek istiyor musun?",
+    "commandCancelled": "Komut çalıştırma iptal edildi",
+    "executeFailed": "Komut çalıştırılamadı ({{status}})",
+    "unknownError": "Bilinmeyen hata",
+    "executeError": "Komut çalıştırılırken hata: {{message}}",
+    "unknownFile": "Bilinmeyen dosya",
+    "queueFailed": "Mesaj sıraya alınamadı: {{message}}",
+    "uploadFailed": "Dosyalar yüklenemedi: {{message}}",
+    "sessionStartFailed": "Yeni oturum başlatılamadı: {{message}}",
+    "sessionStartNoId": "Yeni oturum başlatılamadı: oturum kimliği dönmedi.",
+    "requestFailed": "İstek başarısız"
+  },
+  "toolUi": {
+    "rawParams": "ham parametreler",
+    "plan": "Plan",
+    "details": "Ayrıntılar",
+    "success": "Başarılı",
+    "taskProgress": "{{completed}}/{{total}} tamamlandı",
+    "taskStatus": {
+      "pending": "bekliyor",
+      "in_progress": "sürüyor",
+      "completed": "tamamlandı"
+    },
+    "todoListCount_one": "Yapılacaklar Listesi ({{count}} öğe)",
+    "todoListCount_other": "Yapılacaklar Listesi ({{count}} öğe)",
+    "diffStats": "{{added}} satır eklendi, {{removed}} silindi",
+    "status": {
+      "running": "Çalışıyor",
+      "completed": "Tamamlandı",
+      "error": "Hata",
+      "denied": "Reddedildi"
+    },
+    "parameters": "Parametreler",
+    "checklist": "Kontrol listesi",
+    "question": "Soru",
+    "labels": {
+      "search": "Ara",
+      "fetch": "Getir",
+      "task": "Görev",
+      "tasks": "Görevler"
+    },
+    "searchResults": "Arama sonuçları",
+    "fetchedPage": "Getirilen sayfa",
+    "file": "dosya",
+    "badges": {
+      "edit": "Düzenleme",
+      "new": "Yeni",
+      "patch": "Yama"
+    },
+    "foundFiles_one": "{{count}} dosya bulundu",
+    "foundFiles_other": "{{count}} dosya bulundu",
+    "inPath": "{{path}} içinde",
+    "updatingChecklist": "Kontrol listesi güncelleniyor",
+    "checklistDone": "Bitti — {{done}}/{{total}}",
+    "checklistProgress": "{{done}}/{{total}} bitti",
+    "readingList": "liste okunuyor",
+    "creatingTask": "Görev oluşturuluyor",
+    "updating": "güncelleniyor",
+    "listingTasks": "görevler listeleniyor",
+    "taskList": "Görev listesi",
+    "fetching": "getiriliyor",
+    "taskDetails": "Görev ayrıntıları",
+    "subagent": "Alt ajan",
+    "agent": "Ajan",
+    "runningTask": "Görev çalışıyor",
+    "subagentTitle": "Alt ajan / {{type}}: {{description}}",
+    "model": "Model",
+    "prompt": "İstem",
+    "resumingFrom": "Devam edilen yer",
+    "subagentResult": "Alt ajan sonucu",
+    "noResponseText": "Yanıt metni yok",
+    "noResponse": "Yanıt yok",
+    "questionsAnswered_one": "{{count}} soru — {{answered}} yanıtlandı",
+    "questionsAnswered_other": "{{count}} soru — {{answered}} yanıtlandı",
+    "questionsCount_one": "{{count}} soru",
+    "questionsCount_other": "{{count}} soru",
+    "implementationPlan": "Uygulama planı",
+    "sandboxScript": "Sandbox betiği",
+    "output": "Çıktı"
+  },
+  "askUserQuestion": {
+    "custom": "(özel)",
+    "skipped": "Atlandı",
+    "noAnswer": "Yanıt verilmedi",
+    "selectAll": "Uygun olanların hepsini seç",
+    "other": "Diğer...",
+    "back": "Geri",
+    "submit": "Gönder",
+    "next": "İleri"
+  },
+  "subagent": {
+    "agent": "Ajan",
+    "running": "çalışıyor",
+    "failed": "başarısız",
+    "noResultHint": "Çalışma, bu ajan sonuç bildirmeden sona erdi",
+    "noResult": "sonuç yok",
+    "toolCount_one": "{{count}} araç",
+    "toolCount_other": "{{count}} araç",
+    "done": "bitti",
+    "task": "Görev",
+    "result": "Sonuç",
+    "showMoreSteps_one": "{{count}} adım daha göster",
+    "showMoreSteps_other": "{{count}} adım daha göster",
+    "stepsNotIncluded_one": "Önceki {{count}} adım dahil edilmedi",
+    "stepsNotIncluded_other": "Önceki {{count}} adım dahil edilmedi"
+  },
+  "transcriptUi": {
+    "attachedFile": "Ekli dosya",
+    "downloadFile": "{{name}} dosyasını indir",
+    "fileAttachment": "Dosya eki",
+    "attachedImage": "Ekli görsel",
+    "usedMemories_one": "{{count}} bellek kaydı kullanıldı",
+    "usedMemories_other": "{{count}} bellek kaydı kullanıldı",
+    "thoughtFewSeconds": "Birkaç saniye düşündü",
+    "thoughtForSeconds_one": "{{count}} saniye düşündü",
+    "thoughtForSeconds_other": "{{count}} saniye düşündü"
+  },
+  "exportHtml": {
+    "meta_one": "{{count}} mesaj · {{exportedAt}} tarihinde dışa aktarıldı",
+    "meta_other": "{{count}} mesaj · {{exportedAt}} tarihinde dışa aktarıldı",
+    "toggleTheme": "Temayı değiştir",
+    "assistant": "Asistan",
+    "you": "Sen",
+    "imageAttachments_one": "{{count}} görsel eki",
+    "imageAttachments_other": "{{count}} görsel eki",
+    "attached": "Ekler: {{files}}",
+    "error": "Hata",
+    "thinking": "düşünme",
+    "reasoning": "Akıl yürütme",
+    "failed": "Başarısız",
+    "result": "Sonuç"
+  },
+  "share": {
+    "title": "Paylaş",
+    "close": "Kapat",
+    "cancel": "Vazgeç",
+    "selectAll": "Tümünü seç",
+    "selectedCount_one": "{{count}} mesaj seçildi",
+    "selectedCount_other": "{{count}} mesaj seçildi",
+    "shareAsImage": "Görsel olarak paylaş",
+    "styleChat": "Sohbet",
+    "styleQuote": "Alıntı",
+    "background": "Arka plan",
+    "backgrounds": {
+      "clay": "Kil",
+      "night": "Gece",
+      "sand": "Kum"
+    },
+    "save": "Kaydet",
+    "share": "Paylaş",
+    "saved": "Belgeler/Claude klasörüne kaydedildi",
+    "failed": "Görsel oluşturulamadı",
+    "selectMessages": "Mesajları paylaş"
+  },
+  "context": {
+    "ringLabel": "Bağlam %{{percent}} dolu",
+    "nearlyFull": "Bağlam %{{percent}} dolu. /compact ile özetle ya da yeni sohbet aç."
   }
 }

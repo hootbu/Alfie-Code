@@ -179,6 +179,16 @@ const getSavedLanguage = (): string => {
   if (saved && languages.some(lang => lang.value === saved)) {
     return saved;
   }
+  const deviceLanguages = typeof navigator === 'undefined' ? [] : navigator.languages ?? [navigator.language];
+  for (const tag of deviceLanguages) {
+    const lower = tag.toLowerCase();
+    const match =
+      languages.find(lang => lang.value.toLowerCase() === lower) ??
+      languages.find(lang => lang.value.toLowerCase() === lower.split('-')[0]);
+    if (match) {
+      return match.value;
+    }
+  }
   return 'en';
 };
 

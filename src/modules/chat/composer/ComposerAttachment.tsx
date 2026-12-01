@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { FileIcon, XIcon } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { ImageLightbox } from '@/modules/chat/transcript/ChatMessageImages';
 
@@ -19,6 +20,7 @@ const formatFileSize = (size: number) => {
  * thumbnail or file chip and remove control.
  */
 const ComposerAttachment = ({ file, onRemove }: ComposerAttachmentProps) => {
+  const { t } = useTranslation('chat');
   const [preview, setPreview] = useState<string | undefined>(undefined);
   const [expanded, setExpanded] = useState(false);
   const isImage = file.type.startsWith('image/');
@@ -39,7 +41,7 @@ const ComposerAttachment = ({ file, onRemove }: ComposerAttachmentProps) => {
         <button
           type="button"
           onClick={() => preview && setExpanded(true)}
-          aria-label={`Expand ${file.name}`}
+          aria-label={t('misc.expandImage', { name: file.name })}
           className="block overflow-hidden rounded-xl border border-border/50 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/60"
         >
           {preview
@@ -61,7 +63,7 @@ const ComposerAttachment = ({ file, onRemove }: ComposerAttachmentProps) => {
         type="button"
         onClick={onRemove}
         className="absolute -right-1.5 -top-1.5 rounded-full border border-border/40 bg-background/90 p-1 text-foreground shadow-sm backdrop-blur transition-opacity hover:bg-background focus:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
-        aria-label={`Remove ${file.name}`}
+        aria-label={t('composerAttachment.remove', { name: file.name })}
       >
         <XIcon className="h-3 w-3" aria-hidden />
       </button>

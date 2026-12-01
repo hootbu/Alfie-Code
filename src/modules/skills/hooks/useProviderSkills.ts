@@ -1,3 +1,4 @@
+import { t } from 'i18next';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { api } from '@/shared/api';
@@ -275,7 +276,7 @@ export function useProviderSkills({ selectedProvider, currentProjects }: UseProv
       nextSkills = mergeSkills(nextSkills, globalSkills);
       setSkills(nextSkills);
     } catch (error) {
-      firstError = error instanceof Error ? error.message : 'Failed to load skills';
+      firstError = error instanceof Error ? error.message : t('settings:skillsPage.errors.loadFailed', 'Failed to load skills');
     }
 
     if (activeLoadIdRef.current !== loadId) {
@@ -304,7 +305,7 @@ export function useProviderSkills({ selectedProvider, currentProjects }: UseProv
         nextSkills = mergeSkills(nextSkills, projectSkills);
         setSkills(nextSkills);
       } catch (error) {
-        firstError = firstError || (error instanceof Error ? error.message : 'Failed to load skills');
+        firstError = firstError || (error instanceof Error ? error.message : t('settings:skillsPage.errors.loadFailed', 'Failed to load skills'));
       }
     }));
 

@@ -181,6 +181,7 @@ export default function CodeEditor({
           showDiff: t('toolbar.showDiff'),
           collapse: t('toolbar.collapse'),
           expand: t('toolbar.expand'),
+          popOut: t('toolbar.popOut', 'Open in modal'),
         },
       })
     ),
@@ -280,6 +281,8 @@ export default function CodeEditor({
           downloading: t('binaryFile.downloading', 'Downloading…'),
           downloadFailed: t('binaryFile.downloadFailed', 'Could not download the file. Please try again.'),
           close: t('actions.close', 'Close'),
+          fullscreen: t('actions.fullscreen', 'Fullscreen'),
+          exitFullscreen: t('actions.exitFullscreen', 'Exit fullscreen'),
         }}
       />
     );

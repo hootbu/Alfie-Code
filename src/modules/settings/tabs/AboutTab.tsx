@@ -117,7 +117,7 @@ export default function AboutTab() {
           className={linkClass}
         >
           <ExternalLink className="h-3.5 w-3.5" />
-          Docs
+          {t('about.docs')}
         </a>
         <a
           href={CLOUDCLI_URL}

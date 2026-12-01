@@ -128,7 +128,8 @@
     "done": "Done",
     "blocked": "Blocked",
     "deferred": "Deferred",
-    "cancelled": "Cancelled"
+    "cancelled": "Cancelled",
+    "review": "Review"
   },
   "priorities": {
     "high": "High",
@@ -153,6 +154,94 @@
     "viewTaskDetails": "View task details",
     "viewAllTasks": "View all tasks",
     "allComplete": "All tasks complete",
-    "noPending": "No pending tasks"
+    "noPending": "No pending tasks",
+    "task": "Task {{id}}",
+    "review": "Review"
+  },
+  "taskCard": {
+    "priorityHigh": "High priority",
+    "priorityMedium": "Medium priority",
+    "priorityLow": "Low priority",
+    "noPriority": "No priority set",
+    "taskId": "Task ID: {{id}}",
+    "task": "Task {{id}}",
+    "dependsOn": "Depends on: {{list}}",
+    "status": "Status: {{status}}",
+    "progress": "Progress:",
+    "subtasksCompleted": "{{completed}} of {{total}} subtasks completed"
+  },
+  "createTaskModal": {
+    "title": "Create AI-Generated Task",
+    "tipTitle": "Pro tip: ask Claude Code directly",
+    "tipDescription": "Ask for a task in chat with context and requirements. TaskMaster can generate implementation-ready tasks.",
+    "example": "Example:",
+    "exampleText": "Please add a task for profile image uploads and include best-practice research."
+  },
+  "taskDetailUi": {
+    "failedToUpdate": "Failed to update task",
+    "failedToUpdateStatus": "Failed to update task status",
+    "copyTaskId": "Copy task ID",
+    "cancelEditing": "Cancel editing",
+    "editTask": "Edit task",
+    "status": "Status",
+    "priority": "Priority",
+    "notSet": "Not set",
+    "dependencies": "Dependencies",
+    "noDependencies": "No dependencies",
+    "description": "Description",
+    "noDescription": "No description provided",
+    "implementationDetails": "Implementation Details",
+    "testStrategy": "Test Strategy"
+  },
+  "prdEditor": {
+    "lines": "Lines: {{count}}",
+    "characters": "Characters: {{count}}",
+    "words": "Words: {{count}}",
+    "format": "Format: Markdown",
+    "shortcutHint": "Press Ctrl+S to save and Esc to close",
+    "fileNamePlaceholder": "Enter PRD filename",
+    "save": "Save PRD",
+    "saved": "Saved!",
+    "saving": "Saving...",
+    "moreOptions": "More options",
+    "switchToEdit": "Switch to edit mode",
+    "previewMarkdown": "Preview markdown",
+    "disableWordWrap": "Disable word wrap",
+    "enableWordWrap": "Enable word wrap",
+    "toggleTheme": "Toggle theme",
+    "download": "Download PRD",
+    "generateTasks": "Generate Tasks",
+    "generateTasksTitle": "Generate tasks from PRD content",
+    "focusFileName": "Focus filename input",
+    "newBadge": "New",
+    "subtitle": "Product Requirements Document",
+    "wrapBadge": "WRAP",
+    "exitFullscreen": "Exit fullscreen",
+    "fullscreen": "Fullscreen",
+    "loading": "Loading PRD...",
+    "generateModal": {
+      "title": "Generate Tasks from PRD",
+      "askTitle": "Ask Claude Code directly",
+      "askDescription": "Save this PRD, then ask Claude Code in chat to parse the file and create your initial tasks.",
+      "examplePrompt": "Example prompt",
+      "exampleText": "I have a PRD at .taskmaster/docs/{{fileName}}. Parse it and create the initial tasks."
+    },
+    "viewDocs": "View TaskMaster documentation",
+    "gotIt": "Got it",
+    "overwrite": {
+      "title": "File Already Exists",
+      "message": "A PRD named \"{{fileName}}\" already exists. Do you want to overwrite it?",
+      "confirm": "Overwrite"
+    },
+    "addContentBeforeGenerate": "Please add content to the PRD before generating tasks.",
+    "errors": {
+      "unknown": "Unknown error",
+      "loadContent": "Unable to load file content: {{message}}",
+      "emptyContent": "Please add content before saving.",
+      "emptyFileName": "Please provide a filename for the PRD.",
+      "noProject": "No project selected. Please reopen the editor.",
+      "saveFailed": "Save failed: {{status}}",
+      "saveError": "Error saving PRD: {{message}}"
+    }
   }
 }

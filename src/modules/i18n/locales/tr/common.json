@@ -23,8 +23,9 @@
     "files": "Dosyalar",
     "git": "Kaynak Kontrolü",
     "tasks": "Görevler",
-    "browser": "Browser",
-    "computer": "Bilgisayar"
+    "browser": "Tarayıcı",
+    "computer": "Bilgisayar",
+    "views": "Çalışma alanı görünümleri"
   },
   "status": {
     "loading": "Yükleniyor...",
@@ -35,7 +36,8 @@
     "completed": "Tamamlandı",
     "inProgress": "Sürüyor",
     "reconnecting": "Yeniden bağlanıyor...",
-    "chatConnectionLost": "Sohbet bağlantısı koptu. Yeniden bağlanıyor..."
+    "chatConnectionLost": "Sohbet bağlantısı koptu. Yeniden bağlanıyor...",
+    "macConnectionLost": "Mac bağlantısı koptu, yeniden bağlanılıyor…"
   },
   "messages": {
     "savedSuccessfully": "Başarıyla kaydedildi",
@@ -47,7 +49,8 @@
     "notFound": "Bulunamadı",
     "invalidInput": "Geçersiz girdi",
     "requiredField": "Bu alan zorunlu",
-    "unknownError": "Bilinmeyen bir hata oluştu"
+    "unknownError": "Bilinmeyen bir hata oluştu",
+    "requestFailed": "İstek başarısız ({{status}})"
   },
   "navigation": {
     "settings": "Ayarlar",
@@ -55,7 +58,9 @@
     "back": "Geri",
     "next": "İleri",
     "previous": "Önceki",
-    "logout": "Çıkış Yap"
+    "logout": "Çıkış Yap",
+    "scrollTabsLeft": "Sekmeleri sola kaydır",
+    "scrollTabsRight": "Sekmeleri sağa kaydır"
   },
   "common": {
     "language": "Dil",
@@ -70,7 +75,10 @@
     "version": "Sürüm",
     "select": "Seç",
     "selectAll": "Tümünü Seç",
-    "deselectAll": "Tümünün Seçimini Kaldır"
+    "deselectAll": "Tümünün Seçimini Kaldır",
+    "cancel": "İptal",
+    "done": "Bitti",
+    "failed": "Başarısız"
   },
   "time": {
     "justNow": "Az önce",
@@ -88,7 +96,7 @@
     "openInEditor": "Editörde Aç"
   },
   "mainContent": {
-    "loading": "CloudCLI Yükleniyor",
+    "loading": "Alfie Code Yükleniyor",
     "settingUpWorkspace": "Çalışma alanın hazırlanıyor...",
     "chooseProject": "Projeni Seç",
     "selectProjectDescription": "Claude ile kodlamaya başlamak için kenar çubuğundan bir proje seç. Her proje kendi sohbet oturumlarını ve dosya geçmişini içerir.",
@@ -137,6 +145,59 @@
       "refresh": "Yenile",
       "menuLabel": "Dosya bağlam menüsü",
       "loading": "Yükleniyor..."
+    },
+    "uploadToFolder": "\"{{folder}}\" klasörüne dosya yükle",
+    "dropToUploadTo": "\"{{folder}}\" klasörüne yüklemek için dosyaları bırak",
+    "dropToUpload": "Yüklemek için dosyaları bırak",
+    "delete": {
+      "title": "{{type}} sil",
+      "folderWarning": "Bu klasör ve tüm içeriği kalıcı olarak silinecek.",
+      "fileWarning": "Bu dosya kalıcı olarak silinecek.",
+      "confirm": "Sil",
+      "folder": "Klasör",
+      "file": "Dosya"
+    },
+    "uploadingFiles": "Dosyalar yükleniyor",
+    "uploadComplete": "Yükleme tamamlandı",
+    "uploadFailed": "Yükleme başarısız",
+    "uploadedCount": "{{total}} {{label}} içinden {{uploaded}} yüklendi",
+    "validation": {
+      "emptyName": "Dosya adı boş olamaz",
+      "invalidChars": "Dosya adı geçersiz karakterler içeriyor",
+      "reserved": "Bu dosya adı ayrılmış",
+      "dotsOnly": "Dosya adı yalnızca noktalardan oluşamaz"
+    },
+    "toast": {
+      "renamed": "Yeniden adlandırıldı",
+      "folderDeleted": "Klasör silindi",
+      "fileDeleted": "Dosya silindi",
+      "fileCreated": "Dosya oluşturuldu",
+      "folderCreated": "Klasör oluşturuldu",
+      "pathCopied": "Yol panoya kopyalandı",
+      "copyFailed": "Yol kopyalanamadı",
+      "folderDownloaded": "Klasör ZIP olarak indirildi",
+      "renameFailed": "Yeniden adlandırılamadı",
+      "deleteFailed": "Silinemedi",
+      "createFailed": "Oluşturulamadı",
+      "downloadFailed": "Dosya indirilemedi",
+      "zipDownloadFailed": "ZIP için \"{{name}}\" indirilemedi"
+    },
+    "uploadFiles": "Dosya yükle (her biri en fazla {{size}})",
+    "imageLoading": "Görsel yükleniyor...",
+    "imageLoadFailed": "Görsel yüklenemedi",
+    "treeLoadFailed": "Bu projenin dosya ağacı yüklenemedi.",
+    "uploadMessages": {
+      "tooMany": "Tek seferde en fazla {{count}} dosya yükleyebilirsin.",
+      "tooLarge": "{{name}}, {{size}} sınırından büyük.",
+      "partial_one": "{{count}} dosyadan {{uploaded}} tanesi yüklendi",
+      "partial_other": "{{count}} dosyadan {{uploaded}} tanesi yüklendi",
+      "success_one": "{{count}} dosya yüklendi",
+      "success_other": "{{count}} dosya yüklendi",
+      "failedWithStatus": "Yükleme başarısız oldu (durum {{status}})",
+      "networkError": "Yükleme başarısız. Bağlantını kontrol edip tekrar dene.",
+      "canceled": "Yükleme iptal edildi.",
+      "selectProject": "Dosya yüklemeden önce bir proje seç.",
+      "readDropFailed": "Bırakılan dosyalar okunamadı"
     }
   },
   "projectWizard": {
@@ -210,7 +271,14 @@
       "selectType": "Lütfen mevcut çalışma alanın olduğunu mu yoksa yeni oluşturmak mı istediğini seç",
       "providePath": "Lütfen bir çalışma alanı yolu gir",
       "failedToCreate": "Çalışma alanı oluşturulamadı",
-      "failedToCreateFolder": "Klasör oluşturulamadı"
+      "failedToCreateFolder": "Klasör oluşturulamadı",
+      "pathExists": "Proje yolu zaten var: {{path}}",
+      "loadGithubTokensFailed": "GitHub token'ları yüklenemedi",
+      "browseFailed": "Dosya sistemine göz atılamadı",
+      "createProjectFailed": "Proje oluşturulamadı",
+      "startCloneFailed": "Klonlama başlatılamadı",
+      "cloneFailed": "Depo klonlanamadı",
+      "cloneConnectionLost": "Klonlama sırasında bağlantı koptu"
     }
   },
   "notifications": {
@@ -354,7 +422,8 @@
     "unknownProvider": "Bilinmiyor",
     "browseFolders": "Klasörlere göz at",
     "closeLoginModal": "Giriş penceresini kapat",
-    "pluginLoadFailed": "Eklenti yüklenemedi: {{error}}"
+    "pluginLoadFailed": "Eklenti yüklenemedi: {{error}}",
+    "cliLoginTitle": "{{provider}} CLI girişi"
   },
   "workflow": {
     "title": "İş akışı",
@@ -392,6 +461,7 @@
     "backgroundTasks": "Arka plan görevleri",
     "backgroundAgent": "Ajan",
     "backgroundCommand": "Komut",
+    "backgroundMonitor": "İzleyici",
     "stopTask": "Durdur",
     "taskRowNotLoaded": "Bu konuşmada daha önce başlatıldı; yüklemek için tıklayın",
     "taskOfAgent": "Bu oturumun ajanlarından biri tarafından başlatıldı"

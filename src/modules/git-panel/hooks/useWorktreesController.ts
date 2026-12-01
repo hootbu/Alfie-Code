@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { t } from 'i18next';
 
 import { api } from '@/shared/api';
 import type { MergeWorktreeOptions, Project, RemoveWorktreeOptions, WorktreeInfo } from '@/shared/types';
@@ -137,7 +138,7 @@ export function useWorktreesController({
         }
 
         if (!response.ok || !payload.data) {
-          setActionError(readEnvelopeError(payload, 'Failed to create worktree'));
+          setActionError(readEnvelopeError(payload, t('git:errors.createWorktreeFailed', 'Failed to create worktree')));
           return false;
         }
 
@@ -150,7 +151,7 @@ export function useWorktreesController({
         return true;
       } catch (error) {
         if (selectedProjectIdRef.current === projectId) {
-          setActionError(error instanceof Error ? error.message : 'Failed to create worktree');
+          setActionError(error instanceof Error ? error.message : t('git:errors.createWorktreeFailed', 'Failed to create worktree'));
         }
         return false;
       } finally {
@@ -180,7 +181,7 @@ export function useWorktreesController({
         }
 
         if (!response.ok || !payload.data?.project) {
-          setActionError(readEnvelopeError(payload, 'Failed to open worktree'));
+          setActionError(readEnvelopeError(payload, t('git:errors.openWorktreeFailed', 'Failed to open worktree')));
           return false;
         }
 
@@ -189,7 +190,7 @@ export function useWorktreesController({
         return true;
       } catch (error) {
         if (selectedProjectIdRef.current === projectId) {
-          setActionError(error instanceof Error ? error.message : 'Failed to open worktree');
+          setActionError(error instanceof Error ? error.message : t('git:errors.openWorktreeFailed', 'Failed to open worktree'));
         }
         return false;
       } finally {
@@ -221,7 +222,7 @@ export function useWorktreesController({
         const payload = (await response.json()) as WorktreeApiEnvelope<unknown>;
 
         if (!response.ok || !payload.success) {
-          setActionError(readEnvelopeError(payload, 'Merge failed'));
+          setActionError(readEnvelopeError(payload, t('git:errors.mergeFailed', 'Merge failed')));
           return false;
         }
 
@@ -229,7 +230,7 @@ export function useWorktreesController({
         void fetchWorktrees();
         return true;
       } catch (error) {
-        setActionError(error instanceof Error ? error.message : 'Merge failed');
+        setActionError(error instanceof Error ? error.message : t('git:errors.mergeFailed', 'Merge failed'));
         return false;
       } finally {
         if (activeWorktreeOperationRef.current === operationToken) {
@@ -259,7 +260,7 @@ export function useWorktreesController({
         const payload = (await response.json()) as WorktreeApiEnvelope<unknown>;
 
         if (!response.ok || !payload.success) {
-          setActionError(readEnvelopeError(payload, 'Failed to remove worktree'));
+          setActionError(readEnvelopeError(payload, t('git:errors.removeWorktreeFailed', 'Failed to remove worktree')));
           return false;
         }
 
@@ -267,7 +268,7 @@ export function useWorktreesController({
         void fetchWorktrees();
         return true;
       } catch (error) {
-        setActionError(error instanceof Error ? error.message : 'Failed to remove worktree');
+        setActionError(error instanceof Error ? error.message : t('git:errors.removeWorktreeFailed', 'Failed to remove worktree'));
         return false;
       } finally {
         if (activeWorktreeOperationRef.current === operationToken) {
