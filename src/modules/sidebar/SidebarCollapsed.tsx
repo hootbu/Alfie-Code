@@ -39,7 +39,8 @@ export default function SidebarCollapsed({
         aria-label={t('common:versionUpdate.ariaLabels.showSidebar')}
         title={t('common:versionUpdate.ariaLabels.showSidebar')}
       >
-        <PanelLeftOpen className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-foreground" />
+        <img src="/logo.svg" alt="" className="h-7 w-7 rounded-lg group-hover:hidden group-focus-visible:hidden" />
+        <PanelLeftOpen className="hidden h-4 w-4 text-foreground group-hover:block group-focus-visible:block" />
       </button>
 
       <div className="nav-divider my-1 w-6" />

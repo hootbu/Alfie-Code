@@ -28,7 +28,7 @@ export default function AboutTab() {
     <div className="space-y-6">
       {/* Logo + name + version */}
       <div className="flex items-center gap-3">
-        <img src="/logo-mark.svg" alt="" className="h-10 w-10 flex-shrink-0 rounded-xl max-md:h-12 max-md:w-12 max-md:rounded-[14px]" />
+        <img src="/logo.svg" alt="" className="h-10 w-10 flex-shrink-0 rounded-xl max-md:h-12 max-md:w-12 max-md:rounded-[14px]" />
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span

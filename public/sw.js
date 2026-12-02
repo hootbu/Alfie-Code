@@ -85,7 +85,7 @@ self.addEventListener('push', event => {
   const options = {
     body: payload.body || '',
     icon: '/logo-256.png',
-    badge: '/logo-128.png',
+    badge: '/logo-badge.png',
     data: payload.data || {},
     tag: payload.data?.tag || `${payload.data?.sessionId || 'global'}:${payload.data?.code || 'default'}`,
     renotify: true

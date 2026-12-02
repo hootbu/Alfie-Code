@@ -26,7 +26,8 @@ export default function WorkspaceStateView({ mode, isMobile, onMenuClick }: Work
       {isLoading ? (
         <div className="flex flex-1 items-center justify-center">
           <div className="text-center text-muted-foreground">
-            <div className="mx-auto mb-4 h-10 w-10">
+            <img src="/logo.svg" alt="" className="mx-auto mb-4 h-14 w-14 rounded-2xl" />
+            <div className="mx-auto mb-4 h-6 w-6">
               <div
                 className="h-full w-full rounded-full border-[3px] border-muted border-t-primary max-md:border-t-foreground"
                 style={{
