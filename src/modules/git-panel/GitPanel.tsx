@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useGitPanelController } from '@/modules/git-panel/hooks/useGitPanelController';
 import { useRevertLocalCommit } from '@/modules/git-panel/hooks/useRevertLocalCommit';
+import { useDeviceSettings } from '@/shared/hooks/useDeviceSettings';
 import type { ConfirmationRequest, FileOpenHandler, GitPanelView, Project } from '@/shared/types';
 import { getChangedFileCount } from '@/modules/git-panel/utils/gitPanelUtils';
 import ChangesView from '@/modules/git-panel/changes/ChangesView';
@@ -34,6 +35,7 @@ export default function GitPanel({
   onProjectsRefresh,
 }: GitPanelProps) {
   const { t } = useTranslation();
+  const { isPhoneLandscape } = useDeviceSettings({ trackPWA: false });
   const [activeView, setActiveView] = useState<GitPanelView>('changes');
   const [wrapText, setWrapText] = useState(true);
   const [hasExpandedFiles, setHasExpandedFiles] = useState(false);
@@ -110,6 +112,15 @@ export default function GitPanel({
   // meaningless — hide the whole header and let the init state own the panel.
   const isMissingRepository = Boolean(gitStatus?.notGitRepository);
 
+  const viewTabs = (
+    <GitViewTabs
+      activeView={activeView}
+      isHidden={hasExpandedFiles && !isPhoneLandscape}
+      changeCount={changeCount}
+      onChange={setActiveView}
+    />
+  );
+
   if (!selectedProject) {
     return (
       <div className="flex h-full items-center justify-center text-muted-foreground">
@@ -123,6 +134,7 @@ export default function GitPanel({
       {!isMissingRepository && (
         <GitPanelHeader
           isMobile={isMobile}
+          viewTabs={isPhoneLandscape && !gitStatus?.error ? viewTabs : null}
           currentBranch={currentBranch}
           branches={branches}
           remoteStatus={remoteStatus}
@@ -161,12 +173,7 @@ export default function GitPanel({
         />
       ) : (
         <>
-          <GitViewTabs
-            activeView={activeView}
-            isHidden={hasExpandedFiles}
-            changeCount={changeCount}
-            onChange={setActiveView}
-          />
+          {!isPhoneLandscape && viewTabs}
 
           {activeView === 'changes' && (
             <ChangesView

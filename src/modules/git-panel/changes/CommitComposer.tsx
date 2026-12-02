@@ -2,6 +2,7 @@ import { Check, ChevronDown, GitCommit } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useDeviceSettings } from '@/shared/hooks/useDeviceSettings';
 import type { ConfirmationRequest } from '@/shared/types';
 
 // Persists commit messages across unmount/remount, keyed by project path
@@ -38,7 +39,9 @@ export default function CommitComposer({
   };
 
   const [isCommitting, setIsCommitting] = useState(false);
-  const [isCollapsed, setIsCollapsed] = useState(isMobile);
+  const { isPhoneLandscape } = useDeviceSettings({ trackPWA: false });
+  const [isCollapsedByUser, setIsCollapsed] = useState(isMobile);
+  const isCollapsed = isCollapsedByUser && !isPhoneLandscape;
 
   const handleCommit = async (message = commitMessage) => {
     const trimmedMessage = message.trim();
@@ -75,7 +78,7 @@ export default function CommitComposer({
 
   return (
     <div
-      className={`transition-all duration-300 ease-in-out ${
+      className={`transition-all duration-300 ease-in-out land:max-h-none land:w-80 land:flex-none land:translate-y-0 land:overflow-y-auto land:opacity-100 ${
         isHidden ? 'max-h-0 -translate-y-2 overflow-hidden opacity-0' : 'max-h-96 translate-y-0 opacity-100'
       }`}
     >
@@ -91,8 +94,8 @@ export default function CommitComposer({
           </button>
         </div>
       ) : (
-        <div className="border-b border-border/60 px-4 py-3 max-md:mx-3 max-md:mb-2 max-md:rounded-[20px] max-md:border-b-0 max-md:bg-card max-md:p-3">
-          {isMobile && (
+        <div className="border-b border-border/60 px-4 py-3 max-md:mx-3 max-md:mb-2 max-md:rounded-[20px] max-md:border-b-0 max-md:bg-card max-md:p-3 land:mx-0 land:mb-0 land:flex land:h-full land:flex-col">
+          {isMobile && !isPhoneLandscape && (
             <div className="mb-2 flex items-center justify-between">
               <span className="text-sm font-medium text-foreground max-md:pl-1 max-md:text-[15px] max-md:font-semibold">{t('git:composer.title')}</span>
               <button
@@ -108,7 +111,7 @@ export default function CommitComposer({
             value={commitMessage}
             onChange={(event) => setCommitMessage(event.target.value)}
             placeholder={t('git:composer.placeholder')}
-            className="w-full resize-none rounded-xl border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary/30 focus:outline-none focus:ring-2 focus:ring-primary/20 max-md:rounded-2xl max-md:border-foreground/[0.08] max-md:px-4 max-md:py-3 max-md:text-base max-md:focus:border-foreground/20 max-md:focus:ring-0"
+            className="w-full resize-none rounded-xl border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary/30 focus:outline-none focus:ring-2 focus:ring-primary/20 max-md:rounded-2xl max-md:border-foreground/[0.08] max-md:px-4 max-md:py-3 max-md:text-base max-md:focus:border-foreground/20 max-md:focus:ring-0 land:min-h-16 land:flex-1"
             rows={3}
             onKeyDown={(event) => {
               if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {

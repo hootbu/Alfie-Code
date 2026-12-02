@@ -18,32 +18,43 @@ export function useComposerMenuAnchor(
   isOpen: boolean,
   onClose: () => void,
   preferredWidth = 320,
+  anchorSelector?: string,
 ) {
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
   const [anchor, setAnchor] = useState<ComposerMenuAnchor | null>(null);
 
   const updateAnchor = useCallback(() => {
-    const rect = triggerRef.current?.getBoundingClientRect();
-    if (!rect) {
+    const trigger = triggerRef.current;
+    const rect = trigger?.getBoundingClientRect();
+    if (!trigger || !rect) {
       return;
     }
+
+    const coveredRect = trigger.closest('[data-slot="composer-tools"]')?.getBoundingClientRect();
+    const boxRect = anchorSelector ? trigger.closest(anchorSelector)?.getBoundingClientRect() : undefined;
+    const top = coveredRect?.bottom ?? (boxRect ?? rect).top - MENU_GAP;
 
     const right = Math.max(VIEWPORT_MARGIN, window.innerWidth - rect.right);
     setAnchor({
       right,
-      bottom: window.innerHeight - rect.top + MENU_GAP,
-      maxHeight: Math.max(160, rect.top - MENU_GAP - VIEWPORT_MARGIN),
+      bottom: window.innerHeight - top,
+      maxHeight: Math.max(coveredRect || boxRect ? 0 : 160, top - VIEWPORT_MARGIN),
       maxWidth: Math.max(200, Math.min(preferredWidth, window.innerWidth - right - VIEWPORT_MARGIN)),
     });
-  }, [preferredWidth]);
+  }, [preferredWidth, anchorSelector]);
 
   useEffect(() => {
     if (!isOpen) {
       return;
     }
 
+    const hasOpenSubmenu = () => Boolean(menuRef.current?.querySelector('[aria-expanded="true"]'));
+
     const handlePointerDown = (event: PointerEvent) => {
+      if (hasOpenSubmenu()) {
+        return;
+      }
       const target = event.target as Node;
       if (!triggerRef.current?.contains(target) && !menuRef.current?.contains(target)) {
         onClose();
@@ -51,7 +62,7 @@ export function useComposerMenuAnchor(
     };
 
     const handleKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key !== 'Escape') {
+      if (event.key !== 'Escape' || hasOpenSubmenu()) {
         return;
       }
       event.preventDefault();

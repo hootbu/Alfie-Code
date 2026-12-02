@@ -1,10 +1,9 @@
 import { useSyncExternalStore } from 'react';
 
-/** Tailwind's `md` breakpoint — the width the sidebar swaps layouts at. */
-const COMPACT_QUERY = '(max-width: 767px)';
+import { COMPACT_LAYOUT_QUERY } from '@/shared/constants';
 
 let query: MediaQueryList | null = null;
-const readQuery = (): MediaQueryList => (query ??= window.matchMedia(COMPACT_QUERY));
+const readQuery = (): MediaQueryList => (query ??= window.matchMedia(COMPACT_LAYOUT_QUERY));
 
 function subscribe(onChange: () => void): () => void {
   const media = readQuery();

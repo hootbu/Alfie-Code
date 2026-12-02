@@ -36,11 +36,7 @@ type SidebarHeaderProps = {
 function LogoBlock({ t }: { t: TFunction }) {
   return (
     <div className="flex min-w-0 items-center gap-2.5">
-      <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg bg-primary/90 shadow-sm">
-        <svg className="h-3.5 w-3.5 text-primary-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-        </svg>
-      </div>
+      <img src="/logo.svg" alt="" className="h-7 w-7 flex-shrink-0 rounded-lg" />
       <h1
         className="truncate text-sm font-bold tracking-tight text-foreground"
         style={{ fontFamily: CLOUDCLI_WORDMARK_FONT_FAMILY }}
@@ -186,20 +182,20 @@ export default function SidebarHeader({
 
       {/* Mobile header */}
       <div
-        className="pb-1.5 pt-2 md:hidden"
+        className="pb-1.5 pt-2 md:hidden land:flex land:items-center land:py-1"
         style={isPWA && isMobile ? { paddingTop: '16px' } : {}}
       >
-        <div className="flex h-14 items-center pl-5 pr-2">
-          <h1 className="min-w-0 flex-1 truncate text-[28px] font-semibold tracking-tight text-foreground">{t('projects.title')}</h1>
+        <div className="flex h-14 items-center pl-5 pr-2 land:contents">
+          <h1 className="min-w-0 flex-1 truncate text-[28px] font-semibold tracking-tight text-foreground land:order-1 land:flex-none land:pl-5 land:text-[22px]">{t('projects.title')}</h1>
           <button
-            className="flex h-11 w-11 items-center justify-center rounded-full text-foreground active:bg-foreground/10"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-foreground active:bg-foreground/10 land:order-3 land:flex-none"
             onClick={onCreateProject}
             aria-label={t('projects.newProject')}
           >
             <FolderPlus className="h-[21px] w-[21px]" />
           </button>
           <button
-            className="flex h-11 w-11 items-center justify-center rounded-full text-foreground active:bg-foreground/10"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-foreground active:bg-foreground/10 land:order-3 land:flex-none"
             onClick={onShowSettings}
             aria-label={t('actions.settings')}
           >
@@ -208,14 +204,16 @@ export default function SidebarHeader({
         </div>
 
         {showSearchTools && (
-          <div className="mt-2 space-y-3.5 px-5">
-            <SidebarModeTabs
-              searchMode={searchMode}
-              onSearchModeChange={onSearchModeChange}
-              runningSessionsCount={runningSessionsCount}
-              t={t}
-            />
-            <div className="relative">
+          <div className="mt-2 space-y-3.5 px-5 land:order-2 land:mt-0 land:flex land:min-w-0 land:flex-1 land:items-center land:gap-4 land:space-y-0 land:pr-2">
+            <div className="land:w-[21rem] land:flex-none">
+              <SidebarModeTabs
+                searchMode={searchMode}
+                onSearchModeChange={onSearchModeChange}
+                runningSessionsCount={runningSessionsCount}
+                t={t}
+              />
+            </div>
+            <div className="relative land:min-w-0 land:flex-1">
               <Search className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted-foreground" />
               <Input
                 type="text"

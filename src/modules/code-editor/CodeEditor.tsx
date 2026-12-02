@@ -313,6 +313,7 @@ export default function CodeEditor({
             saving={saving}
             saveSuccess={saveSuccess}
             hasUnsavedChanges={hasUnsavedChanges}
+            countsLabel={`${t('footer.lines')} ${content.split('\n').length}  ${t('footer.characters')} ${content.length}`}
             onToggleMarkdownPreview={() => setMarkdownPreview((previous) => !previous)}
             onOpenHtmlPreview={openHtmlPreview}
             onOpenSettings={() => paletteOps.openSettings('appearance')}

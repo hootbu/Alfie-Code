@@ -113,7 +113,7 @@ export default function TerminalShortcutsPanel({
     <div
       className={bottomOffset
         ? `pointer-events-none fixed inset-x-0 ${bottomOffset} z-20 px-2 md:hidden`
-        : 'flex-shrink-0 border-t border-foreground/[0.08] bg-background pb-[calc(env(safe-area-inset-bottom)+0.5rem)] pt-2 md:hidden'}
+        : 'flex-shrink-0 border-t border-foreground/[0.08] bg-background pb-[calc(env(safe-area-inset-bottom)+0.5rem)] pt-2 md:hidden land:col-start-2 land:row-start-2 land:self-center land:border-t-0 land:py-0'}
     >
       <div
         className={`pointer-events-auto flex items-center gap-1.5 overflow-x-auto [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${

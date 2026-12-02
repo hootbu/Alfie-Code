@@ -30,7 +30,7 @@ export default function GitConfigurationStep({
         </p>
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-4 land:grid land:grid-cols-2 land:gap-4 land:space-y-0">
         <div>
           <label htmlFor="gitName" className="mb-2 flex items-center gap-2 text-sm font-medium text-foreground max-md:text-[13px] max-md:text-muted-foreground">
             <User className="h-4 w-4" />

@@ -115,7 +115,7 @@ export default function McpServerFormModal({
           </Button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4 p-4 max-md:space-y-5 max-md:px-4 max-md:pb-0 max-md:pt-2 max-md:[&_input]:h-[52px] max-md:[&_input]:rounded-2xl max-md:[&_input]:border-0 max-md:[&_input]:bg-card max-md:[&_input]:px-4 max-md:[&_input]:text-base max-md:[&_input]:shadow-none max-md:[&_select]:h-[52px] max-md:[&_select]:rounded-2xl max-md:[&_select]:border-0 max-md:[&_select]:bg-card max-md:[&_select]:px-4 max-md:[&_select]:text-base max-md:[&_textarea]:rounded-2xl max-md:[&_textarea]:border-0 max-md:[&_textarea]:bg-card max-md:[&_textarea]:px-4 max-md:[&_textarea]:py-3 max-md:[&_textarea]:text-base max-md:[&_label]:text-[13px] max-md:[&_label]:font-normal max-md:[&_label]:text-muted-foreground">
+        <form onSubmit={handleSubmit} className="space-y-4 p-4 max-md:space-y-5 max-md:px-4 max-md:pb-0 max-md:pt-2 land:grid land:grid-cols-2 land:items-start land:gap-x-4 land:gap-y-4 land:space-y-0 land:[&>div:first-child]:col-span-2 max-md:[&_input]:h-[52px] max-md:[&_input]:rounded-2xl max-md:[&_input]:border-0 max-md:[&_input]:bg-card max-md:[&_input]:px-4 max-md:[&_input]:text-base max-md:[&_input]:shadow-none max-md:[&_label]:text-[13px] max-md:[&_label]:font-normal max-md:[&_label]:text-muted-foreground max-md:[&_select]:h-[52px] max-md:[&_select]:rounded-2xl max-md:[&_select]:border-0 max-md:[&_select]:bg-card max-md:[&_select]:px-4 max-md:[&_select]:text-base max-md:[&_textarea]:rounded-2xl max-md:[&_textarea]:border-0 max-md:[&_textarea]:bg-card max-md:[&_textarea]:px-4 max-md:[&_textarea]:py-3 max-md:[&_textarea]:text-base">
           {description && (
             <div className="rounded-lg border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground max-md:rounded-2xl max-md:border-0 max-md:bg-card max-md:px-4 max-md:py-3 max-md:text-[13px]">
               {description}
@@ -397,7 +397,7 @@ export default function McpServerFormModal({
             </div>
           )}
 
-          <div className="flex justify-end gap-2 pt-4 max-md:sticky max-md:bottom-0 max-md:gap-3 max-md:bg-background max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)] max-md:pt-3">
+          <div className="flex justify-end gap-2 pt-4 max-md:sticky max-md:bottom-0 max-md:gap-3 max-md:bg-background max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)] max-md:pt-3 land:col-span-2">
             <Button type="button" variant="outline" onClick={onClose} className="max-md:h-12 max-md:flex-1 max-md:rounded-full max-md:border-0 max-md:bg-muted max-md:text-base max-md:font-semibold max-md:shadow-none">
               {t('mcpForm.actions.cancel')}
             </Button>

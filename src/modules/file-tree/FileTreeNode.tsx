@@ -122,7 +122,7 @@ export default function FileTreeNode({
       : 'group flex items-center gap-1.5 py-[3px] pr-2 cursor-pointer rounded-sm hover:bg-accent/60 transition-colors duration-100',
     isDirectory && isOpen && 'border-l-2 border-primary/30',
     (isDirectory && !isOpen) || !isDirectory ? 'border-l-2 border-transparent' : '',
-    'relative max-md:min-h-[52px] max-md:gap-2.5 max-md:rounded-none max-md:pr-3 max-md:active:bg-foreground/[0.06] max-md:hover:bg-transparent',
+    'relative max-md:min-h-[52px] land:min-h-11 max-md:gap-2.5 max-md:rounded-none max-md:pr-3 max-md:active:bg-foreground/[0.06] max-md:hover:bg-transparent',
     isDirectory && isOpen && 'max-md:border-transparent',
     isDropTarget && 'bg-blue-500/10 ring-1 ring-inset ring-blue-500/40',
   );

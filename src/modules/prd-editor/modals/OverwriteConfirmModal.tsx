@@ -27,7 +27,7 @@ export default function OverwriteConfirmModal({
     <div className="fixed inset-0 z-[300] flex items-center justify-center p-4 max-md:items-end max-md:p-0">
       <div className="fixed inset-0 bg-black/50" onClick={onCancel} />
 
-      <div className="relative w-full max-w-md rounded-lg border border-gray-200 bg-white shadow-xl dark:border-gray-700 dark:bg-gray-800 max-md:max-h-[92vh] max-md:max-w-none max-md:overflow-y-auto max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:bg-background max-md:pb-[env(safe-area-inset-bottom)] max-md:shadow-none dark:max-md:bg-background">
+      <div className="relative w-full max-w-md rounded-lg border border-gray-200 bg-white shadow-xl dark:border-gray-700 dark:bg-gray-800 max-md:max-h-[92vh] max-md:max-w-none max-md:overflow-y-auto max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:bg-background max-md:pb-[env(safe-area-inset-bottom)] max-md:shadow-none dark:max-md:bg-background land:max-h-full land:max-w-[30rem] land:overflow-y-auto">
         <div className="p-6 max-md:px-5 max-md:pb-4 max-md:pt-6">
           <div className="mb-4 flex items-center">
             <div className="mr-3 rounded-full bg-yellow-100 p-2 dark:bg-yellow-900 max-md:hidden">

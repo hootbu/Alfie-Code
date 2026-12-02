@@ -8,6 +8,7 @@ import { useComposerMenuAnchor } from '@/modules/chat/hooks/useComposerMenuAncho
 import {
   ComposerMenuHeading,
   ComposerMenuItem,
+  ComposerMenuRow,
   ComposerMenuSeparator,
   ComposerMenuSurface,
 } from '@/modules/chat/composer/ComposerMenuPrimitives';
@@ -15,6 +16,7 @@ import {
 type ScheduleMessagePopoverProps = {
   disabled: boolean;
   onSchedule: (scheduledFor: Date) => void;
+  asRow?: boolean;
 };
 
 /** Offsets people actually mean when they say "later". */
@@ -41,7 +43,7 @@ function toLocalInputValue(date: Date): string {
  * Rendered by chat's ChatComposer beside the send button so the message in the
  * box can be sent later instead of now.
  */
-export function ScheduleMessagePopover({ disabled, onSchedule }: ScheduleMessagePopoverProps) {
+export function ScheduleMessagePopover({ disabled, onSchedule, asRow = false }: ScheduleMessagePopoverProps) {
   const { t } = useTranslation('chat');
   const [isOpen, setIsOpen] = useState(false);
   const close = useCallback(() => setIsOpen(false), []);
@@ -60,16 +62,30 @@ export function ScheduleMessagePopover({ disabled, onSchedule }: ScheduleMessage
 
   const ariaLabel = t('schedule.trigger');
 
+  const toggle = () => {
+    updateAnchor();
+    setIsOpen((current) => !current);
+  };
+
   return (
     <>
+      {asRow ? (
+        <ComposerMenuRow
+          ref={triggerRef}
+          disabled={disabled}
+          onClick={toggle}
+          aria-haspopup="menu"
+          aria-expanded={isOpen}
+          icon={<Clock />}
+          label={ariaLabel}
+          opensMenu
+        />
+      ) : (
       <button
         ref={triggerRef}
         type="button"
         disabled={disabled}
-        onClick={() => {
-          updateAnchor();
-          setIsOpen((current) => !current);
-        }}
+        onClick={toggle}
         aria-haspopup="menu"
         aria-expanded={isOpen}
         aria-label={ariaLabel}
@@ -82,6 +98,7 @@ export function ScheduleMessagePopover({ disabled, onSchedule }: ScheduleMessage
       >
         <Clock className="h-4 w-4 max-md:h-[18px] max-md:w-[18px]" />
       </button>
+      )}
 
       {isOpen && anchor && createPortal(
         <ComposerMenuSurface anchor={anchor} menuRef={menuRef} ariaLabel={ariaLabel}>

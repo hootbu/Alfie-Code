@@ -24,11 +24,11 @@ export default function GitViewTabs({ activeView, isHidden, changeCount, onChang
   return (
     <div
       className={`border-b border-border/60 transition-all max-md:border-b-0 duration-300 ease-in-out ${
-        isHidden ? 'max-h-0 -translate-y-2 overflow-hidden opacity-0' : 'max-h-16 translate-y-0 opacity-100'
+        isHidden ? 'max-h-0 -translate-y-2 overflow-hidden opacity-0' : 'max-h-16 translate-y-0 opacity-100 land:min-w-0 land:flex-1'
       }`}
     >
       <div
-        className="scrollbar-hide flex w-full snap-x overflow-x-auto max-md:gap-2 max-md:px-3 max-md:pb-2 overscroll-x-contain [-webkit-overflow-scrolling:touch]"
+        className="scrollbar-hide flex w-full snap-x overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] max-md:gap-2 max-md:px-3 max-md:pb-2 land:px-0 land:pb-0"
         role="tablist"
         aria-label={t('git:tabs.ariaLabel')}
       >

@@ -17,6 +17,7 @@ import { PluginSettingsTab } from '@/modules/plugins';
 import AboutTab from '@/modules/settings/tabs/AboutTab';
 import { useSettingsController } from '@/modules/settings/hooks/useSettingsController';
 import { useWebPush } from '@/modules/settings/hooks/useWebPush';
+import { useDeviceSettings } from '@/shared/hooks/useDeviceSettings';
 import type { AgentSettingsProject } from '@/shared/types';
 
 type SettingsProps = {
@@ -43,7 +44,9 @@ function Settings({ isOpen, onClose, projects = [], initialTab = 'agents' }: Set
       : ((window as any).cloudcliDesktopNotifications || null)
   ), []);
   const [desktopNotificationsState, setDesktopNotificationsState] = useState<DesktopNotificationsState | null>(null);
-  const [isMobileSectionOpen, setIsMobileSectionOpen] = useState(false);
+  const { isPhoneLandscape } = useDeviceSettings({ trackPWA: false });
+  const [isSectionSelected, setIsMobileSectionOpen] = useState(false);
+  const isMobileSectionOpen = isSectionSelected && !isPhoneLandscape;
   const {
     activeTab,
     setActiveTab,
@@ -230,7 +233,7 @@ function Settings({ isOpen, onClose, projects = [], initialTab = 'agents' }: Set
         aria-label={t('title')}
         className="flex h-full w-full flex-col overflow-hidden border border-border bg-background shadow-2xl md:h-[90vh] md:max-w-4xl md:rounded-xl max-md:border-0 max-md:pt-[env(safe-area-inset-top)] max-md:font-sans max-md:shadow-none"
       >
-        <div className="flex h-14 flex-shrink-0 items-center gap-1 pl-1 pr-4 md:hidden">
+        <div className="flex h-14 flex-shrink-0 items-center gap-1 pl-1 pr-4 md:hidden land:h-12">
           <button
             type="button"
             onClick={isMobileSectionOpen ? () => setIsMobileSectionOpen(false) : onClose}
@@ -266,11 +269,11 @@ function Settings({ isOpen, onClose, projects = [], initialTab = 'agents' }: Set
         </div>
 
         {/* Body: sidebar + content */}
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col md:flex-row">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col md:flex-row land:flex-row">
           <SettingsSidebar activeTab={activeTab} onChange={handleSelectTab} isMobileListVisible={!isMobileSectionOpen} />
 
           {/* Content */}
-          <main className={`min-w-0 flex-1 overflow-y-auto overflow-x-hidden ${isMobileSectionOpen ? '' : 'max-md:hidden'}`}>
+          <main className={`min-w-0 flex-1 overflow-y-auto overflow-x-hidden ${isMobileSectionOpen ? '' : 'max-md:hidden'} land:!block`}>
             <div key={activeTab} className="settings-content-enter min-w-0 space-y-6 overflow-x-hidden p-4 pb-safe-area-inset-bottom md:space-y-8 md:p-6 max-md:pb-[calc(env(safe-area-inset-bottom)+1.5rem)] max-md:pt-2">
               {activeTab === 'appearance' && (
                 <AppearanceSettingsTab

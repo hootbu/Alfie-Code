@@ -87,7 +87,7 @@ export default function WorkspaceTitle({
         </div>
       )}
 
-      <div className={cn('min-w-0 flex-1', isMobile && 'pl-1 [&_h2]:text-base [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2+div]:mt-px [&_h2+div]:text-[13px]')}>
+      <div className={cn('min-w-0 flex-1', isMobile && 'pl-1 [&_h2]:text-base [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2+div]:mt-px [&_h2+div]:text-[13px] land:[&>div]:flex land:[&>div]:items-baseline land:[&>div]:gap-2.5 land:[&_h2+div]:mt-0 land:[&_h2+div]:shrink-0')}>
         {activeTab === 'chat' && selectedSession ? (
           <div className="min-w-0">
             {isRenaming ? (

@@ -51,7 +51,7 @@ export default function TaskHelpModal({ isOpen, onClose, onCreatePrd }: TaskHelp
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm max-md:items-end max-md:p-0 max-md:pt-0">
-      <div className="max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-lg border border-gray-200 bg-white shadow-xl dark:border-gray-700 dark:bg-gray-900 max-md:max-h-[92vh] max-md:max-w-none max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:bg-background max-md:pb-[env(safe-area-inset-bottom)] max-md:shadow-none dark:max-md:bg-background max-md:flex max-md:flex-col">
+      <div className="max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-lg border border-gray-200 bg-white shadow-xl dark:border-gray-700 dark:bg-gray-900 max-md:flex max-md:max-h-[92vh] max-md:max-w-none max-md:flex-col max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:bg-background max-md:pb-[env(safe-area-inset-bottom)] max-md:shadow-none dark:max-md:bg-background land:max-h-full land:max-w-[30rem] land:overflow-y-auto">
         <div className="flex items-center justify-between border-b border-gray-200 p-6 dark:border-gray-700 max-md:gap-2 max-md:border-0 max-md:py-3 max-md:pl-5 max-md:pr-2">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/50 max-md:hidden">

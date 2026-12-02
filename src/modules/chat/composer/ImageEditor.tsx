@@ -228,19 +228,19 @@ export default function ImageEditor({ file, onCancel, onDone }: ImageEditorProps
       role="dialog"
       aria-modal="true"
       aria-label={t('imageEditor.title')}
-      className="fixed inset-0 z-[100] flex flex-col bg-background pb-safe-area-inset-bottom text-foreground"
+      className="fixed inset-0 z-[100] flex flex-col bg-background pb-safe-area-inset-bottom text-foreground land:grid land:grid-cols-[104px_minmax(0,1fr)_104px] land:grid-rows-[44px_44px_minmax(0,1fr)] land:p-3"
     >
-      <div className="flex h-14 shrink-0 items-center gap-1 px-2">
-        <button type="button" onClick={onCancel} className="h-11 rounded-full px-3.5 text-base">
+      <div className="flex h-14 shrink-0 items-center gap-1 px-2 land:contents">
+        <button type="button" onClick={onCancel} className="h-11 rounded-full px-3.5 text-base land:col-start-1 land:row-start-1">
           {t('imageEditor.cancel')}
         </button>
-        <div className="flex-1" />
+        <div className="flex-1 land:hidden" />
         <button
           type="button"
           onClick={() => setStep(step - 1)}
           disabled={step === 0}
           aria-label={t('imageEditor.undo')}
-          className="grid h-11 w-11 place-items-center rounded-full disabled:opacity-40"
+          className="grid h-11 w-11 place-items-center rounded-full disabled:opacity-40 land:col-start-3 land:row-start-2 land:justify-self-start"
         >
           <Undo2 className="h-[22px] w-[22px]" />
         </button>
@@ -249,7 +249,7 @@ export default function ImageEditor({ file, onCancel, onDone }: ImageEditorProps
           onClick={() => setStep(step + 1)}
           disabled={step >= history.length - 1}
           aria-label={t('imageEditor.redo')}
-          className="grid h-11 w-11 place-items-center rounded-full disabled:opacity-40"
+          className="grid h-11 w-11 place-items-center rounded-full disabled:opacity-40 land:col-start-3 land:row-start-2 land:justify-self-end"
         >
           <Redo2 className="h-[22px] w-[22px]" />
         </button>
@@ -257,13 +257,13 @@ export default function ImageEditor({ file, onCancel, onDone }: ImageEditorProps
           type="button"
           onClick={handleDone}
           disabled={!image}
-          className="ml-1 h-10 rounded-full bg-foreground px-5 text-[15px] font-semibold text-background"
+          className="ml-1 h-10 rounded-full bg-foreground px-5 text-[15px] font-semibold text-background land:col-start-3 land:row-start-1 land:ml-0 land:self-start"
         >
           {t('imageEditor.done')}
         </button>
       </div>
 
-      <div ref={areaRef} className="mx-4 my-3 flex min-h-0 flex-1 items-center justify-center">
+      <div ref={areaRef} className="mx-4 my-3 flex min-h-0 flex-1 items-center justify-center land:col-start-2 land:row-span-3 land:row-start-1 land:my-0">
         <canvas
           ref={canvasRef}
           onPointerDown={handlePointerDown}
@@ -274,7 +274,7 @@ export default function ImageEditor({ file, onCancel, onDone }: ImageEditorProps
         />
       </div>
 
-      <div className={cn('flex h-14 shrink-0 justify-center gap-1', tool === 'crop' && 'invisible')}>
+      <div className={cn('flex h-14 shrink-0 justify-center gap-1 land:col-start-3 land:row-start-3 land:h-auto land:min-h-0 land:flex-col land:items-center land:justify-end land:gap-0', tool === 'crop' && 'invisible')}>
         {COLORS.map((option) => (
           <button
             key={option.key}
@@ -282,7 +282,7 @@ export default function ImageEditor({ file, onCancel, onDone }: ImageEditorProps
             onClick={() => setColor(option.value)}
             aria-label={t(`imageEditor.colors.${option.key}`)}
             aria-pressed={color === option.value}
-            className="grid h-11 w-11 place-items-center"
+            className="grid h-11 w-11 place-items-center land:h-auto land:max-h-11 land:min-h-0 land:flex-1"
           >
             <span
               className={cn(
@@ -295,7 +295,7 @@ export default function ImageEditor({ file, onCancel, onDone }: ImageEditorProps
         ))}
       </div>
 
-      <div className="mx-4 mb-4 mt-2 grid h-[84px] shrink-0 grid-cols-4 gap-2">
+      <div className="mx-4 mb-4 mt-2 grid h-[84px] shrink-0 grid-cols-4 gap-2 land:col-start-1 land:row-span-2 land:row-start-2 land:mx-0 land:mb-0 land:h-auto land:min-h-0 land:grid-cols-1 land:grid-rows-4 land:gap-1.5">
         {TOOLS.map(({ key, icon: Icon }) => (
           <button
             key={key}
@@ -303,7 +303,7 @@ export default function ImageEditor({ file, onCancel, onDone }: ImageEditorProps
             onClick={() => setTool(key)}
             aria-pressed={tool === key}
             className={cn(
-              'flex flex-col items-center justify-center gap-1.5 rounded-2xl text-[13px] text-muted-foreground',
+              'flex flex-col items-center justify-center gap-1.5 rounded-2xl land:gap-1 text-[13px] text-muted-foreground',
               tool === key && 'bg-muted font-semibold text-foreground',
             )}
           >

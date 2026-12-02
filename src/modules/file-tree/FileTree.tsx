@@ -306,7 +306,7 @@ export default function FileTree({ selectedProject, onFileOpen, revealDirectory 
       {/* Delete Confirmation Dialog */}
       {operations.deleteConfirmation.isOpen && operations.deleteConfirmation.item && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 max-md:items-end">
-          <div className="mx-4 max-w-sm rounded-lg border border-border bg-background p-4 shadow-lg max-md:mx-0 max-md:w-full max-md:max-w-none max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:px-5 max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)] max-md:pt-6 max-md:shadow-none">
+          <div className="mx-4 max-w-sm rounded-lg border border-border bg-background p-4 shadow-lg max-md:mx-0 max-md:w-full max-md:max-w-none max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:px-5 max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)] max-md:pt-6 max-md:shadow-none land:max-h-full land:max-w-[30rem] land:overflow-y-auto">
             <div className="mb-4 flex items-center gap-3">
               <div className="rounded-full bg-red-100 p-2 dark:bg-red-900/30 max-md:hidden">
                 <AlertTriangle className="h-5 w-5 text-red-600 dark:text-red-400" />

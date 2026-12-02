@@ -28,7 +28,9 @@ function KanbanColumns({
   return (
     <div
       className={cn(
-        'grid gap-6 max-md:gap-5',
+        'grid gap-6 max-md:gap-5 land:gap-4',
+        columns.length === 2 && 'land:grid-cols-2',
+        columns.length > 2 && 'land:grid-cols-3',
         columns.length === 1 && 'grid-cols-1 max-w-md mx-auto',
         columns.length === 2 && 'grid-cols-1 md:grid-cols-2',
         columns.length === 3 && 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3',

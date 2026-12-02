@@ -1,5 +1,6 @@
 import { AlertCircle, Check, ChevronDown, Download, GitBranch, MoreHorizontal, Plus, RefreshCw, RotateCcw, Search, Upload, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { ConfirmationRequest, GitRemoteStatus } from '@/shared/types';
@@ -8,6 +9,7 @@ import NewBranchModal from '@/modules/git-panel/modals/NewBranchModal';
 
 type GitPanelHeaderProps = {
   isMobile: boolean;
+  viewTabs?: ReactNode;
   currentBranch: string;
   branches: string[];
   remoteStatus: GitRemoteStatus | null;
@@ -34,6 +36,7 @@ type GitPanelHeaderProps = {
 /** Rendered by GitPanel to host the branch switcher and the fetch/pull/push/publish/revert actions. */
 export default function GitPanelHeader({
   isMobile,
+  viewTabs,
   currentBranch,
   branches,
   remoteStatus,
@@ -145,7 +148,7 @@ export default function GitPanelHeader({
         <div className="relative max-md:min-w-0" ref={dropdownRef}>
           <button
             onClick={() => setShowBranchDropdown((prev) => !prev)}
-            className="flex items-center space-x-2 rounded-lg px-3 py-1.5 transition-colors hover:bg-accent max-md:h-11 max-md:max-w-full max-md:gap-2 max-md:space-x-0 max-md:rounded-full max-md:bg-card max-md:px-4 max-md:hover:bg-card max-md:active:bg-foreground/10"
+            className="flex items-center space-x-2 rounded-lg px-3 py-1.5 transition-colors hover:bg-accent max-md:h-11 max-md:max-w-full max-md:gap-2 max-md:space-x-0 max-md:rounded-full max-md:bg-card max-md:px-4 max-md:hover:bg-card max-md:active:bg-foreground/10 land:max-w-56"
           >
             <GitBranch className="h-4 w-4 shrink-0 text-muted-foreground" />
             <span className="flex items-center gap-1 max-md:min-w-0">
@@ -172,7 +175,7 @@ export default function GitPanelHeader({
           </button>
 
           {showBranchDropdown && (
-            <div className="absolute left-0 top-full z-50 mt-1 w-64 overflow-hidden rounded-xl border border-border bg-card shadow-lg max-md:mt-2 max-md:w-[calc(100vw-1.5rem)] max-md:rounded-[20px] max-md:border-foreground/[0.08]">
+            <div className="absolute left-0 top-full z-50 mt-1 w-64 overflow-hidden rounded-xl border border-border bg-card shadow-lg max-md:mt-2 max-md:w-[calc(100vw-1.5rem)] max-md:rounded-[20px] max-md:border-foreground/[0.08] land:w-80">
               <div className="flex items-center gap-2 border-b border-border px-3 py-2 max-md:h-12 max-md:gap-3 max-md:border-foreground/[0.08] max-md:px-4 max-md:py-0">
                 <Search className="h-3.5 w-3.5 shrink-0 text-muted-foreground max-md:h-4 max-md:w-4" />
                 <input
@@ -228,6 +231,8 @@ export default function GitPanelHeader({
             </div>
           )}
         </div>
+
+        {viewTabs}
 
         {/* Action buttons */}
         <div className="flex shrink-0 items-center gap-2 max-md:gap-0">

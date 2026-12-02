@@ -105,16 +105,16 @@ export default function ShareSheet({ messages, projectName, sessionName, onClose
   return createPortal(
     <div className="fixed inset-0 z-[80] flex flex-col justify-end" role="dialog" aria-modal="true" aria-label={t('share.title', { defaultValue: 'Share' })}>
       <button type="button" aria-label={t('share.close', { defaultValue: 'Close' })} className="absolute inset-0 bg-black/60" onClick={onClose} />
-      <div className="relative flex max-h-[calc(100dvh-4rem)] flex-col rounded-t-[28px] bg-background">
-        <div className="mx-auto mb-1 mt-2.5 h-1 w-10 rounded-full bg-muted-foreground/30" aria-hidden="true" />
-        <div className="flex items-center py-1 pl-5 pr-2">
+      <div className="relative flex max-h-[calc(100dvh-4rem)] flex-col rounded-t-[28px] bg-background land:absolute land:inset-0 land:grid land:max-h-none land:grid-cols-[minmax(0,1fr)_360px] land:grid-rows-[auto_auto_minmax(0,1fr)_auto] land:rounded-none">
+        <div className="mx-auto mb-1 mt-2.5 h-1 w-10 rounded-full bg-muted-foreground/30 land:hidden" aria-hidden="true" />
+        <div className="flex items-center py-1 pl-5 pr-2 land:col-start-2 land:row-start-1">
           <h2 className="flex-1 text-xl font-semibold text-foreground">{t('share.title', { defaultValue: 'Share' })}</h2>
           <button type="button" onClick={onClose} aria-label={t('share.close', { defaultValue: 'Close' })} className="flex h-11 w-11 items-center justify-center rounded-full text-foreground active:bg-foreground/10">
             <X className="h-[22px] w-[22px]" />
           </button>
         </div>
 
-        <div className="flex min-h-0 flex-1 justify-center overflow-y-auto px-5 py-2">
+        <div className="flex min-h-0 flex-1 justify-center overflow-y-auto px-5 py-2 land:col-start-1 land:row-span-4 land:row-start-1 land:bg-card">
           <div className="my-auto">
             <ShareCard
               ref={cardRef}
@@ -128,7 +128,7 @@ export default function ShareSheet({ messages, projectName, sessionName, onClose
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 px-5 pt-2.5">
+        <div className="flex flex-col gap-3 px-5 pt-2.5 land:col-start-2 land:row-start-2">
           <div className="flex rounded-full bg-card p-1">
             {(['chat', 'quote'] as ShareCardStyle[]).map((option) => (
               <button
@@ -165,9 +165,9 @@ export default function ShareSheet({ messages, projectName, sessionName, onClose
           </div>
         </div>
 
-        {notice && <p className="px-5 pt-3 text-center text-[13px] text-muted-foreground" role="status">{notice}</p>}
+        {notice && <p className="px-5 pt-3 text-center text-[13px] text-muted-foreground land:col-start-2 land:row-start-3 land:self-end" role="status">{notice}</p>}
 
-        <div className="flex gap-2.5 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3.5">
+        <div className="flex gap-2.5 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3.5 land:col-start-2 land:row-start-4 land:pb-4">
           <button
             type="button"
             disabled={busyAction !== null}

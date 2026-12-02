@@ -10,7 +10,7 @@ import type {
   RefObject,
   TouchEvent,
 } from 'react';
-import { EraserIcon, PaperclipIcon, MessageSquareIcon, XIcon, Loader2, PencilIcon, PlusIcon } from 'lucide-react';
+import { EraserIcon, PaperclipIcon, MessageSquareIcon, XIcon, Loader2, PencilIcon } from 'lucide-react';
 import { useDeviceSettings } from '@/shared/hooks/useDeviceSettings';
 
 import { useVoiceInput } from '@/modules/chat/hooks/useVoiceInput';
@@ -34,6 +34,7 @@ import AttachmentRejectionNotice from '@/modules/chat/composer/AttachmentRejecti
 import VoiceInputButton from '@/modules/chat/composer/VoiceInputButton';
 import ContextUsageRing, { readContextPercent } from '@/modules/chat/composer/ContextUsageRing';
 import PermissionRequestsBanner from '@/modules/chat/composer/PermissionRequestsBanner';
+import { ComposerMenuRow, ComposerMenuSeparator } from '@/modules/chat/composer/ComposerMenuPrimitives';
 import TokenUsageSummary from '@/modules/chat/composer/TokenUsageSummary';
 import QueuedMessageCard from '@/modules/chat/composer/QueuedMessageCard';
 import SteeredMessageCard from '@/modules/chat/composer/SteeredMessageCard';
@@ -42,6 +43,7 @@ import { ScheduleMessagePopover } from '@/modules/chat/composer/ScheduleMessageP
 import { ScheduledMessageList } from '@/modules/chat/composer/ScheduledMessageList';
 import ComposerModelMenu from '@/modules/chat/composer/ComposerModelMenu';
 import ComposerPermissionMenu from '@/modules/chat/composer/ComposerPermissionMenu';
+import ComposerMobileMenu from '@/modules/chat/composer/ComposerMobileMenu';
 import ComposerSendMenu from '@/modules/chat/composer/ComposerSendMenu';
 
 type MentionableFile = {
@@ -263,7 +265,6 @@ export default function ChatComposer({
   // recording and send the transcript in one tap, the way the mic button drops it in the box.
   const voiceAvailable = useVoiceAvailable();
   const [voiceError, setVoiceError] = useState<string | null>(null);
-  const [isMobileToolsOpen, setIsMobileToolsOpen] = useState(false);
   const { isMobile } = useDeviceSettings({ trackPWA: false });
   const voiceErrorTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const handleVoiceError = useCallback((msg: string) => {
@@ -308,7 +309,7 @@ export default function ChatComposer({
     isLoading && !hasAnyInput && !isRecording && !isTranscribing ? t('input.stop') : t('input.send');
 
   return (
-    <div className="chat-composer-shell relative flex-shrink-0 px-2 pb-2 pt-0 sm:px-4 sm:pb-4 md:px-4 md:pb-6 max-md:px-3 max-md:pb-[max(1rem,env(safe-area-inset-bottom))]">
+    <div className="chat-composer-shell relative flex-shrink-0 px-2 pb-2 pt-0 max-md:px-3 max-md:pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-4 sm:pb-4 md:px-4 md:pb-6 land:pb-[max(0.75rem,env(safe-area-inset-bottom))]">
       {!hasPendingPermissions && (
         // The outer box is inset by the shell's horizontal padding so it matches the
         // shell's content box. The input below takes its percentage width from that
@@ -321,7 +322,7 @@ export default function ChatComposer({
       )}
 
       {pendingPermissionRequests.length > 0 && (
-        <div className="mx-auto mb-3 chat-content-width">
+        <div className={`chat-content-width mx-auto mb-3 ${hasQuestionPanel ? 'land:!max-w-[45rem]' : ''}`}>
           <PermissionRequestsBanner
             pendingPermissionRequests={pendingPermissionRequests}
             providerLabel={providerLabel}
@@ -442,16 +443,78 @@ export default function ChatComposer({
           frequentCommands={frequentCommands}
         />
 
-        <div className="relative flex items-end gap-2">
-        <button
-          type="button"
-          onClick={() => setIsMobileToolsOpen((open) => !open)}
-          aria-label={t('input.moreOptions', { defaultValue: 'More options' })}
-          aria-expanded={isMobileToolsOpen}
-          className={`absolute left-1.5 z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground active:bg-foreground/10 md:hidden ${isMobileToolsOpen ? 'top-1.5' : 'bottom-1.5'}`}
-        >
-          <PlusIcon className={`h-5 w-5 transition-transform duration-200 ${isMobileToolsOpen ? 'rotate-45' : ''}`} strokeWidth={2.2} />
-        </button>
+        <div data-slot="composer-box" className="relative flex items-end gap-2">
+        {isMobile && (
+          <ComposerMobileMenu>
+            {(close) => (
+              <>
+                <ComposerMenuRow
+                  icon={<PaperclipIcon />}
+                  label={t('input.attachFiles')}
+                  onClick={() => {
+                    close();
+                    openAttachmentPicker();
+                  }}
+                />
+                <ComposerMenuRow
+                  icon={<MessageSquareIcon />}
+                  label={t('input.showAllCommands')}
+                  value={slashCommandsCount > 0 ? slashCommandsCount : undefined}
+                  onClick={() => {
+                    close();
+                    onToggleCommandMenu();
+                  }}
+                />
+                <ComposerMenuSeparator className="land:hidden" />
+                <ComposerModelMenu
+                  asRow
+                  effort={effort}
+                  effortOptions={availableEffortOptions}
+                  onSelectEffort={onSelectEffort}
+                  model={model}
+                  modelOptions={availableModelOptions}
+                  onSelectModel={onSelectModel}
+                  modelsLoading={modelsLoading}
+                />
+                <ComposerPermissionMenu
+                  asRow
+                  permissionMode={permissionMode}
+                  permissionModes={availablePermissionModes}
+                  onSelectPermissionMode={onSelectPermissionMode}
+                  providerLabel={providerLabel}
+                />
+                <ScheduleMessagePopover
+                  asRow
+                  disabled={!input.trim()}
+                  onSchedule={(scheduledFor) => {
+                    close();
+                    onScheduleMessage(scheduledFor);
+                  }}
+                />
+                <ComposerMenuSeparator className="land:hidden" />
+                <TokenUsageSummary
+                  asRow
+                  usage={tokenBudget}
+                  onClick={() => {
+                    close();
+                    onShowTokenUsage();
+                  }}
+                />
+                {onClearContext && (
+                  <ComposerMenuRow
+                    icon={<EraserIcon />}
+                    label={t('misc.clearContext')}
+                    disabled={isLoading}
+                    onClick={() => {
+                      close();
+                      onClearContext();
+                    }}
+                  />
+                )}
+              </>
+            )}
+          </ComposerMobileMenu>
+        )}
         <PromptInput
           onSubmit={onSubmit as (event: FormEvent<HTMLFormElement>) => void}
           status={isLoading ? 'streaming' : 'ready'}
@@ -528,8 +591,8 @@ export default function ChatComposer({
             />
         </PromptInputBody>
 
-        <PromptInputFooter className={`flex-wrap gap-y-1 ${isMobileToolsOpen ? '' : 'max-md:absolute max-md:bottom-0 max-md:right-0 max-md:border-0 max-md:p-1.5'}`}>
-          <PromptInputTools className={`min-w-0 ${isMobileToolsOpen ? '' : 'max-md:hidden'}`}>
+        <PromptInputFooter className="flex-wrap gap-y-1 max-md:absolute max-md:bottom-0 max-md:right-0 max-md:border-0 max-md:p-1.5">
+          <PromptInputTools className="min-w-0 max-md:hidden">
             <PromptInputButton
               tooltip={{ content: t('input.attachFiles') }}
               onClick={openAttachmentPicker}
@@ -584,7 +647,7 @@ export default function ChatComposer({
           </PromptInputTools>
 
           <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <div className={`contents ${isMobileToolsOpen ? '' : 'max-md:hidden'}`}>
+            <div className="contents max-md:hidden">
             <ScheduleMessagePopover
               disabled={!input.trim()}
               onSchedule={onScheduleMessage}

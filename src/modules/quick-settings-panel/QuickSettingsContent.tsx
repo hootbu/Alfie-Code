@@ -79,7 +79,7 @@ export default function QuickSettingsContent({
   );
 
   return (
-    <div className="flex-1 space-y-6 overflow-y-auto overflow-x-hidden bg-background p-4 max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)]">
+    <div className="flex-1 space-y-6 overflow-y-auto overflow-x-hidden bg-background p-4 max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)] land:grid land:grid-cols-2 land:content-start land:gap-x-4 land:gap-y-3.5 land:space-y-0 land:pt-2">
       <QuickSettingsSection title={t('quickSettings.sections.appearance')}>
         <div className={`${SETTING_ROW_CLASS} max-md:min-h-[56px] max-md:rounded-[20px] max-md:border-0 max-md:bg-card max-md:px-4 max-md:hover:bg-card`}>
           <span className="flex items-center gap-2 text-sm text-foreground max-md:gap-3 max-md:text-[15px]">

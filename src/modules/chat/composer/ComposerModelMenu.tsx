@@ -1,7 +1,7 @@
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown, ChevronRight } from 'lucide-react';
+import { Bot, ChevronDown, ChevronRight } from 'lucide-react';
 
 import type { ProviderModelOption } from '@/shared/types';
 import { DEFAULT_EFFORT_VALUE } from '@/shared/constants';
@@ -9,6 +9,7 @@ import { useComposerMenuAnchor } from '@/modules/chat/hooks/useComposerMenuAncho
 import {
   ComposerMenuHeading,
   ComposerMenuItem,
+  ComposerMenuRow,
   ComposerMenuSeparator,
   ComposerMenuSurface,
 } from '@/modules/chat/composer/ComposerMenuPrimitives';
@@ -25,6 +26,7 @@ type ComposerModelMenuProps = {
   modelOptions: ProviderModelOption[];
   onSelectModel: (model: string) => void;
   modelsLoading: boolean;
+  asRow?: boolean;
 };
 
 /**
@@ -39,6 +41,7 @@ function ComposerModelMenu({
   modelOptions,
   onSelectModel,
   modelsLoading,
+  asRow = false,
 }: ComposerModelMenuProps) {
   const { t } = useTranslation('chat');
   const [isOpen, setIsOpen] = useState(false);
@@ -78,15 +81,29 @@ function ComposerModelMenu({
     defaultValue: 'Select model and reasoning effort',
   });
 
+  const toggle = () => {
+    updateAnchor();
+    setIsOpen((current) => !current);
+  };
+
   return (
     <>
+      {asRow ? (
+        <ComposerMenuRow
+          ref={triggerRef}
+          onClick={toggle}
+          aria-haspopup="menu"
+          aria-expanded={isOpen}
+          icon={<Bot />}
+          label={hasModelSection ? t('composer.model', { defaultValue: 'Model' }) : t('composer.reasoning', { defaultValue: 'Reasoning' })}
+          value={hasModelSection && hasEffortSection && effort !== DEFAULT_EFFORT_VALUE ? `${triggerLabel} · ${effortLabel}` : triggerLabel}
+          opensMenu
+        />
+      ) : (
       <button
         ref={triggerRef}
         type="button"
-        onClick={() => {
-          updateAnchor();
-          setIsOpen((current) => !current);
-        }}
+        onClick={toggle}
         className="flex h-8 max-w-20 shrink-0 items-center gap-1 rounded-lg border border-border/60 bg-muted/40 px-2 text-xs font-medium text-foreground transition-colors hover:bg-muted sm:max-w-56 max-md:h-11 max-md:max-w-28 max-md:rounded-full max-md:border-0 max-md:bg-foreground/[0.06] max-md:px-3.5 max-md:text-[13px]"
         aria-haspopup="menu"
         aria-expanded={isOpen}
@@ -98,6 +115,7 @@ function ComposerModelMenu({
           <span className="hidden shrink-0 capitalize text-muted-foreground sm:inline">· {effortLabel}</span>
         )}
       </button>
+      )}
 
       {isOpen && anchor && createPortal(
         <ComposerMenuSurface anchor={anchor} menuRef={menuRef} ariaLabel={ariaLabel}>

@@ -2,9 +2,12 @@ import { memo } from 'react';
 import { ActivityIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
+import { ComposerMenuRow } from '@/modules/chat/composer/ComposerMenuPrimitives';
+
 type TokenUsageSummaryProps = {
   usage: Record<string, unknown> | null;
   onClick?: () => void;
+  asRow?: boolean;
 };
 
 const formatTokenCount = (value: number) => {
@@ -37,7 +40,7 @@ const readUsageNumber = (value: unknown) => {
  * Rendered by chat's ChatComposer to show the session's context-window usage
  * and open the detailed token breakdown on click.
  */
-function TokenUsageSummary({ usage, onClick }: TokenUsageSummaryProps) {
+function TokenUsageSummary({ usage, onClick, asRow = false }: TokenUsageSummaryProps) {
   const { t } = useTranslation();
   const breakdown =
     usage?.breakdown && typeof usage.breakdown === 'object'
@@ -46,6 +49,17 @@ function TokenUsageSummary({ usage, onClick }: TokenUsageSummaryProps) {
   const inputTokens = readUsageNumber(usage?.inputTokens ?? breakdown?.input);
   const outputTokens = readUsageNumber(usage?.outputTokens ?? breakdown?.output);
   const usedTokens = readUsageNumber(usage?.used) || inputTokens + outputTokens;
+
+  if (asRow) {
+    return (
+      <ComposerMenuRow
+        onClick={onClick}
+        icon={<ActivityIcon />}
+        label={t('chat:misc.showTokenUsage')}
+        value={formatTokenCount(usedTokens)}
+      />
+    );
+  }
 
   return (
     <button

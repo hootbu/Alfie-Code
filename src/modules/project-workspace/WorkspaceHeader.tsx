@@ -92,7 +92,7 @@ export default function WorkspaceHeader({
   if (isMobile) {
     return (
       <header
-        className="pwa-header-safe z-30 flex flex-shrink-0 items-center gap-0.5 border-b border-foreground/[0.08] bg-background pb-1.5 pl-1 pr-2"
+        className="pwa-header-safe z-30 flex flex-shrink-0 items-center gap-0.5 border-b border-foreground/[0.08] bg-background pb-1.5 pl-1 pr-2 land:!pb-0.5 land:!pt-0.5"
       >
         <MobileMenuButton onMenuClick={onMenuClick} />
         <WorkspaceTitle

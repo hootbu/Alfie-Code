@@ -417,7 +417,7 @@ export default function BrowserUsePanel({ isVisible, onShowSettings }: BrowserUs
   );
 
   const renderBrowserScreen = (fullscreen = false) => (
-    <div className={cn('flex flex-1 items-center justify-center bg-neutral-950', fullscreen ? 'min-h-[80vh]' : 'min-h-[420px]', 'max-md:min-h-[240px]')}>
+    <div className={cn('flex flex-1 items-center justify-center bg-neutral-950', fullscreen ? 'min-h-[80vh]' : 'min-h-[420px]', 'max-md:min-h-[240px]', !fullscreen && 'land:col-start-1 land:row-span-6 land:row-start-1 land:min-h-0 land:min-w-0 land:overflow-hidden')}>
       {selectedSession?.screenshotDataUrl ? (
         <div
           className={cn(
@@ -437,7 +437,7 @@ export default function BrowserUsePanel({ isVisible, onShowSettings }: BrowserUs
             alt={t('browserUse.screenshotAlt')}
             onClick={handleSurfaceClick}
             className={cn(
-              fullscreen ? 'block max-h-[80vh] w-auto max-w-full object-contain' : 'block max-h-[72vh] w-auto max-w-full object-contain',
+              fullscreen ? 'block max-h-[80vh] w-auto max-w-full object-contain' : 'block max-h-[72vh] w-auto max-w-full object-contain land:max-h-[calc(100dvh-3.5rem)]',
               selectedSession.status === 'ready' && !isInputPending && 'cursor-pointer',
             )}
           />
@@ -467,10 +467,10 @@ export default function BrowserUsePanel({ isVisible, onShowSettings }: BrowserUs
   );
 
   const renderBrowserSurface = (fullscreen = false) => (
-    <div className="flex flex-1 flex-col">
+    <div className={cn('flex flex-1 flex-col', !fullscreen && 'land:contents')}>
       {renderBrowserScreen(fullscreen)}
       {selectedSession?.status === 'ready' && (
-        <div className="flex flex-wrap items-center gap-2 border-t border-border/60 bg-background px-3 py-2 max-md:grid max-md:grid-cols-3 max-md:border-foreground/[0.08] max-md:p-3 max-md:pb-[calc(env(safe-area-inset-bottom)+0.75rem)]">
+        <div className="flex flex-wrap items-center gap-2 border-t border-border/60 bg-background px-3 py-2 max-md:grid max-md:grid-cols-3 max-md:border-foreground/[0.08] max-md:p-3 max-md:pb-[calc(env(safe-area-inset-bottom)+0.75rem)] land:col-start-2 land:row-start-6 land:border-0">
           <Input
             value={inputText}
             onChange={(event) => setInputText(event.target.value)}
@@ -489,15 +489,15 @@ export default function BrowserUsePanel({ isVisible, onShowSettings }: BrowserUs
           <Button variant="outline" size="sm" className="max-md:h-11 max-md:rounded-full max-md:border-0 max-md:bg-muted max-md:px-2" onClick={() => void sendInput({ type: 'key', key: 'Backspace' })} disabled={isInputPending || isRefreshing}>{t('browserUse.inputBackspace')}</Button>
           <Button variant="outline" size="sm" className="max-md:h-11 max-md:rounded-full max-md:border-0 max-md:bg-muted max-md:px-2" onClick={() => void sendInput({ type: 'key', key: 'Tab' })} disabled={isInputPending || isRefreshing}>{t('browserUse.inputTab')}</Button>
           <Button variant="outline" size="sm" className="max-md:h-11 max-md:rounded-full max-md:border-0 max-md:bg-muted max-md:px-2" onClick={() => void sendInput({ type: 'key', key: 'Enter' })} disabled={isInputPending || isRefreshing}>{t('browserUse.inputEnter')}</Button>
-          <span className="w-full text-xs text-muted-foreground max-md:col-span-3 max-md:text-[13px]">{t('browserUse.inputHint')}</span>
+          <span className="w-full text-xs text-muted-foreground max-md:col-span-3 max-md:text-[13px] land:hidden">{t('browserUse.inputHint')}</span>
         </div>
       )}
     </div>
   );
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-background">
-      <div className="flex items-center justify-between gap-3 border-b border-border/60 px-4 py-3 max-md:border-foreground/[0.08] max-md:py-2 max-md:pr-2">
+    <div className={cn('flex h-full min-h-0 flex-col bg-background', sessions.length > 0 && 'land:grid land:grid-cols-[minmax(0,1fr)_280px] land:grid-rows-[auto_auto_auto_auto_minmax(0,1fr)_auto] land:overflow-y-auto')}>
+      <div className="flex items-center justify-between gap-3 border-b border-border/60 px-4 py-3 max-md:border-foreground/[0.08] max-md:py-2 max-md:pr-2 land:col-start-2 land:row-start-1 land:border-0 land:py-0">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
             <MonitorPlay className="h-4 w-4 text-primary max-md:hidden" />
@@ -506,7 +506,7 @@ export default function BrowserUsePanel({ isVisible, onShowSettings }: BrowserUs
               {runtimeLabel}
             </Badge>
           </div>
-          <p className="mt-0.5 text-xs text-muted-foreground max-md:truncate max-md:text-[13px]">{t('browserUse.subtitle')}</p>
+          <p className="mt-0.5 text-xs text-muted-foreground max-md:truncate max-md:text-[13px] land:hidden">{t('browserUse.subtitle')}</p>
         </div>
         <div className="flex items-center gap-1.5 max-md:shrink-0 max-md:gap-0">
           {onShowSettings && (
@@ -536,13 +536,13 @@ export default function BrowserUsePanel({ isVisible, onShowSettings }: BrowserUs
       </div>
 
       {error && (
-        <div className="border-b border-destructive/20 bg-destructive/10 px-4 py-2 text-sm text-destructive max-md:text-[13px]">
+        <div className="border-b border-destructive/20 bg-destructive/10 px-4 py-2 text-sm text-destructive max-md:text-[13px] land:col-start-2 land:row-start-2">
           {error}
         </div>
       )}
 
       {sessions.length > 0 && (
-        <div className="border-b border-border/60 bg-muted/20 px-3 py-2 lg:hidden max-md:border-0 max-md:bg-background max-md:px-0">
+        <div className="border-b border-border/60 bg-muted/20 px-3 py-2 max-md:border-0 max-md:bg-background max-md:px-0 lg:hidden land:col-start-2 land:row-start-3">
           <div className="flex gap-2 overflow-x-auto max-md:px-4 max-md:[scrollbar-width:none]">
             {sessions.map((session) => (
               <button
@@ -566,8 +566,8 @@ export default function BrowserUsePanel({ isVisible, onShowSettings }: BrowserUs
         </div>
       )}
 
-      <div className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <main className="flex min-h-0 flex-col overflow-hidden">
+      <div className={cn('grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px]', sessions.length > 0 && 'land:contents')}>
+        <main className={cn('flex min-h-0 flex-col overflow-hidden', sessions.length > 0 && 'land:contents')}>
           <div className="flex items-center justify-between gap-3 border-b border-border/60 bg-muted/20 px-4 py-2.5 text-xs text-muted-foreground max-md:hidden">
             <div className="min-w-0 truncate">
               {t('browserUse.activeCount', { n: activeSessions.length })}
@@ -582,9 +582,9 @@ export default function BrowserUsePanel({ isVisible, onShowSettings }: BrowserUs
           {sessions.length === 0 ? (
             renderEmptyState()
           ) : (
-            <div className="min-h-0 flex-1 overflow-auto bg-muted/20 p-4 max-md:overflow-x-hidden max-md:bg-background max-md:p-0">
-              <div className="mx-auto flex min-h-[500px] max-w-7xl flex-col overflow-hidden rounded-md border border-border bg-background shadow-sm max-md:min-h-full max-md:rounded-none max-md:border-0 max-md:shadow-none">
-                <div className="flex flex-wrap items-center gap-2 border-b border-border/60 px-3 py-2 max-md:flex-nowrap max-md:gap-1 max-md:border-foreground/[0.08] max-md:py-1.5 max-md:pl-4 max-md:pr-1">
+            <div className="min-h-0 flex-1 overflow-auto bg-muted/20 p-4 max-md:overflow-x-hidden max-md:bg-background max-md:p-0 land:contents">
+              <div className="mx-auto flex min-h-[500px] max-w-7xl flex-col overflow-hidden rounded-md border border-border bg-background shadow-sm max-md:min-h-full max-md:rounded-none max-md:border-0 max-md:shadow-none land:contents">
+                <div className="flex flex-wrap items-center gap-2 border-b border-border/60 px-3 py-2 max-md:flex-nowrap max-md:gap-1 max-md:border-foreground/[0.08] max-md:py-1.5 max-md:pl-4 max-md:pr-1 land:col-start-2 land:row-start-4 land:border-0 land:py-0">
                   <Badge variant="outline" className={cn('text-[10px] max-md:hidden', selectedSession && getStatusTone(selectedSession.status))}>
                     {getStatusLabel(selectedSession?.status, t)}
                   </Badge>

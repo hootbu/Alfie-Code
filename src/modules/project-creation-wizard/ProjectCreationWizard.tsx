@@ -133,7 +133,7 @@ export default function ProjectCreationWizard({
 
   return (
     <div className="fixed bottom-0 left-0 right-0 top-0 z-[60] flex items-center justify-center bg-black/50 p-0 backdrop-blur-sm sm:p-4 max-md:items-stretch max-md:bg-background max-md:p-0 max-md:backdrop-blur-none">
-      <div className="h-full w-full overflow-y-auto rounded-none border-0 border-gray-200 bg-white shadow-xl dark:border-gray-700 dark:bg-gray-800 sm:h-auto sm:max-w-2xl sm:rounded-lg sm:border max-md:flex max-md:h-full max-md:max-w-none max-md:flex-col max-md:rounded-none max-md:border-0 max-md:bg-background max-md:pt-[env(safe-area-inset-top)] max-md:font-sans max-md:shadow-none max-md:dark:bg-background">
+      <div className="h-full w-full overflow-y-auto rounded-none border-0 border-gray-200 bg-white shadow-xl dark:border-gray-700 dark:bg-gray-800 max-md:flex max-md:h-full max-md:max-w-none max-md:flex-col max-md:rounded-none max-md:border-0 max-md:bg-background max-md:pt-[env(safe-area-inset-top)] max-md:font-sans max-md:shadow-none max-md:dark:bg-background sm:h-auto sm:max-w-2xl sm:rounded-lg sm:border land:relative">
         <div className="flex items-center justify-between border-b border-gray-200 p-6 dark:border-gray-700 max-md:flex-row-reverse max-md:justify-end max-md:gap-1 max-md:border-0 max-md:px-2 max-md:pb-2 max-md:pt-2">
           <div className="flex items-center gap-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/50 max-md:hidden">

@@ -1,5 +1,6 @@
-import type { ReactNode, Ref } from 'react';
-import { Check } from 'lucide-react';
+import { forwardRef } from 'react';
+import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
+import { Check, ChevronRight } from 'lucide-react';
 
 import { cn } from '@/shared/utils';
 import type { ComposerMenuAnchor } from '@/shared/types';
@@ -15,18 +16,23 @@ export function ComposerMenuSurface({
   menuRef,
   ariaLabel,
   children,
+  className,
+  slot,
 }: {
   anchor: ComposerMenuAnchor;
   menuRef: Ref<HTMLDivElement>;
   ariaLabel: string;
   children: ReactNode;
+  className?: string;
+  slot?: string;
 }) {
   return (
     <div
       ref={menuRef}
       role="menu"
       aria-label={ariaLabel}
-      className="fixed z-[100] min-w-48 overflow-y-auto overscroll-contain rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-xl max-md:!left-3 max-md:!right-3 max-md:!max-w-none max-md:rounded-[20px] max-md:border-foreground/[0.08] max-md:bg-card max-md:p-2 max-md:shadow-[0_12px_40px_-12px_rgba(0,0,0,0.25)]"
+      data-slot={slot}
+      className={cn('fixed z-[100] min-w-48 overflow-y-auto overscroll-contain rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-xl max-md:!left-3 max-md:!right-3 max-md:!max-w-none max-md:rounded-[20px] max-md:border-foreground/[0.08] max-md:bg-card max-md:p-2 max-md:shadow-[0_12px_40px_-12px_rgba(0,0,0,0.25)] land:!left-[max(0.75rem,calc(50%-20rem))] land:!right-[max(0.75rem,calc(50%-20rem))]', className)}
       style={{
         right: anchor.right,
         bottom: anchor.bottom,
@@ -47,8 +53,8 @@ export function ComposerMenuHeading({ children }: { children: ReactNode }) {
 }
 
 /** Used by chat's ComposerModelMenu to divide its model and effort sections. */
-export function ComposerMenuSeparator() {
-  return <div className="my-1 h-px bg-border max-md:mx-3 max-md:my-1.5 max-md:bg-foreground/[0.08]" aria-hidden />;
+export function ComposerMenuSeparator({ className }: { className?: string }) {
+  return <div className={cn('my-1 h-px bg-border max-md:mx-3 max-md:my-1.5 max-md:bg-foreground/[0.08]', className)} aria-hidden />;
 }
 
 /**
@@ -112,3 +118,34 @@ export function ComposerMenuItem({
     </button>
   );
 }
+
+type ComposerMenuRowProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  icon: ReactNode;
+  label: ReactNode;
+  value?: ReactNode;
+  valueClassName?: string;
+  opensMenu?: boolean;
+};
+
+export const ComposerMenuRow = forwardRef<HTMLButtonElement, ComposerMenuRowProps>(
+  ({ icon, label, value, valueClassName, opensMenu = false, className, ...props }, ref) => (
+    <button
+      ref={ref}
+      type="button"
+      role="menuitem"
+      className={cn(
+        'flex min-h-[52px] w-full items-center gap-3 rounded-2xl px-3 text-left text-[15px] text-foreground active:bg-foreground/[0.06] disabled:opacity-50',
+        className,
+      )}
+      {...props}
+    >
+      <span className="flex h-5 w-5 shrink-0 items-center justify-center [&_svg]:h-5 [&_svg]:w-5">{icon}</span>
+      <span className="min-w-0 flex-1 truncate">{label}</span>
+      {value !== undefined && value !== null && (
+        <span className={cn('max-w-[45%] shrink-0 truncate text-muted-foreground', valueClassName)}>{value}</span>
+      )}
+      {opensMenu && <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />}
+    </button>
+  ),
+);
+ComposerMenuRow.displayName = 'ComposerMenuRow';

@@ -139,7 +139,7 @@ export function VersionUpgradeModal({
             />
 
             {/* Modal */}
-            <div className="relative mx-4 max-h-[90vh] w-full max-w-2xl space-y-4 overflow-y-auto rounded-lg border border-gray-200 bg-white p-6 shadow-xl dark:border-gray-700 dark:bg-gray-800 max-md:mx-0 max-md:max-h-[92dvh] max-md:max-w-none max-md:animate-bottom-sheet-content-show max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:bg-background max-md:px-4 max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)] max-md:pt-2 max-md:font-sans max-md:shadow-none max-md:dark:bg-background">
+            <div className="relative mx-4 max-h-[90vh] w-full max-w-2xl space-y-4 overflow-y-auto rounded-lg border border-gray-200 bg-white p-6 shadow-xl dark:border-gray-700 dark:bg-gray-800 max-md:mx-0 max-md:max-h-[92dvh] max-md:max-w-none max-md:animate-bottom-sheet-content-show max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:bg-background max-md:px-4 max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)] max-md:pt-2 max-md:font-sans max-md:shadow-none max-md:dark:bg-background land:max-h-full land:max-w-[30rem] land:overflow-y-auto">
                 <div className="mx-auto h-1 w-10 rounded-full bg-muted-foreground/30 md:hidden" aria-hidden="true" />
                 {/* Header */}
                 <div className="flex items-center justify-between">

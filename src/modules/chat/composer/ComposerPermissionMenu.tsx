@@ -17,6 +17,7 @@ import { usePermissionNameFit } from '@/modules/chat/hooks/usePermissionNameFit'
 import {
   ComposerMenuHeading,
   ComposerMenuItem,
+  ComposerMenuRow,
   ComposerMenuSurface,
 } from '@/modules/chat/composer/ComposerMenuPrimitives';
 
@@ -84,6 +85,7 @@ type ComposerPermissionMenuProps = {
   permissionModes: PermissionMode[];
   onSelectPermissionMode: (mode: PermissionMode) => void;
   providerLabel: string;
+  asRow?: boolean;
 };
 
 /**
@@ -95,6 +97,7 @@ function ComposerPermissionMenu({
   permissionModes,
   onSelectPermissionMode,
   providerLabel,
+  asRow = false,
 }: ComposerPermissionMenuProps) {
   const { t } = useTranslation('chat');
   const [isOpen, setIsOpen] = useState(false);
@@ -124,15 +127,30 @@ function ComposerPermissionMenu({
     defaultValue: 'How should {{provider}} actions be approved?',
   });
 
+  const toggle = () => {
+    updateAnchor();
+    setIsOpen((current) => !current);
+  };
+
   return (
     <>
+      {asRow ? (
+        <ComposerMenuRow
+          ref={triggerRef}
+          onClick={toggle}
+          aria-haspopup="menu"
+          aria-expanded={isOpen}
+          icon={<ActiveIcon />}
+          label={t('codex.permissionMode', { defaultValue: 'Permission Mode' })}
+          value={activeModeLabel}
+          valueClassName={permissionMode === 'bypassPermissions' ? 'text-[#d97757]' : undefined}
+          opensMenu
+        />
+      ) : (
       <button
         ref={triggerRef}
         type="button"
-        onClick={() => {
-          updateAnchor();
-          setIsOpen((current) => !current);
-        }}
+        onClick={toggle}
         className={`flex h-8 min-w-8 max-w-40 shrink-0 items-center justify-center gap-1.5 rounded-lg border text-xs font-medium transition-colors sm:max-w-48 max-md:h-11 max-md:min-w-11 max-md:rounded-full max-md:border-0 max-md:text-[13px] ${isNameShown ? 'px-2 max-md:px-3.5' : 'w-8 max-md:w-11'} ${activeAppearance.trigger}`}
         aria-haspopup="menu"
         aria-expanded={isOpen}
@@ -149,6 +167,7 @@ function ComposerPermissionMenu({
         {/* Named, not just drawn: the mode decides what the next message may change. */}
         {isNameShown && <span className="truncate">{activeModeLabel}</span>}
       </button>
+      )}
 
       {isOpen && anchor && createPortal(
         <ComposerMenuSurface anchor={anchor} menuRef={menuRef} ariaLabel={heading}>

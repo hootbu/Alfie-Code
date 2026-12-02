@@ -305,7 +305,7 @@ export default function FolderBrowserModal({
           )}
         </div>
 
-        <div className="px-4 pb-[calc(env(safe-area-inset-bottom)+1rem)] pt-3 md:hidden">
+        <div className="px-4 pb-[calc(env(safe-area-inset-bottom)+1rem)] pt-3 md:hidden land:pb-3 land:pt-2">
           <button
             onClick={() => onFolderSelected(currentPath, autoAdvanceOnSelect)}
             disabled={loadingFolders}

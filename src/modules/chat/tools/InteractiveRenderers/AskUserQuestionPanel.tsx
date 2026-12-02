@@ -196,7 +196,7 @@ export const AskUserQuestionPanel: React.FC<PermissionPanelProps> = ({
         <div className="absolute left-0 right-0 top-0 h-[2px] bg-gradient-to-r from-blue-500 via-cyan-400 to-teal-400 max-md:hidden" />
 
         {/* Header + Question — compact */}
-        <div className="px-4 pb-2 pt-3.5 max-md:pb-3 max-md:pt-4">
+        <div className="px-4 pb-2 pt-3.5 max-md:pb-3 max-md:pt-4 land:pb-2 land:pt-3">
           <div className="mb-1.5 flex items-center gap-2.5 max-md:mb-2">
             {/* Question icon */}
             <div className="relative flex-shrink-0">
@@ -261,7 +261,7 @@ export const AskUserQuestionPanel: React.FC<PermissionPanelProps> = ({
 
         {/* Options — tight spacing */}
         <div className="scrollbar-thin max-h-48 overflow-y-auto px-4 pb-2 max-md:max-h-[50dvh] max-md:px-3" role={multi ? 'group' : 'radiogroup'} aria-label={q.question}>
-          <div className="space-y-1 max-md:space-y-1.5">
+          <div className="space-y-1 max-md:space-y-1.5 land:grid land:grid-cols-2 land:gap-1.5 land:space-y-0">
             {q.options.map((opt, optIdx) => {
               const isSelected = selected.has(opt.label);
               return (
@@ -348,7 +348,7 @@ export const AskUserQuestionPanel: React.FC<PermissionPanelProps> = ({
 
             {/* Other text input — inline */}
             {q.custom !== false && isOtherOn && (
-              <div className="pl-[30px] pr-0.5 max-md:px-0">
+              <div className="pl-[30px] pr-0.5 max-md:px-0 land:col-span-2">
                 <div className="relative">
                   <input
                     ref={otherInputRef}
@@ -365,7 +365,7 @@ export const AskUserQuestionPanel: React.FC<PermissionPanelProps> = ({
                       e.stopPropagation();
                     }}
                     placeholder={t('chat:misc.typeAnswer')}
-                    className="w-full rounded-lg border-0 bg-gray-50 px-3 py-1.5 text-[13px] text-gray-900 outline-none ring-1 ring-gray-200 transition-shadow duration-200 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-400 dark:bg-gray-900/60 dark:text-gray-100 dark:ring-gray-700 dark:placeholder:text-gray-600 dark:focus:ring-blue-500 max-md:h-12 max-md:!rounded-2xl max-md:!bg-foreground/[0.04] max-md:px-4 max-md:text-[15px] max-md:!text-foreground max-md:!ring-1 max-md:!ring-foreground/[0.08] max-md:placeholder:!text-muted-foreground max-md:focus:!ring-foreground/30"
+                    className="w-full rounded-lg border-0 bg-gray-50 px-3 py-1.5 text-[13px] text-gray-900 outline-none ring-1 ring-gray-200 transition-shadow duration-200 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-400 dark:bg-gray-900/60 dark:text-gray-100 dark:ring-gray-700 dark:placeholder:text-gray-600 dark:focus:ring-blue-500 max-md:h-12 max-md:!rounded-2xl max-md:!bg-foreground/[0.04] max-md:px-4 max-md:text-[15px] max-md:!text-foreground max-md:!ring-1 max-md:!ring-foreground/[0.08] max-md:placeholder:!text-muted-foreground max-md:focus:!ring-foreground/30 land:h-11"
                   />
                   <kbd className="absolute right-2 top-1/2 -translate-y-1/2 rounded border border-gray-200 bg-gray-100 px-1 py-0.5 font-mono text-[9px] text-gray-300 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-600 max-md:hidden">
                     Enter
@@ -377,11 +377,11 @@ export const AskUserQuestionPanel: React.FC<PermissionPanelProps> = ({
         </div>
 
         {/* Footer — compact */}
-        <div className="flex items-center justify-between gap-2 border-t border-gray-100 bg-gray-50/50 px-4 py-2 dark:border-gray-700/50 dark:bg-gray-800/50 max-md:!border-0 max-md:!bg-transparent max-md:gap-3 max-md:px-4 max-md:pb-4 max-md:pt-2">
+        <div className="flex items-center justify-between gap-2 border-t border-gray-100 bg-gray-50/50 px-4 py-2 dark:border-gray-700/50 dark:bg-gray-800/50 max-md:gap-3 max-md:!border-0 max-md:!bg-transparent max-md:px-4 max-md:pb-4 max-md:pt-2 land:pb-2.5 land:pt-1">
           <button
             type="button"
             onClick={handleSkip}
-            className="text-[11px] text-gray-400 transition-colors hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 max-md:h-12 max-md:px-1 max-md:text-[15px] max-md:!text-muted-foreground"
+            className="text-[11px] text-gray-400 transition-colors hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 max-md:h-12 max-md:px-1 max-md:text-[15px] max-md:!text-muted-foreground land:h-11"
           >
             {answersAsLabelLists
               ? t('chat:agentPrompts.dismiss', { defaultValue: 'Dismiss' })
@@ -394,7 +394,7 @@ export const AskUserQuestionPanel: React.FC<PermissionPanelProps> = ({
               <button
                 type="button"
                 onClick={() => setCurrentStep(s => s - 1)}
-                className="inline-flex items-center gap-0.5 rounded-lg px-2.5 py-1.5 text-[11px] font-medium text-gray-600 transition-all duration-150 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700/60 max-md:h-12 max-md:gap-1 max-md:!rounded-full max-md:!bg-muted max-md:px-4 max-md:text-[15px] max-md:!text-foreground"
+                className="inline-flex items-center gap-0.5 rounded-lg px-2.5 py-1.5 text-[11px] font-medium text-gray-600 transition-all duration-150 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700/60 max-md:h-12 max-md:gap-1 max-md:!rounded-full max-md:!bg-muted max-md:px-4 max-md:text-[15px] max-md:!text-foreground land:h-11"
               >
                 <svg className="h-3 w-3 max-md:h-4 max-md:w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -408,7 +408,7 @@ export const AskUserQuestionPanel: React.FC<PermissionPanelProps> = ({
                 type="button"
                 onClick={handleSubmit}
                 disabled={!hasCurrentSelection && !Object.keys(buildAnswers()).length}
-                className="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-blue-600 to-blue-500 px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-sm transition-all duration-200 hover:shadow-md max-md:h-12 max-md:!rounded-full max-md:!bg-none max-md:!bg-foreground max-md:px-6 max-md:text-[15px] max-md:!text-background max-md:!shadow-none disabled:cursor-not-allowed disabled:opacity-30 disabled:shadow-none dark:from-blue-500 dark:to-blue-600"
+                className="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-blue-600 to-blue-500 px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-sm transition-all duration-200 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-30 disabled:shadow-none dark:from-blue-500 dark:to-blue-600 max-md:h-12 max-md:!rounded-full max-md:!bg-foreground max-md:!bg-none max-md:px-6 max-md:text-[15px] max-md:!text-background max-md:!shadow-none land:h-11"
               >
                 {t('chat:askUserQuestion.submit', { defaultValue: 'Submit' })}
                 <span className="ml-0.5 font-mono text-[9px] opacity-70 max-md:hidden">Enter</span>
@@ -417,7 +417,7 @@ export const AskUserQuestionPanel: React.FC<PermissionPanelProps> = ({
               <button
                 type="button"
                 onClick={() => setCurrentStep(s => s + 1)}
-                className="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-blue-600 to-blue-500 px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-sm transition-all duration-200 hover:shadow-md max-md:h-12 max-md:!rounded-full max-md:!bg-none max-md:!bg-foreground max-md:px-6 max-md:text-[15px] max-md:!text-background max-md:!shadow-none dark:from-blue-500 dark:to-blue-600"
+                className="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-blue-600 to-blue-500 px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-sm transition-all duration-200 hover:shadow-md dark:from-blue-500 dark:to-blue-600 max-md:h-12 max-md:!rounded-full max-md:!bg-foreground max-md:!bg-none max-md:px-6 max-md:text-[15px] max-md:!text-background max-md:!shadow-none land:h-11"
               >
                 {t('chat:askUserQuestion.next', { defaultValue: 'Next' })}
                 <span className="ml-0.5 font-mono text-[9px] opacity-70 max-md:hidden">Enter</span>

@@ -112,7 +112,7 @@ export default function SidebarModeTabs({
   );
 
   return (
-    <div className="rounded-lg bg-muted/50 p-0.5 max-md:rounded-none max-md:border-b max-md:border-foreground/10 max-md:bg-transparent max-md:p-0">
+    <div className="rounded-lg bg-muted/50 p-0.5 max-md:rounded-none max-md:border-b max-md:border-foreground/10 max-md:bg-transparent max-md:p-0 land:border-b-0">
       <div ref={rowRef} className="relative flex max-md:gap-6">
         {visibleIndexes.map((index) => (
           <Fragment key={tabs[index].mode}>

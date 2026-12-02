@@ -1,3 +1,18 @@
+const PHONE_LANDSCAPE = '(min-width: 560px) and (max-device-height: 500px), (min-width: 560px) and (max-device-width: 500px)';
+const WIDTHS = Object.entries({ sm: 640, md: 768, lg: 1024, xl: 1280, '2xl': 1536 });
+
+const screens = Object.fromEntries([
+  ...[...WIDTHS].reverse().map(([name, width]) => [
+    `max-${name}`,
+    { raw: `(max-width: ${width - 0.02}px), ${PHONE_LANDSCAPE}` },
+  ]),
+  ...WIDTHS.map(([name, width]) => [
+    name,
+    { raw: `(min-width: ${width}px) and (min-device-width: 501px) and (min-device-height: 501px)` },
+  ]),
+  ['land', { raw: PHONE_LANDSCAPE }],
+]);
+
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: ["class"],
@@ -6,6 +21,7 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
+    screens,
     container: {
       center: true,
       padding: "2rem",

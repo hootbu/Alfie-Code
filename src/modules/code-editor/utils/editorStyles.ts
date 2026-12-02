@@ -76,7 +76,7 @@ export const getEditorStyles = (isDarkMode: boolean) => {
       cursor: not-allowed;
     }
 
-    @media (max-width: 767px) {
+    @media (max-width: 767px), (min-width: 560px) and (max-device-height: 500px), (min-width: 560px) and (max-device-width: 500px) {
       .cm-editor-toolbar-panel {
         padding: 2px 8px;
         font-size: 13px;

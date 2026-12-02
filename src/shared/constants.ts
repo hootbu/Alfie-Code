@@ -17,6 +17,15 @@ import type { UserPreferenceKey } from '@/shared/userSettings';
 /** The four buckets the git changes view sorts working-tree files into. */
 type GitStatusFileGroup = 'modified' | 'added' | 'deleted' | 'untracked';
 
+//----------------- RESPONSIVE LAYOUT ------------
+
+export const PHONE_LANDSCAPE_QUERY =
+  '(min-width: 560px) and (max-device-height: 500px), (min-width: 560px) and (max-device-width: 500px)';
+
+export const COMPACT_LAYOUT_QUERY = `(max-width: 767px), ${PHONE_LANDSCAPE_QUERY}`;
+
+// ---------------------------
+
 //----------------- BRANDING ------------
 
 /**

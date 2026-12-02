@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { FolderOpen } from 'lucide-react';
 
 import { Button, Input } from '@/shared/ui';
+import { COMPACT_LAYOUT_QUERY } from '@/shared/constants';
 import { browseFilesystemFolders } from '@/modules/project-creation-wizard/utils/workspaceApi';
 import { getSuggestionRootPath } from '@/modules/project-creation-wizard/utils/pathUtils';
 import type { FolderSuggestion } from '@/shared/types';
@@ -25,7 +26,7 @@ export default function WorkspacePathField({
   const { t } = useTranslation();
   const [pathSuggestions, setPathSuggestions] = useState<FolderSuggestion[]>([]);
   const [showPathDropdown, setShowPathDropdown] = useState(false);
-  const [isMobileViewport] = useState(() => window.matchMedia('(max-width: 767px)').matches);
+  const [isMobileViewport] = useState(() => window.matchMedia(COMPACT_LAYOUT_QUERY).matches);
   const [showFolderBrowser, setShowFolderBrowser] = useState(() => isMobileViewport && !value);
 
   useEffect(() => {

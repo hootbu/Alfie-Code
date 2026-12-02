@@ -1,17 +1,23 @@
 import { useEffect, useState } from 'react';
 
+import { PHONE_LANDSCAPE_QUERY } from '@/shared/constants';
+
 type UseDeviceSettingsOptions = {
   mobileBreakpoint?: number;
   trackMobile?: boolean;
   trackPWA?: boolean;
 };
 
+const getIsPhoneLandscape = (): boolean => (
+  typeof window !== 'undefined' && window.matchMedia(PHONE_LANDSCAPE_QUERY).matches
+);
+
 const getIsMobile = (mobileBreakpoint: number): boolean => {
   if (typeof window === 'undefined') {
     return false;
   }
 
-  return window.innerWidth < mobileBreakpoint;
+  return window.innerWidth < mobileBreakpoint || getIsPhoneLandscape();
 };
 
 const getIsPWA = (): boolean => {
@@ -38,6 +44,9 @@ export function useDeviceSettings(options: UseDeviceSettingsOptions = {}) {
   const [isMobile, setIsMobile] = useState<boolean>(() => (
     trackMobile ? getIsMobile(mobileBreakpoint) : false
   ));
+  const [isPhoneLandscape, setIsPhoneLandscape] = useState<boolean>(() => (
+    trackMobile ? getIsPhoneLandscape() : false
+  ));
   const [isPWA, setIsPWA] = useState<boolean>(() => (
     trackPWA ? getIsPWA() : false
   ));
@@ -49,6 +58,7 @@ export function useDeviceSettings(options: UseDeviceSettingsOptions = {}) {
 
     const checkMobile = () => {
       setIsMobile(getIsMobile(mobileBreakpoint));
+      setIsPhoneLandscape(getIsPhoneLandscape());
     };
 
     checkMobile();
@@ -84,5 +94,5 @@ export function useDeviceSettings(options: UseDeviceSettingsOptions = {}) {
     };
   }, [trackPWA]);
 
-  return { isMobile, isPWA };
+  return { isMobile, isPhoneLandscape, isPWA };
 }

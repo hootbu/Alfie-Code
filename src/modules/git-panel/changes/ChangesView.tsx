@@ -165,7 +165,7 @@ export default function ChangesView({
   );
 
   return (
-    <>
+    <div className="contents land:flex land:min-h-0 land:flex-1 land:flex-row-reverse land:gap-3 land:px-3 land:pb-2">
       <CommitComposer
         isMobile={isMobile}
         projectPath={projectPath}
@@ -177,7 +177,7 @@ export default function ChangesView({
 
       {!gitStatus?.error && <FileStatusLegend isMobile={isMobile} />}
 
-      <div className="flex-1 overflow-y-auto max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)]">
+      <div className="min-w-0 flex-1 overflow-y-auto max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)] land:pb-0">
         {isLoading ? (
           <div className="flex h-32 items-center justify-center">
             <RefreshCw className="h-5 w-5 animate-spin text-muted-foreground" />
@@ -296,6 +296,6 @@ export default function ChangesView({
           </div>
         )}
       </div>
-    </>
+    </div>
   );
 }

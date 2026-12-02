@@ -54,7 +54,7 @@ export default function FileTreeHeader({
   };
 
   return (
-    <div className="space-y-2 border-b border-border px-3 pb-2 pt-3 max-md:flex max-md:items-center max-md:gap-1 max-md:space-y-0 max-md:border-0 max-md:pb-2 max-md:pl-4 max-md:pr-2">
+    <div className="space-y-2 border-b border-border px-3 pb-2 pt-3 max-md:flex max-md:items-center max-md:gap-1 max-md:space-y-0 max-md:border-0 max-md:pb-2 max-md:pl-4 max-md:pr-2 land:pb-1.5 land:pt-1.5">
       {/* Title and Toolbar */}
       <div className="flex items-center justify-between max-md:contents">
         <h3 className="text-sm font-medium text-foreground max-md:hidden">{t('fileTree.files')}</h3>
@@ -215,7 +215,7 @@ export default function FileTreeHeader({
           placeholder={t('fileTree.searchPlaceholder')}
           value={searchQuery}
           onChange={(event) => onSearchQueryChange(event.target.value)}
-          className="h-8 pl-8 pr-8 text-sm max-md:h-12 max-md:rounded-2xl max-md:border-foreground/[0.08] max-md:bg-card max-md:pl-11 max-md:pr-11 max-md:text-base"
+          className="h-8 pl-8 pr-8 text-sm max-md:h-12 max-md:rounded-2xl max-md:border-foreground/[0.08] max-md:bg-card max-md:pl-11 max-md:pr-11 max-md:text-base land:h-11"
         />
         {searchQuery && (
           <Button

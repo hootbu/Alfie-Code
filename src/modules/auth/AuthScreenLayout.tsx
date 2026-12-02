@@ -31,19 +31,19 @@ export default function AuthScreenLayout({
         <div className="absolute inset-0 bg-[radial-gradient(hsl(var(--foreground)/0.04)_1px,transparent_1px)] opacity-60 [background-size:22px_22px]" />
       </div>
 
-      <div className="relative mx-auto flex min-h-full w-full max-w-md items-center justify-center p-4 py-8 max-md:items-stretch max-md:p-0">
-        <div className="w-full rounded-2xl border border-border/70 bg-card/90 p-8 shadow-[0_24px_60px_-20px_hsl(var(--foreground)/0.18)] ring-1 ring-foreground/5 backdrop-blur-xl sm:p-10 max-md:flex max-md:flex-col max-md:rounded-none max-md:border-0 max-md:bg-transparent max-md:px-6 max-md:pb-8 max-md:pt-[calc(env(safe-area-inset-top)+4.5rem)] max-md:shadow-none max-md:ring-0 max-md:backdrop-blur-none">
-          <div className="text-center max-md:text-left">
+      <div className="relative mx-auto flex min-h-full w-full max-w-md items-center justify-center p-4 py-8 max-md:items-stretch max-md:p-0 land:max-w-none land:items-center">
+        <div className="w-full rounded-2xl border border-border/70 bg-card/90 p-8 shadow-[0_24px_60px_-20px_hsl(var(--foreground)/0.18)] ring-1 ring-foreground/5 backdrop-blur-xl max-md:flex max-md:flex-col max-md:rounded-none max-md:border-0 max-md:bg-transparent max-md:px-6 max-md:pb-8 max-md:pt-[calc(env(safe-area-inset-top)+4.5rem)] max-md:shadow-none max-md:ring-0 max-md:backdrop-blur-none sm:p-10 land:flex-row land:items-center land:gap-10 land:px-16 land:py-4">
+          <div className="text-center max-md:text-left land:min-w-0 land:flex-1">
             <div className="mb-5 flex justify-center max-md:mb-7 max-md:justify-start">
               {logo ?? (
-                <img src="/logo-mark.svg" alt="Alfie Code" className="h-16 w-16 rounded-2xl max-md:h-12 max-md:w-12 max-md:rounded-[14px]" />
+                <img src="/logo.svg" alt="Alfie Code" className="h-16 w-16 rounded-2xl max-md:h-12 max-md:w-12 max-md:rounded-[14px]" />
               )}
             </div>
             <h1 className="font-serif text-3xl font-bold tracking-tight text-foreground max-md:font-sans max-md:text-[32px] max-md:font-semibold max-md:leading-tight">{title}</h1>
             <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground max-md:mx-0 max-md:max-w-none max-md:text-base">{description}</p>
           </div>
 
-          <div className="mt-8 max-md:mt-9 max-md:flex max-md:flex-1 max-md:flex-col">{children}</div>
+          <div className="mt-8 max-md:mt-9 max-md:flex max-md:flex-1 max-md:flex-col land:mt-0 land:min-w-0">{children}</div>
 
           <div className="mt-6 border-t border-border/60 pt-5 text-center max-md:hidden">
             <p className="text-xs leading-relaxed text-muted-foreground">{footerText}</p>

@@ -4,6 +4,7 @@ import type { MouseEvent } from 'react';
 import type { TFunction } from 'i18next';
 
 import { Button, LLMProviderLogo, Tooltip } from '@/shared/ui';
+import { COMPACT_LAYOUT_QUERY } from '@/shared/constants';
 import { useSessionReadState } from '@/modules/sidebar/hooks/useSessionReadState';
 import { cn } from '@/shared/utils';
 import type { ProjectSession, RecentConversationListItem, SessionRowActions } from '@/shared/types';
@@ -177,7 +178,7 @@ export default function SidebarRecentConversations({
         </div>
       )}
 
-      <div className="space-y-0.5 max-md:space-y-0">
+      <div className="space-y-0.5 max-md:space-y-0 land:grid land:grid-cols-2">
         {visibleConversations.map((conversation) => {
           const isSelected = String(selectedSession?.id ?? '') === conversation.sessionId;
           const age = formatCompactAge(conversation.lastActivity, currentTime);
@@ -204,7 +205,7 @@ export default function SidebarRecentConversations({
           };
 
           return (
-            <div key={conversation.sessionId} className="group relative">
+            <div key={conversation.sessionId} className="group relative min-w-0">
               {/*
                 * Only the amber "needs attention" dot, and the spinner below. The
                 * Projects row also has a green dot for a session touched recently,
@@ -230,7 +231,7 @@ export default function SidebarRecentConversations({
                 onClick={handleClick}
                 onContextMenu={(event) => {
                   const trigger = event.currentTarget.parentElement?.querySelector<HTMLButtonElement>('[aria-haspopup="menu"]');
-                  if (!trigger || !window.matchMedia('(max-width: 767px)').matches) {
+                  if (!trigger || !window.matchMedia(COMPACT_LAYOUT_QUERY).matches) {
                     return;
                   }
                   event.preventDefault();

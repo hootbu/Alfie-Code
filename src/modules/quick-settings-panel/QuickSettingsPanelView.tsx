@@ -131,7 +131,7 @@ function QuickSettingsPanelView({ selectedProject, onInsertCommand }: QuickSetti
   }, [close, isOpen, isPinned]);
 
   const panelBody = (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full flex-col land:grid land:grid-cols-[minmax(0,1fr)_auto] land:grid-rows-[auto_minmax(0,1fr)]">
       <QuickSettingsPanelHeader
         isPinned={isPinned}
         canPin={canPin}
@@ -143,7 +143,7 @@ function QuickSettingsPanelView({ selectedProject, onInsertCommand }: QuickSetti
         role="tabpanel"
         id={getQuickSettingsTabPanelId(activeTab)}
         aria-labelledby={getQuickSettingsTabId(activeTab)}
-        className="flex min-h-0 flex-1 flex-col"
+        className="flex min-h-0 flex-1 flex-col land:col-span-2"
       >
         {activeTab === 'settings' ? (
           <QuickSettingsContent

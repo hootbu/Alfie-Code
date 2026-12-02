@@ -100,7 +100,7 @@ export default function SidebarModals({
       {pendingDeletion?.kind === 'project' &&
         ReactDOM.createPortal(
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm max-md:items-end max-md:p-0">
-            <div className="w-full max-w-md overflow-hidden rounded-xl border border-border bg-card shadow-2xl max-md:max-w-none max-md:animate-bottom-sheet-content-show max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:bg-background max-md:font-sans max-md:shadow-none">
+            <div className="w-full max-w-md overflow-hidden rounded-xl border border-border bg-card shadow-2xl max-md:max-w-none max-md:animate-bottom-sheet-content-show max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:bg-background max-md:font-sans max-md:shadow-none land:max-h-full land:max-w-[30rem] land:overflow-y-auto">
               <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-muted-foreground/30 md:hidden" aria-hidden="true" />
               <div className="p-6 max-md:px-4 max-md:pb-4 max-md:pt-4">
                 <div className="flex items-start gap-4">
@@ -155,7 +155,7 @@ export default function SidebarModals({
       {pendingDeletion?.kind === 'session' &&
         ReactDOM.createPortal(
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm max-md:items-end max-md:p-0">
-            <div className="w-full max-w-md overflow-hidden rounded-xl border border-border bg-card shadow-2xl max-md:max-w-none max-md:animate-bottom-sheet-content-show max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:bg-background max-md:font-sans max-md:shadow-none">
+            <div className="w-full max-w-md overflow-hidden rounded-xl border border-border bg-card shadow-2xl max-md:max-w-none max-md:animate-bottom-sheet-content-show max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:bg-background max-md:font-sans max-md:shadow-none land:max-h-full land:max-w-[30rem] land:overflow-y-auto">
               <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-muted-foreground/30 md:hidden" aria-hidden="true" />
               <div className="p-6 max-md:px-4 max-md:pb-4 max-md:pt-4">
                 <div className="flex items-start gap-4">
@@ -200,7 +200,7 @@ export default function SidebarModals({
       {pendingDeletion?.kind === 'sessions' &&
         ReactDOM.createPortal(
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm max-md:items-end max-md:p-0">
-            <div className="w-full max-w-md overflow-hidden rounded-xl border border-border bg-card shadow-2xl max-md:max-w-none max-md:animate-bottom-sheet-content-show max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:bg-background max-md:font-sans max-md:shadow-none">
+            <div className="w-full max-w-md overflow-hidden rounded-xl border border-border bg-card shadow-2xl max-md:max-w-none max-md:animate-bottom-sheet-content-show max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:bg-background max-md:font-sans max-md:shadow-none land:max-h-full land:max-w-[30rem] land:overflow-y-auto">
               <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-muted-foreground/30 md:hidden" aria-hidden="true" />
               <div className="p-6 max-md:px-4 max-md:pb-4 max-md:pt-4">
                 <div className="flex items-start gap-4">

@@ -105,7 +105,7 @@ export default function PermissionRequestsBanner({
           : [request.requestId];
 
         return (
-          <Confirmation key={request.requestId} approval="pending" className="max-md:rounded-3xl max-md:border-foreground/[0.08] max-md:bg-card max-md:px-4 max-md:pb-2 max-md:pt-[18px] max-md:shadow-none">
+          <Confirmation key={request.requestId} approval="pending" className="max-md:rounded-3xl max-md:border-foreground/[0.08] max-md:bg-card max-md:px-4 max-md:pb-2 max-md:pt-[18px] max-md:shadow-none land:grid land:grid-cols-[auto_minmax(0,1fr)] land:items-center land:gap-x-3 land:gap-y-2.5 land:pb-3 land:pl-4 land:pr-3 land:pt-3">
             <ConfirmationTitle className="flex items-start gap-3">
               <ShieldAlertIcon className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground max-md:hidden" />
               <ConfirmationRequest>
@@ -138,7 +138,7 @@ export default function PermissionRequestsBanner({
             </ConfirmationTitle>
 
             {rawInput && (
-              <pre className="mb-3.5 mt-2.5 hidden max-h-24 overflow-hidden whitespace-pre-wrap break-all rounded-xl bg-background px-3 py-2.5 font-mono text-[13px] leading-snug text-foreground max-md:block">
+              <pre className="mb-3.5 mt-2.5 hidden max-h-24 overflow-hidden whitespace-pre-wrap break-all rounded-xl bg-background px-3 py-2.5 font-mono text-[13px] leading-snug text-foreground max-md:block land:my-0 land:max-h-16 land:overflow-y-auto">
                 {rawInput}
               </pre>
             )}
@@ -154,11 +154,11 @@ export default function PermissionRequestsBanner({
               </details>
             )}
 
-            <ConfirmationActions className="max-md:grid max-md:w-full max-md:grid-cols-[1fr_1.4fr]">
+            <ConfirmationActions className="max-md:grid max-md:w-full max-md:grid-cols-[1fr_1.4fr] land:col-span-2 land:grid-cols-[minmax(0,1fr)_140px_180px]">
               <ConfirmationAction
                 variant="outline"
                 onClick={() => handlePermissionDecision(request.requestId, { allow: false, message: t('chat:misc.userDeniedTool') })}
-                className="h-8 px-3 text-sm max-md:h-12 max-md:rounded-full max-md:border-0 max-md:bg-muted max-md:text-[15px] max-md:font-semibold"
+                className="h-8 px-3 text-sm max-md:h-12 max-md:rounded-full max-md:border-0 max-md:bg-muted max-md:text-[15px] max-md:font-semibold land:h-11"
               >
                 {t('chat:permissionBanner.deny', { defaultValue: 'Deny' })}
               </ConfirmationAction>
@@ -166,7 +166,7 @@ export default function PermissionRequestsBanner({
                 <ConfirmationAction
                   variant="outline"
                   onClick={() => handlePermissionDecision(request.requestId, { allow: true, rememberEntry: 'always' })}
-                  className="h-8 px-3 text-sm max-md:h-11 max-md:rounded-full max-md:text-sm max-md:order-last max-md:col-span-2 max-md:border-0 max-md:bg-transparent max-md:font-medium max-md:text-muted-foreground"
+                  className="h-8 px-3 text-sm max-md:order-last max-md:col-span-2 max-md:h-11 max-md:rounded-full max-md:border-0 max-md:bg-transparent max-md:text-sm max-md:font-medium max-md:text-muted-foreground land:order-first land:col-span-1"
                 >
                   {t('chat:agentPrompts.alwaysAllow', { defaultValue: 'Always allow' })}
                 </ConfirmationAction>
@@ -180,7 +180,7 @@ export default function PermissionRequestsBanner({
                     handlePermissionDecision(matchingRequestIds, { allow: true, rememberEntry: permissionEntry });
                   }}
                   disabled={!permissionEntry}
-                  className="h-8 px-3 text-sm max-md:h-11 max-md:rounded-full max-md:text-sm max-md:order-last max-md:col-span-2 max-md:border-0 max-md:bg-transparent max-md:font-medium max-md:text-muted-foreground"
+                  className="h-8 px-3 text-sm max-md:order-last max-md:col-span-2 max-md:h-11 max-md:rounded-full max-md:border-0 max-md:bg-transparent max-md:text-sm max-md:font-medium max-md:text-muted-foreground land:order-first land:col-span-1"
                 >
                   {rememberLabel}
                 </ConfirmationAction>
@@ -188,7 +188,7 @@ export default function PermissionRequestsBanner({
               <ConfirmationAction
                 variant="default"
                 onClick={() => handlePermissionDecision(request.requestId, { allow: true })}
-                className="h-8 px-3 text-sm max-md:h-12 max-md:rounded-full max-md:text-[15px] max-md:!bg-foreground max-md:font-semibold max-md:!text-background"
+                className="h-8 px-3 text-sm max-md:h-12 max-md:rounded-full max-md:!bg-foreground max-md:text-[15px] max-md:font-semibold max-md:!text-background land:h-11"
               >
                 {t('chat:permissionBanner.allowOnce', { defaultValue: 'Allow once' })}
               </ConfirmationAction>

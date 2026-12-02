@@ -164,7 +164,7 @@ function SidebarProjectItem({
   };
 
   return (
-    <div className={cn('md:space-y-1', isDeleting && 'opacity-50 pointer-events-none')}>
+    <div className={cn('min-w-0 md:space-y-1', isExpanded && 'land:col-span-2', isDeleting && 'opacity-50 pointer-events-none')}>
       <div className="sticky top-0 z-10 md:group group">
         {isCompact && (
         <div className="bg-background">

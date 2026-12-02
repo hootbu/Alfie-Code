@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 import type { SidebarProjectListProps } from '@/shared/types';
-import { getPageTitle } from '@/shared/utils';
+import { cn, getPageTitle } from '@/shared/utils';
 import SidebarProjectItem from '@/modules/sidebar/SidebarProjectItem';
 import SidebarProjectsState from '@/modules/sidebar/SidebarProjectsState';
 
@@ -71,7 +71,7 @@ export default function SidebarProjectList({
   const showProjects = !isLoading && projects.length > 0 && filteredProjects.length > 0;
 
   return (
-      <div className="pb-safe-area-inset-bottom md:space-y-1">
+      <div className={cn('pb-safe-area-inset-bottom md:space-y-1', showProjects && 'land:grid land:grid-cols-2 land:items-start')}>
         {!showProjects
           ? state
           : filteredProjects.map((project) => {

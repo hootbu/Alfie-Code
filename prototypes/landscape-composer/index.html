@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobil · bütün ekranlar yatayda</title>
+<style>
+:root {
+  --s: 1; --hl: 38 92% 55%;
+  --ui-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --ui-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --font-sans: "Encode Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+html[data-theme="dark"] {
+  --ui-bg: #07080b; --ui-fg: #e9edf3; --ui-muted: #98a1b0; --ui-line: rgba(255,255,255,.07);
+  --ui-hover: rgba(255,255,255,.035); --ui-active: rgba(255,255,255,.055); --ui-chip: rgba(255,255,255,.07);
+  --ui-accent: hsl(38 92% 62%); --ui-warn-bg: hsl(38 55% 16% / .55); --ui-warn-fg: hsl(38 95% 66%);
+}
+html[data-theme="light"] {
+  --ui-bg: #dde2e9; --ui-fg: #111722; --ui-muted: #4f5868; --ui-line: rgba(12,24,48,.1);
+  --ui-hover: rgba(12,24,48,.04); --ui-active: rgba(255,255,255,.7); --ui-chip: rgba(12,24,48,.07);
+  --ui-accent: hsl(30 99% 30%); --ui-warn-bg: hsl(42 95% 91%); --ui-warn-fg: hsl(30 95% 30%);
+}
+html[data-theme="dark"] {
+  --background: hsl(0 0% 8%); --foreground: hsl(40 8% 93%); --card: hsl(0 0% 12%); --border: hsl(0 0% 17%);
+  --muted: hsl(0 0% 17%); --muted-foreground: hsl(0 0% 60%); --primary: hsl(40 8% 93%); --primary-foreground: hsl(0 0% 8%);
+}
+html[data-theme="light"] {
+  --background: hsl(44 22% 96%); --foreground: hsl(36 25% 4%); --card: #fff; --border: hsl(44 14% 87%);
+  --muted: hsl(44 15% 91%); --muted-foreground: hsl(40 5% 44%); --primary: hsl(36 25% 4%); --primary-foreground: hsl(44 22% 96%);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: var(--ui-font); -webkit-font-smoothing: antialiased; background: var(--ui-bg); color: var(--ui-fg); overflow: hidden; }
+::selection { background: hsl(var(--hl) / .35); }
+button { font: inherit; color: inherit; }
+p, h1, h2, h3, h4 { margin: 0; }
+
+.topbar { height: 60px; display: flex; align-items: center; gap: 20px; padding: 0 28px; border-bottom: 1px solid var(--ui-line); }
+.tb-title { display: flex; flex-direction: column; gap: 4px; }
+.tb-title b { font-size: 15px; font-weight: 700; line-height: 1.1; letter-spacing: -.2px; }
+.tb-title span { font-size: 12px; color: var(--ui-muted); }
+.tb-spacer { flex: 1; }
+.seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--ui-chip); }
+.seg button { border: 0; background: none; cursor: pointer; padding: 7px 13px; border-radius: 7px; font-size: 12.5px; font-weight: 600; color: var(--ui-muted); transition: background-color .15s, color .15s; }
+.seg button[aria-pressed="true"] { background: var(--ui-active); color: var(--ui-fg); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.keys { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ui-muted); white-space: nowrap; }
+kbd { font: 600 11px/1 var(--ui-mono); padding: 3px 6px; border-radius: 5px; border: 1px solid var(--ui-line); background: var(--ui-chip); color: var(--ui-fg); }
+
+.stage { height: calc(100% - 60px); display: flex; gap: 28px; padding: 16px 28px 18px; }
+.phones { flex: 1; min-width: 0; display: flex; justify-content: center; gap: 40px; }
+.col { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.col-label { height: 18px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ui-muted); }
+.col-label.is-new { color: var(--ui-accent); }
+.col-label i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.device-wrap { position: relative; width: calc(var(--w) * var(--s)); height: calc(var(--h) * var(--s)); flex: none; }
+
+.notes { width: 380px; flex: none; overflow-y: auto; padding: 2px 6px 28px 0; scrollbar-width: thin; }
+.notes-intro { margin: 0 0 14px; font-size: 13px; line-height: 1.55; color: var(--ui-muted); }
+.note { display: grid; grid-template-columns: 26px 1fr; gap: 12px; width: 100%; padding: 13px 14px 14px; border: 1px solid transparent; border-radius: 14px; background: none; text-align: left; cursor: pointer; transition: background-color .15s, border-color .15s; }
+.note:hover { background: var(--ui-hover); }
+.note[aria-pressed="true"] { background: var(--ui-hover); border-color: hsl(var(--hl) / .5); }
+.note:focus-visible { outline: 2px solid hsl(var(--hl)); outline-offset: 2px; }
+.note .num { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--ui-chip); color: var(--ui-fg); transition: background-color .15s, color .15s; }
+.note[aria-pressed="true"] .num { background: hsl(var(--hl)); color: hsl(222 47% 6%); }
+.note .h { display: block; margin: 4px 0 5px; font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--ui-fg); }
+.note .b { display: block; font-size: 13px; line-height: 1.55; color: var(--ui-muted); }
+.note .w { display: block; margin-top: 9px; padding: 8px 10px; border-radius: 9px; background: var(--ui-warn-bg); color: var(--ui-warn-fg); font-size: 12.5px; line-height: 1.5; }
+.note .m { color: var(--ui-fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+.keep { margin-top: 12px; padding: 13px 14px; border-radius: 14px; border: 1px dashed var(--ui-line); font-size: 12.5px; line-height: 1.55; color: var(--ui-muted); }
+.keep b { color: var(--ui-fg); font-weight: 600; }
+
+.device {
+  position: absolute; top: 0; left: 0; width: var(--w); height: var(--h);
+  transform: scale(var(--s)); transform-origin: 0 0;
+  border-radius: 44px; overflow: hidden; isolation: isolate;
+  background: var(--background); color: var(--foreground); font-family: var(--font-sans);
+  box-shadow: 0 0 0 10px #141519, 0 0 0 11px #2c2e35, 0 40px 80px -24px rgba(0,0,0,.55);
+}
+.scroller { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: none; }
+.scroller::-webkit-scrollbar { display: none; }
+.content { position: relative; padding: 62px 16px 48px; }
+.sb { position: absolute; top: 0; left: 0; right: 0; height: 62px; z-index: 40; pointer-events: none; }
+.sb .t { position: absolute; left: 52px; top: 22px; font: 600 17px/1 -apple-system, "SF Pro Text", sans-serif; letter-spacing: -.2px; }
+.sb .isl { position: absolute; top: 11px; left: 50%; width: 124px; height: 36px; margin-left: -62px; border-radius: 20px; background: #000; }
+.sb .r { position: absolute; right: 34px; top: 22px; display: flex; align-items: center; gap: 6px; }
+.hi { position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: var(--foreground); z-index: 60; pointer-events: none; }
+.ring { position: absolute; z-index: 25; pointer-events: none; border-radius: 13px; border: 2px solid hsl(var(--hl)); box-shadow: 0 0 0 5px hsl(var(--hl) / .16); animation: ring-in .32s cubic-bezier(.23,1,.32,1) both; }
+.ring i { position: absolute; top: -12px; left: -12px; width: 22px; height: 22px; border-radius: 50%; background: hsl(var(--hl)); color: hsl(222 47% 6%); font: 700 11px/22px var(--ui-font); font-style: normal; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+@keyframes ring-in { from { opacity: 0; transform: scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { .ring { animation: none; } .note, .seg button { transition: none; } }
+
+.device { border-radius: 36px; }
+.phones.land { flex-direction: column; align-items: center; gap: 18px; justify-content: flex-start; }
+.content { padding: 0; height: 100%; }
+.screen { position: relative; height: var(--h); overflow: hidden; }
+.app { position: absolute; left: 0; right: 0; top: var(--st); bottom: 24px; display: flex; overflow: hidden; background: var(--background); }
+.sb { height: var(--st); font: 500 13px/1 Roboto, system-ui, sans-serif; }
+.sb .t { left: 28px; top: calc(var(--st) / 2 - 6px); font: inherit; }
+.sb .r { right: 28px; top: calc(var(--st) / 2 - 6px); }
+.hi { bottom: 10px; width: 108px; height: 4px; margin-left: -54px; opacity: .7; }
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
+.ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.mut { color: var(--muted-foreground); }
+.msgs { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding: 12px; }
+.mcol { width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.bub { align-self: flex-end; max-width: 80%; padding: 10px 16px; border-radius: 22px 22px 6px 22px; background: var(--muted); font-size: 16px; line-height: 1.375; }
+.ans { font: 16px/1.5 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+.d .bub { max-width: 448px; padding: 8px 16px; border-radius: 16px 16px 6px 16px; border: 1px solid color-mix(in srgb, var(--border) 60%, transparent); background: color-mix(in srgb, var(--muted) 60%, transparent); font: 14px/1.6 Merriweather, Georgia, serif; }
+.d .ans { font: 14px/1.7 Merriweather, Georgia, serif; }
+.d .msgs { padding: 16px; }
+.mh { display: flex; align-items: center; gap: 2px; padding: 8px 8px 6px 4px; border-bottom: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent); flex: none; }
+.mh .ib { width: 44px; height: 44px; display: grid; place-items: center; flex: none; }
+.mh .tt { flex: 1; min-width: 0; padding-left: 4px; }
+.mh .tt b { display: block; font-size: 16px; line-height: 1.25; font-weight: 600; letter-spacing: -.3px; }
+.mh .tt span { display: block; font-size: 13px; line-height: 1.25; margin-top: 1px; color: var(--muted-foreground); }
+.mh.one { padding: 2px 8px 2px 4px; }
+.mh.one .tt { display: flex; align-items: baseline; gap: 10px; }
+.mh.one .tt b, .mh.one .tt span { margin: 0; }
+.mh.one .tt span { flex: none; }
+.dh { display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); flex: none; }
+.dh .tt { flex: 1 1 0; min-width: 0; max-width: 34%; }
+.dh .tt b { display: block; font-size: 14px; line-height: 1.25; font-weight: 600; }
+.dh .tt span { display: block; font-size: 11px; line-height: 1.25; color: var(--muted-foreground); }
+.dh .sp { flex: 1; }
+.pill { display: flex; gap: 2px; padding: 2px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--border) 40%, transparent); background: color-mix(in srgb, var(--muted) 50%, transparent); }
+.pill span { height: 32px; padding: 0 10px; display: flex; align-items: center; gap: 6px; border-radius: 6px; font-size: 12px; font-weight: 500; color: var(--muted-foreground); }
+.pill .on { background: var(--background); color: var(--foreground); }
+.side { width: 288px; flex: none; border-right: 1px solid color-mix(in srgb, var(--border) 50%, transparent); display: flex; flex-direction: column; overflow: hidden; }
+.side .hd { padding: 12px 12px 8px; flex: none; }
+.side .lg { display: flex; align-items: center; gap: 10px; height: 28px; font-size: 14px; font-weight: 700; }
+.side .lg i { width: 28px; height: 28px; border-radius: 8px; background: #3b82f6; display: grid; place-items: center; color: hsl(0 0% 8%); }
+.side .lg u { flex: 1; }
+.side .tabs { margin-top: 10px; display: flex; padding: 2px; border-radius: 8px; background: color-mix(in srgb, var(--muted) 50%, transparent); font-size: 12px; }
+.side .tabs span { flex: 1; height: 28px; display: grid; place-items: center; border-radius: 6px; color: var(--muted-foreground); }
+.side .tabs .on { background: var(--background); color: var(--foreground); }
+.side .se { margin-top: 8px; height: 36px; border-radius: 12px; background: color-mix(in srgb, var(--muted) 50%, transparent); display: flex; align-items: center; padding: 0 12px; font-size: 14px; color: var(--muted-foreground); }
+.side .ls { flex: 1; min-height: 0; overflow: hidden; padding: 6px 8px; border-top: 1px solid var(--border); }
+.side .ls div { height: 40px; display: flex; align-items: center; padding: 0 8px; font-size: 14px; }
+.side .ft { flex: none; padding: 6px 8px 8px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted-foreground); }
+.side .ft div { height: 32px; display: flex; align-items: center; padding: 0 10px; }
+.side .ft small { display: block; text-align: center; font-size: 10px; padding: 8px; opacity: .5; }
+.foot { flex: none; padding: 0 12px 16px; position: relative; }
+.foot.l { padding-bottom: 12px; }
+.cw { position: relative; margin: 0 auto; width: 100%; }
+.cm { position: relative; border-radius: 28px; border: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent); background: var(--card); overflow: hidden; }
+.att { margin: 12px 12px 0; border-radius: 12px; background: color-mix(in srgb, var(--muted) 40%, transparent); padding: 8px; }
+.thumb { position: relative; width: 80px; height: 80px; border-radius: 12px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--border) 50%, transparent); }
+.thumb .shot { zoom: .216; position: absolute; top: 0; left: 0; height: 360px; overflow: clip; }
+.thumb .x { position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: color-mix(in srgb, var(--background) 90%, transparent); display: grid; place-items: center; }
+.ta { padding: 16px 100px 16px 56px; font-size: 16px; line-height: 24px; }
+.plus { position: absolute; left: 6px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; z-index: 10; }
+.plus.open svg { transform: rotate(45deg); }
+.fr { position: absolute; right: 0; bottom: 0; padding: 6px; display: flex; gap: 6px; }
+.ring30 { width: 44px; height: 44px; display: grid; place-items: center; position: relative; color: var(--muted-foreground); }
+.ring30 svg { transform: rotate(-90deg); }
+.ring30 b { position: absolute; font-size: 9px; font-weight: 600; }
+.send { width: 44px; height: 44px; border-radius: 50%; background: var(--foreground); color: var(--background); display: grid; place-items: center; }
+.oft { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 0; border-top: 1px solid color-mix(in srgb, var(--border) 30%, transparent); padding: 8px 12px; }
+.oft .a { display: flex; align-items: center; gap: 4px; }
+.oft .b { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.o32 { width: 32px; height: 32px; display: grid; place-items: center; position: relative; }
+.o32 em { position: absolute; right: -4px; top: -4px; width: 16px; height: 16px; border-radius: 50%; background: var(--primary); color: var(--primary-foreground); font: 700 10px/16px var(--font-sans); text-align: center; }
+.o44 { height: 44px; min-width: 44px; border-radius: 22px; display: grid; place-items: center; background: color-mix(in srgb, var(--foreground) 6%, transparent); font-size: 13px; font-weight: 500; }
+.o44.w { padding: 0 14px; }
+.o44.warn { background: rgba(217,119,87,.1); color: #d97757; }
+.o44.off { opacity: .4; }
+.pop { position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); border-radius: 20px; border: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent); background: var(--card); padding: 8px; box-shadow: 0 12px 40px -12px rgba(0,0,0,.25); z-index: 20; }
+.pop .r { min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-radius: 16px; font-size: 15px; }
+.pop .r .lb { flex: 1; }
+.pop .r .v { font-size: 15px; color: var(--muted-foreground); max-width: 150px; }
+.pop .r .v.warn { color: #d97757; }
+.pop .r.off { opacity: .5; }
+.pop hr { border: 0; height: 1px; margin: 6px 12px; background: color-mix(in srgb, var(--foreground) 8%, transparent); }
+.pop.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }
+.pop.two hr { display: none; }
+.dfoot { flex: none; padding: 0 16px 24px; }
+.dcm { border-radius: 12px; border: 1px solid color-mix(in srgb, var(--border) 50%, transparent); background: color-mix(in srgb, var(--card) 80%, transparent); overflow: hidden; }
+.dta { height: 64px; padding: 8px 16px; font-size: 14px; line-height: 24px; color: rgb(75 85 99); }
+.dft { display: flex; align-items: center; gap: 4px; border-top: 1px solid color-mix(in srgb, var(--border) 30%, transparent); padding: 8px 12px; }
+.dft .ch { height: 32px; padding: 0 8px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--border) 60%, transparent); background: color-mix(in srgb, var(--muted) 40%, transparent); font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 6px; }
+.dft .ch.warn { border-color: rgba(194,65,12,.4); color: #fb923c; }
+.dft .sd { width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center; background: #3b82f6; color: hsl(0 0% 8%); opacity: .5; }
+
+.shot { width: 360px; height: 640px; background: #fff; color: #111; font-family: Roboto, "Helvetica Neue", Arial, sans-serif; position: relative; flex: none; }
+.shot .bar { height: 56px; background: #1f6f5c; color: #fff; display: flex; align-items: center; padding: 0 16px; font-size: 18px; font-weight: 600; }
+.shot .item { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #eee; }
+.shot .pic { width: 44px; height: 44px; border-radius: 8px; background: #e8e2d6; flex: none; }
+.shot .nm { flex: 1; min-width: 0; font-size: 15px; }
+.shot .nm small { display: block; color: #777; font-size: 13px; margin-top: 2px; }
+.shot .pr { width: 64px; white-space: nowrap; font-size: 15px; font-weight: 600; text-align: right; }
+.shot .tot { display: flex; justify-content: space-between; padding: 18px 16px; font-size: 17px; font-weight: 700; }
+.shot .btn { position: absolute; left: 16px; right: 16px; bottom: 20px; height: 48px; border-radius: 24px; background: #1f6f5c; color: #fff; display: grid; place-items: center; font-weight: 600; }
+
+.row { display: flex; align-items: center; } .g8 { gap: 8px; } .f1 { flex: 1; min-width: 0; }
+.scenesel { height: 34px; border-radius: 10px; border: 1px solid var(--ui-line); background: var(--ui-chip); color: var(--ui-fg); padding: 0 10px; font: 600 13px var(--ui-font); }
+.scenesel option { color: #111; }
+.grp { margin: 16px 0 4px 14px; font-size: 11.5px; font-weight: 700; color: var(--ui-muted); }
+.card { border-radius: 20px; background: var(--card); overflow: hidden; }
+.card > * + * { border-top: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent); }
+.it { min-height: 56px; display: flex; align-items: center; gap: 16px; padding: 0 16px; font-size: 15px; }
+.it .sm { display: block; font-size: 13px; color: var(--muted-foreground); line-height: 1.35; margin-top: 2px; }
+.it.on { background: var(--muted); }
+.it.c44 { min-height: 48px; }
+.inp { height: 48px; border-radius: 16px; background: var(--card); border: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent); display: flex; align-items: center; gap: 10px; padding: 0 16px; font-size: 16px; color: var(--muted-foreground); min-width: 0; }
+.btn { height: 48px; border-radius: 24px; padding: 0 20px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 600; background: var(--muted); flex: none; }
+.btn.p { background: var(--foreground); color: var(--background); }
+.btn.s { height: 44px; border-radius: 22px; font-size: 14px; }
+.tag { height: 36px; border-radius: 18px; padding: 0 16px; display: flex; align-items: center; font-size: 14px; background: var(--muted); color: var(--muted-foreground); flex: none; font-weight: 500; }
+.tag.on { background: var(--foreground); color: var(--background); }
+.tabsu { display: flex; gap: 24px; flex: none; }
+.tabsu span { height: 40px; display: flex; align-items: center; font-size: 15px; font-weight: 500; color: var(--muted-foreground); border-bottom: 2px solid transparent; }
+.tabsu .on { color: var(--foreground); border-color: var(--foreground); }
+.scr { flex: 1; min-height: 0; min-width: 0; overflow: auto; scrollbar-width: none; }
+.two { display: grid; grid-template-columns: 1fr 1fr; }
+.prj { min-height: 68px; display: flex; align-items: center; gap: 12px; padding: 0 20px; }
+.prj b { display: block; font-size: 17px; font-weight: 500; } .prj span span { font-size: 14px; color: var(--muted-foreground); }
+.lab { font-size: 13px; color: var(--muted-foreground); margin-bottom: 8px; }
+.hd2 { font-size: 13px; color: var(--muted-foreground); padding: 0 4px 8px; }
+.tgl { width: 44px; height: 26px; border-radius: 13px; background: var(--foreground); position: relative; flex: none; } .tgl::after { content: ""; position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--background); }
+.tgl.off { background: color-mix(in srgb, var(--foreground) 20%, transparent); } .tgl.off::after { right: auto; left: 3px; }
+.term { background: var(--card); font: 12px/1.5 ui-monospace, Menlo, monospace; padding: 8px 12px; white-space: pre; overflow: hidden; flex: 1; min-height: 0; min-width: 0; }
+.term i { font-style: normal; color: #d97757; }
+.code { font: 13px/1.55 ui-monospace, Menlo, monospace; padding: 8px 12px; white-space: pre; overflow: hidden; flex: 1; min-height: 0; min-width: 0; }
+.code u { display: inline-block; width: 28px; text-decoration: none; color: var(--muted-foreground); }
+.key { height: 44px; min-width: 44px; padding: 0 12px; border-radius: 22px; background: var(--muted); display: grid; place-items: center; font-size: 13px; font-weight: 600; flex: none; }
+.fr44 { min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 16px; font-size: 15px; }
+.st { width: 24px; height: 24px; border-radius: 12px; background: var(--muted); display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--muted-foreground); }
+.cb { width: 20px; height: 20px; border-radius: 6px; background: var(--foreground); flex: none; }
+.tk { border-radius: 20px; background: var(--card); padding: 12px 16px; font-size: 15px; line-height: 1.35; } .tk small { display: block; font-size: 13px; color: var(--muted-foreground); margin-bottom: 2px; }
+.dtop { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-bottom: 1px solid var(--border); font-size: 13px; flex: none; }
+.db { height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border); display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; flex: none; }
+.db.p { background: #3b82f6; color: #0d0d0d; border-color: transparent; }
+.veil { position: absolute; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 28px 28px 0 0; background: var(--background); }
+.page { position: absolute; inset: 0; background: var(--background); display: flex; flex-direction: column; overflow: hidden; }
+.ttl { height: 56px; display: flex; align-items: center; gap: 4px; padding: 0 16px 0 4px; font-size: 20px; font-weight: 600; flex: none; }
+.ttl.s { height: 48px; } .ttl .ic { flex: none; }
+.web { background: #fff; color: #111; overflow: hidden; }
+
+.ed { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ed-top { height: 56px; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 8px; }
+.tx { height: 44px; padding: 0 14px; display: flex; align-items: center; font-size: 16px; }
+.ic { width: 44px; height: 44px; display: grid; place-items: center; }
+.ic.off { opacity: .4; }
+.done { height: 40px; padding: 0 20px; border-radius: 20px; background: var(--foreground); color: var(--background); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; }
+.ed-area { flex: 1; min-height: 0; margin: 12px 16px; display: grid; place-items: center; }
+.ed-img { border-radius: 4px; overflow: hidden; }
+.ed-colors { height: 56px; flex: none; display: flex; justify-content: center; gap: 4px; }
+.sw { width: 44px; height: 44px; display: grid; place-items: center; }
+.sw i { width: 28px; height: 28px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 1px rgba(127,127,127,.35); }
+.sw.on i { box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--foreground); }
+.ed-tools { height: 84px; flex: none; margin: 8px 16px 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tool { border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px; color: var(--muted-foreground); }
+.tool.on { background: var(--muted); color: var(--foreground); font-weight: 600; }
+.ed.land { flex-direction: row; padding: 12px; }
+.ed.land .railL, .ed.land .railR { width: 104px; flex: none; display: flex; flex-direction: column; }
+.ed.land .railL .tx { justify-content: center; padding: 0; }
+.ed.land .tools { flex: 1; margin-top: 8px; display: grid; grid-template-rows: repeat(4, 1fr); gap: 6px; }
+.ed.land .tool { gap: 4px; }
+.ed.land .ur { display: flex; justify-content: center; margin-top: 4px; }
+.ed.land .cols { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.ed.land .ed-area { margin: 0 16px; }
+@media (max-width: 900px) {
+  body { overflow: auto; }
+  .topbar { height: auto; flex-wrap: wrap; gap: 10px; padding: 12px 16px; }
+  .tb-spacer, .keys { display: none; }
+  .stage { height: auto; flex-direction: column; padding: 16px; }
+  .phones, .phones.land { flex: none; flex-direction: column; align-items: center; gap: 28px; }
+  .notes { width: 100%; overflow: visible; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="tb-title">
+    <b>Mobil · bütün ekranlar yatayda</b>
+    <span>Alfie Android · 412×915 pt dikey, 915×412 pt yatay · örnek veri</span>
+  </div>
+  <div class="tb-spacer"></div>
+  <select class="scenesel" id="scenes" aria-label="Ekran"></select>
+  <div class="keys"><kbd>1</kbd>–<kbd id="kmax"></kbd> madde <kbd>T</kbd> tema</div>
+  <div class="seg" role="group" aria-label="Tema">
+    <button type="button" data-theme-btn="dark" aria-pressed="true">Koyu</button>
+    <button type="button" data-theme-btn="light" aria-pressed="false">Açık</button>
+  </div>
+</header>
+<main class="stage">
+  <div class="phones">
+    <figure class="col"><figcaption class="col-label"><i></i>Şimdiki</figcaption><div class="device-wrap"><div class="device" id="dev-now"></div></div></figure>
+    <figure class="col"><figcaption class="col-label is-new"><i></i>Önerilen</figcaption><div class="device-wrap"><div class="device" id="dev-new"></div></div></figure>
+  </div>
+  <aside class="notes" id="notes" aria-label="Öneriler"></aside>
+</main>
+<script>
+(function () {
+  var DATA = {
+    title: "Sepette fiyat sütunu kesiliyor", project: "kahve-dukkani",
+    q: "Sepet ekranında fiyat kesiliyor, şuna bakar mısın?",
+    a: "Sepet bileşenindeki fiyat sütunu sabit genişlikte, uzun tutarlar bu yüzden kesiliyor. Sütunu içeriğe göre genişletip testleri çalıştırdım, 14 testin hepsi geçti. Ekran görüntüsü atarsan diğer satırlara da bakayım.",
+    draft: "Bu ekranda da aynı sorun var",
+    model: "Opus 5.5", perm: "İzinleri Atla", tokens: "84K", pct: 42, cmds: 42,
+    projects: ["kahve-dukkani", "ClaudeDashboard", "vault-notlari", "rezervasyon-paneli-yonetim"],
+    items: [
+      { n: "Filtre kahve 250 g", d: "Etiyopya, orta kavrum", p: "₺189,90" },
+      { n: "Seramik kupa", d: "Mat siyah, 350 ml", p: "₺1.249," },
+      { n: "Kahve öğütücü", d: "Manuel, paslanmaz çelik", p: "₺2.785," },
+    ],
+    total: "₺4.224,80",
+  };
+  var SCENES = [
+    { k: "menu", label: "+ menüsü", W: 412, H: 915, st: 36 },
+    { k: "chat", label: "Yatay sohbet", W: 915, H: 412, st: 24 },
+    { k: "land", label: "Yatay + menüsü", W: 915, H: 412, st: 24 },
+    { k: "edit", label: "Yatay editör", W: 915, H: 412, st: 24 },
+    { k: "list", label: "Projeler", W: 915, H: 412, st: 24 },
+    { k: "set", label: "Ayarlar", W: 915, H: 412, st: 24 },
+    { k: "shell", label: "Terminal", W: 915, H: 412, st: 24 },
+    { k: "files", label: "Dosyalar", W: 915, H: 412, st: 24 },
+    { k: "code", label: "Dosya düzenleyici", W: 915, H: 412, st: 24 },
+    { k: "git", label: "Kaynak Kontrolü", W: 915, H: 412, st: 24 },
+    { k: "task", label: "Görevler", W: 915, H: 412, st: 24 },
+    { k: "brow", label: "Tarayıcı", W: 915, H: 412, st: 24 },
+    { k: "quick", label: "Hızlı Ayarlar", W: 915, H: 412, st: 24 },
+    { k: "wiz", label: "Yeni Proje", W: 915, H: 412, st: 24 },
+    { k: "login", label: "Giriş", W: 915, H: 412, st: 24 },
+    { k: "perm", label: "İzin kartı", W: 915, H: 412, st: 24 },
+    { k: "ask", label: "Soru kartı", W: 915, H: 412, st: 24 },
+    { k: "share", label: "Paylaş", W: 915, H: 412, st: 24 },
+    { k: "dlg", label: "Pencereler", W: 915, H: 412, st: 24 },
+  ];
+  function dn(k) { return ' data-n="' + k + '"'; }
+  var I = {
+    x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+    undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>', redo: '<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',
+    crop: '<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>', sq: '<rect width="18" height="18" x="3" y="3" rx="2"/>',
+    arrow: '<path d="M13 5H19V11"/><path d="M19 5L5 19"/>', pen: '<path d="M21.2 6.8a1 1 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.8L2 21.4a.5.5 0 0 0 .6.6l4.4-1.3a2 2 0 0 0 .8-.5z"/><path d="m15 5 4 4"/>',
+    clip: '<path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>',
+    erase: '<path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/>',
+    msg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    warn: '<path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+    act: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>', bot: '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/>',
+    send: '<path d="M3.7 3.6a.5.5 0 0 0-.7.6L5.500 12 3 19.800a.5.5 0 0 0 .7.6l17.500-8a.5.5 0 0 0 0-.9z"/><path d="M6 12h16"/>',
+    back: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>', more: '<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>',
+    term: '<path d="m4 17 6-6-6-6"/><path d="M12 19h8"/>', folder: '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+    git: '<path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/>', chev: '<path d="m9 18 6-6-6-6"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900 7 7M17 17l2.100 2.100M4.900 19.100 7 17M17 7l2.100-2.100"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/>', fplus: '<path d="M12 10v6M9 13h6"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>', file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>', save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>', upl: '<path d="M12 15V3M7 8l5-5 5 5M5 21h14"/>', dl: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>', ref: '<path d="M3 12a9 9 0 0 1 15-6.700L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.700L3 16"/><path d="M8 16H3v5"/>', trash: '<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>', down: '<path d="m6 9 6 6 6-6"/>', filt: '<path d="M22 3H2l8 9.500V19l4 2v-8.500z"/>', exp: '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>', stop: '<rect x="4" y="4" width="16" height="16" rx="2"/>', shld: '<path d="M20 13c0 5-3.500 7.500-8 9-4.500-1.500-8-4-8-9V5l8-3 8 3z"/>', shr: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.600 13.500 6.800 4M15.400 6.500l-6.800 4"/>', check: '<path d="M20 6 9 17l-5-5"/>', copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
+  };
+  function ic(k, sz, w) { sz = sz || 22; return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round">' + I[k] + "</svg>"; }
+  function shot() {
+    return '<div class="shot"><div class="bar">Sepetim</div>' + DATA.items.map(function (it) { return '<div class="item"><span class="pic"></span><span class="nm">' + it.n + "<small>" + it.d + '</small></span><span class="pr">' + it.p + "</span></div>"; }).join("") +
+      '<div class="tot"><span>Toplam</span><span>' + DATA.total + '</span></div><div class="btn">Ödemeye geç</div></div>';
+  }
+  function msgs(w, n) { return '<div class="msgs"' + (n ? dn(n) : "") + '><div class="mcol"' + (w ? ' style="max-width:' + w + 'px"' : "") + '><div class="bub">' + DATA.q + '</div><div class="ans">' + DATA.a + "</div></div></div>"; }
+  function mhead(one, n) { return '<div class="mh' + (one ? " one" : "") + '"' + (n ? dn(n) : "") + '><span class="ib">' + ic("back", 24) + '</span><div class="tt"><b class="ell">' + DATA.title + "</b><span>" + DATA.project + '</span></div><span class="ib">' + ic("more") + "</span></div>"; }
+  function ring() { var c = 69.115; return '<span class="ring30"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3"><circle cx="15" cy="15" r="11" stroke-opacity=".2"/><circle cx="15" cy="15" r="11" stroke-linecap="round" stroke-dasharray="' + c + '" stroke-dashoffset="' + c * (1 - DATA.pct / 100) + '"/></svg><b>' + DATA.pct + "</b></span>"; }
+  function att() { return '<div class="att"><div class="thumb">' + shot() + '<span class="x">' + ic("x", 12) + "</span></div></div>"; }
+  function fr() { return '<div class="fr">' + ring() + '<span class="send">' + ic("send", 16) + "</span></div>"; }
+  function rows(two, n) {
+    function r(i, l, v, c, k) { return '<div class="r"' + (k ? dn(k) : "") + ">" + ic(i, 20) + '<span class="lb ell">' + l + "</span>" + (v ? '<span class="v ell ' + (c || "") + '">' + v + "</span>" : "") + (k === 3 || c === "c" || c === "warn" ? '<span class="mut">' + ic("chev", 16) + "</span>" : "") + "</div>"; }
+    return '<div class="pop' + (two ? " two" : "") + '"' + dn(n) + ">" + r("clip", "Dosya ekle") + r("msg", "Tüm komutları göster", DATA.cmds) + "<hr>" +
+      r("bot", "Model", DATA.model, "c", two ? 0 : 3) + r("warn", "İzin Modu", DATA.perm, "warn", two ? 0 : 3) + r("clock", "Bu mesajı zamanla", "", "c") + "<hr>" +
+      r("act", "Token kullanımını göster", DATA.tokens, "", two ? 0 : 4) + r("erase", "Bağlamı temizle") + "</div>";
+  }
+  function menuNow() {
+    return '<div class="app"><div class="main">' + mhead(false) + msgs(0) + '<div class="foot"><div class="cw"><span class="plus open" style="top:6px"' + dn(2) + ">" + ic("plus", 20, 2.2) + '</span><div class="cm">' + att() +
+      '<div class="ta">' + DATA.draft + '</div><div class="oft"' + dn("1 3") + '><div class="a"><span class="o32">' + ic("clip", 16) + '</span><span class="o44 w"' + dn(4) + ">" + DATA.tokens + '</span><span class="o32">' + ic("erase", 16) + '</span><span class="o32">' + ic("msg", 16) + "<em>" + DATA.cmds + "</em></span></div>" +
+      '<div class="b"><span class="o44">' + ic("clock", 18) + '</span><span class="o44 w">' + DATA.model + '</span><span class="o44 warn">' + ic("warn", 18) + "</span>" + ring() + '<span class="send">' + ic("send", 16) + "</span></div></div></div></div></div></div></div>";
+  }
+  function menuNew() {
+    return '<div class="app"><div class="main">' + mhead(false) + msgs(0) + '<div class="foot"><div class="cw">' + rows(false, 1) + '<div class="cm">' + att() + '<span class="plus open" style="bottom:6px"' + dn(2) + ">" + ic("plus", 20, 2.2) + '</span><div class="ta">' + DATA.draft + "</div>" + fr() + "</div></div></div></div></div>";
+  }
+  function side() {
+    return '<aside class="side"' + dn(5) + '><div class="hd"><div class="lg"><i>' + ic("msg", 14) + "</i>Alfie Code<u></u>" + ic("plus", 14) + '</div><div class="tabs"><span class="on">Projeler</span><span>Konuşmalar</span></div><div class="se">Projelerde ara...</div></div><div class="ls">' +
+      DATA.projects.map(function (p) { return '<div><span class="ell">' + p + "</span></div>"; }).join("") + '</div><div class="ft"><div>Sorun bildir</div><div>Topluluğa katıl</div><div>Ayarlar</div><small>Alfie</small></div></aside>';
+  }
+  function chatNow() {
+    return '<div class="app d">' + side() + '<div class="main"><div class="dh"' + dn(6) + '><div class="tt"><b class="ell">' + DATA.title + "</b><span>" + DATA.project + '</span></div><span class="sp"></span><div class="pill"><span class="on">' + ic("msg", 14) + "Sohbet</span><span>" + ic("term", 14) + "</span><span>" + ic("folder", 14) + "</span><span>" + ic("git", 14) + "</span></div></div>" +
+      msgs(0, 7) + '<div class="dfoot"' + dn(6) + '><div class="dcm"><div class="dta ell">Komutlar için /, dosyalar için @ yaz ya da Claude\'a her şeyi sor...</div><div class="dft"><span class="o32">' + ic("clip", 16) + '</span><span class="ch">' + ic("act", 14) + DATA.tokens + ' token</span><span class="o32">' + ic("erase", 16) + '</span><span class="o32">' + ic("msg", 16) + '</span><span style="flex:1"></span><span class="ch">' + ic("clock", 16) + '</span><span class="ch">' + DATA.model + '</span><span class="ch warn">' + ic("warn", 16) + '</span><span class="sd">' + ic("send", 16) + "</span></div></div></div></div></div>";
+  }
+  function landNew(open) {
+    return '<div class="app"><div class="main"' + (open ? "" : dn(5)) + ">" + mhead(true, open ? 0 : 6) + msgs(640, open ? 0 : 7) + '<div class="foot l"' + (open ? "" : dn(6)) + '><div class="cw" style="max-width:640px">' + (open ? rows(true, 8) : "") + '<div class="cm"><span class="plus' + (open ? " open" : "") + '" style="bottom:6px">' + ic("plus", 20, 2.2) + '</span><div class="ta mut">Mesaj yaz</div>' + fr() + "</div></div></div></div></div>";
+  }
+  var TOOLS = [["crop", "Kırp"], ["sq", "Kutu"], ["arrow", "Ok"], ["pen", "Kalem"]].map(function (t, i) { return '<span class="tool' + (i === 1 ? " on" : "") + '">' + ic(t[0]) + "<span>" + t[1] + "</span></span>"; }).join("");
+  var COLS = ["#ef4444", "#d97757", "#facc15", "#22c55e", "#ffffff"].map(function (c, i) { return '<span class="sw' + (i ? "" : " on") + '"><i style="background:' + c + '"></i></span>'; }).join("");
+  function img(h) { return '<div class="ed-img"' + dn(9) + ' style="width:' + 360 * h / 640 + "px;height:" + h + 'px"><div style="zoom:' + h / 640 + '">' + shot() + "</div></div>"; }
+  function editNow() { return '<div class="app"><div class="ed"><div class="ed-top"><span class="tx">Vazgeç</span><span style="flex:1"></span><span class="ic">' + ic("undo") + '</span><span class="ic off">' + ic("redo") + '</span><span class="done">Bitti</span></div><div class="ed-area">' + img(120) + '</div><div class="ed-colors">' + COLS + '</div><div class="ed-tools">' + TOOLS + "</div></div></div>"; }
+  function editNew() { return '<div class="app"><div class="ed land"><div class="railL"><span class="tx">Vazgeç</span><div class="tools">' + TOOLS + '</div></div><div class="ed-area" style="flex:1">' + img(340) + '</div><div class="railR"><span class="done">Bitti</span><div class="ur"><span class="ic">' + ic("undo") + '</span><span class="ic off">' + ic("redo") + '</span></div><div class="cols">' + COLS + "</div></div></div></div>"; }
+  var N = {};
+  function HD(t, sub) { return '<div class="mh one"><span class="ib">' + ic("back", 24) + '</span><div class="tt"><b class="ell">' + t + '</b><span>' + (sub || DATA.project) + '</span></div><span class="ib">' + ic("more") + "</span></div>"; }
+  function desk(t, tab, body) {
+    var T = [["msg", "Sohbet"], ["term", "Shell"], ["folder", "Dosyalar"], ["git", "Kaynak Kontrolü"], ["check", "Görevler"], ["exp", "Tarayıcı"]];
+    return '<div class="app d">' + side().replace(/ data-n="[^"]*"/, "") + '<div class="main"><div class="dh"><div class="tt"><b class="ell">' + t + "</b><span>" + DATA.project + '</span></div><span class="sp"></span><div class="pill">' + T.map(function (x, i) { return '<span class="' + (i === tab ? "on" : "") + '">' + ic(x[0], 14) + (i === tab ? x[1] : "") + "</span>"; }).join("") + "</div></div>" + body + "</div></div>";
+  }
+  function mob(body) { return '<div class="app"><div class="main">' + body + "</div></div>"; }
+  function full(body) { return '<div class="app"><div class="page">' + body + "</div></div>"; }
+  function chatUnder() { return chatNow().replace(/ data-n="[^"]*"/g, ""); }
+  function under(over) { var c = chatUnder(); return c.slice(0, c.lastIndexOf("</div>")) + over + "</div>"; }
+  var PRJ = [["kahve-dukkani", 7], ["ClaudeDashboard", 12], ["vault-notlari", 3], ["rezervasyon-paneli-yonetim", 36], ["portfolyo", 2], ["deprem-haritasi", 14]];
+  var SETS = [["bot", "Ajanlar"], ["pen", "Görünüm"], ["git", "Git"], ["shld", "API ve Token'lar"], ["act", "Ses"], ["check", "Görevler"], ["exp", "Tarayıcı"], ["plus", "Eklentiler"], ["msg", "Bildirimler"], ["warn", "Hakkında"]];
+  var FILES = [[0, "folder", "src"], [1, "folder", "components"], [2, "file", "CartRow.tsx"], [2, "file", "CartSummary.tsx"], [1, "file", "main.tsx"], [0, "folder", "tests"], [0, "file", "package.json"], [0, "file", "README.md"]];
+  var CODE = ["import { formatPrice } from '@/shared/utils';", "", "export function CartRow({ item }: CartRowProps) {", "  return (", "    <div className=\"row\">", "      <span className=\"name\">{item.name}</span>", "      <span className=\"price\">{formatPrice(item.total)}</span>", "    </div>", "  );", "}", "", "export function CartTotal({ items }: CartTotalProps) {", "  const total = sum(items);"];
+  function code() { return '<div class="code"' + dn(N.code) + ">" + CODE.map(function (l, i) { return "<u>" + (i + 1) + "</u>" + l.replace(/</g, "&lt;"); }).join("\n") + "</div>"; }
+  var TERM = "$ claude\n<i>●</i> Sepet bileşenini inceliyorum\n  Read src/components/CartRow.tsx\n  Edit src/components/CartRow.tsx  +4 -2\n<i>●</i> 14 testin hepsi geçti\n\nDo you want to proceed?\n  1. Yes\n  2. Yes, and don't ask again\n  3. No\n\n&gt; ";
+  var CH = [["M", "src/components/CartRow.tsx"], ["M", "src/components/CartSummary.tsx"], ["A", "tests/cart-row-uzun-fiyat.test.tsx"], ["M", "package.json"], ["D", "src/old/CartLegacy.tsx"]];
+  var TASKS = [["Yapılacak", [["4", "Kupon kodu alanını ekle"], ["5", "Kargo ücretini sepete yaz"]]], ["Sürüyor", [["3", "Uzun fiyatlarda sütunu genişlet"]]], ["Tamamlandı", [["1", "Sepet satırını ayır"], ["2", "Fiyat biçimleyiciyi ekle"]]]];
+  function it(i, l, cls, sm, right) { return '<div class="it ' + (cls || "") + '">' + (i ? '<span class="mut">' + ic(i, 20) + "</span>" : "") + '<span class="f1">' + l + (sm ? '<span class="sm">' + sm + "</span>" : "") + "</span>" + (right || "") + "</div>"; }
+  var P = {};
+  P.list = [function () { return desk("Projeni Seç", 0, '<div class="scr" style="display:grid;place-items:center;font-size:16px"><b>Projeni Seç</b></div>').replace('<aside class="side"', '<aside class="side"' + dn(N.list)); }, function () {
+    return mob('<div class="row" style="height:56px;padding:0 8px 0 20px;gap:20px;flex:none"' + dn(N.list) + '><b style="font-size:22px;font-weight:600">Projeler</b><div class="tabsu"><span class="on">Projeler</span><span>Konuşmalar</span></div><div class="inp f1" style="height:44px;border-radius:22px;border:0">' + ic("search", 18) + 'Projelerde ara...</div><span class="ic">' + ic("fplus") + '</span><span class="ic">' + ic("gear") + '</span></div><div class="scr two" style="align-content:start;padding:4px 0"' + dn(N.list2) + ">" + PRJ.map(function (x) { return '<div class="prj"><span class="f1"><b class="ell">' + x[0] + "</b><span>" + x[1] + ' oturum</span></span><span class="mut">' + ic("chev", 18) + "</span></div>"; }).join("") + "</div>"); }];
+  P.set = [function () { return under('<div class="veil" style="background:color-mix(in srgb,var(--background) 80%,transparent)"><div style="width:883px;height:328px;border:1px solid var(--border);border-radius:12px;background:var(--background);display:flex;flex-direction:column;overflow:hidden"><div class="row" style="height:65px;flex:none;padding:0 20px;justify-content:space-between;border-bottom:1px solid var(--border);font-weight:600">Ayarlar' + ic("x", 20) + '</div><div class="row scr" style="align-items:stretch"><div style="width:224px;flex:none;padding:12px;border-right:1px solid var(--border);overflow:hidden;display:flex;flex-direction:column;gap:4px"' + dn(N.set) + ">" + SETS.map(function (x, i) { return '<div class="row" style="height:40px;flex:none;gap:12px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:500;' + (i === 1 ? "background:var(--muted)" : "color:var(--muted-foreground)") + '">' + ic(x[0], 16) + x[1] + "</div>"; }).join("") + '</div><div class="scr" style="padding:24px">' + setBody(true) + "</div></div></div></div>"); }, function () {
+    return full('<div class="ttl s"><span class="ic">' + ic("back") + '</span>Ayarlar</div><div class="row scr" style="align-items:stretch;gap:16px;padding:0 16px"><div style="width:300px;flex:none;overflow-y:auto;scrollbar-width:none"' + dn(N.set) + '><div class="card">' + SETS.map(function (x, i) { return it(x[0], x[1], "c44" + (i === 1 ? " on" : "")); }).join("") + '</div></div><div class="scr"' + dn(N.set2) + ">" + setBody(false) + "</div></div>"); }];
+  function setBody(old) { var r = it("", "Tema", "", "Açık veya koyu bir görünüm seçin", '<span class="mut">Koyu</span>') + it("", "Proje Sıralama", "", "Projelerin kenar çubuğunda nasıl sıralanacağı", '<span class="mut">Son Etkinlik</span>') + it("", "Projeleri açık tut", "", "", '<span class="tgl"></span>') + it("", "Kelime Kaydırma", "", "", '<span class="tgl off"></span>'); return old ? '<div class="hd2">Tema</div><div style="border:1px solid var(--border);border-radius:12px">' + r + "</div>" : '<div class="card">' + r + "</div>"; }
+  P.shell = [function () { return desk("Shell", 1, '<div class="row g8" style="height:49px;flex:none;padding:0 16px;border-bottom:1px solid var(--border);font-size:12px"><i style="width:8px;height:8px;border-radius:4px;background:#22c55e"></i><span class="f1">(Sepette fiyat...)</span><span class="db" style="font-size:12px">Atlama</span><span class="db" style="background:#dc2626;color:#fff;border:0;font-size:12px">Bağlantıyı Kes</span><span class="db" style="font-size:12px">Yeniden Başlat</span></div><div class="term"' + dn(N.shell) + ">" + TERM + "</div>"); }, function () {
+    return mob(HD("Shell") + '<div class="term"' + dn(N.shell) + ">" + TERM + '</div><div class="row" style="height:56px;flex:none;gap:6px;padding:0 8px 0 16px;border-top:1px solid color-mix(in srgb,var(--foreground) 8%,transparent)"' + dn(N.shell2) + '><i style="width:8px;height:8px;border-radius:4px;background:#d97757;flex:none;margin-right:6px"></i><div class="row scr" style="gap:6px;flex:1">' + ["Esc", "Tab", "⇧Tab", "CTRL", "ALT", "↑", "↓", "←", "→", "Ctrl+C"].map(function (k) { return '<span class="key">' + k + "</span>"; }).join("") + '</div><span class="ic" style="color:#d97757">' + ic("shld", 20) + '</span><span class="ic">' + ic("x", 20) + '</span><span class="ic">' + ic("ref", 20) + "</span></div>"); }];
+  function tree(h, pad) { return FILES.map(function (f) { return '<div style="min-height:' + h + "px;display:flex;align-items:center;gap:10px;font-size:" + (h > 30 ? 15 : 13) + "px;padding:0 16px 0 " + (f[0] * 16 + pad) + 'px"><span class="mut">' + ic(f[1], h > 30 ? 18 : 15) + '</span><span class="ell">' + f[2] + "</span></div>"; }).join(""); }
+  P.files = [function () { return desk("Proje Dosyaları", 2, '<div style="padding:8px 12px;border-bottom:1px solid var(--border);flex:none"><div class="row" style="height:28px;font-size:14px;gap:8px"><span class="f1">Dosyalar</span><span class="mut">' + ic("upl", 14) + '</span><span class="mut">' + ic("file", 14) + '</span><span class="mut">' + ic("fplus", 14) + '</span><span class="mut">' + ic("ref", 14) + '</span></div><div class="inp" style="height:32px;border-radius:6px;font-size:14px;margin-top:8px;padding:0 8px">' + ic("search", 14) + 'Dosya ve klasörlerde ara...</div></div><div class="scr"' + dn(N.files) + ">" + tree(23, 8) + "</div>"); }, function () {
+    return mob(HD("Proje Dosyaları") + '<div class="row" style="gap:4px;padding:6px 8px 6px 16px;flex:none"' + dn(N.files2) + '><div class="inp f1" style="height:44px">' + ic("search", 18) + 'Dosya ve klasörlerde ara...</div><span class="ic">' + ic("upl", 20) + '</span><span class="ic">' + ic("more", 20) + '</span></div><div class="scr"' + dn(N.files) + ">" + tree(44, 16) + "</div>"); }];
+  P.code = [function () { return desk("Proje Dosyaları", 2, '<div class="row scr" style="align-items:stretch"><div style="width:200px;flex:none;overflow:hidden;border-right:1px solid var(--border);padding-top:8px">' + tree(23, 8) + '</div><div class="scr" style="display:flex;flex-direction:column"><div class="row g8" style="height:49px;flex:none;padding:0 12px;border-bottom:1px solid var(--border)"><span class="f1"><b class="ell" style="display:block;font-size:14px;font-weight:500">CartRow.tsx</b><span class="ell mut" style="display:block;font-size:12px">src/components/CartRow.tsx</span></span>' + ic("gear", 16) + ic("dl", 16) + ic("save", 16) + ic("x", 16) + "</div>" + code() + '<div class="row" style="height:29px;flex:none;padding:0 12px;background:var(--muted);font-size:12px;gap:12px;color:var(--muted-foreground)"><span class="ell">Satır: 48</span><span class="ell">Karakter: 1204</span></div></div></div>'); }, function () {
+    return full('<div class="mh one"' + dn(N.code2) + '><span class="ib">' + ic("back", 22) + '</span><div class="tt"><b class="ell">CartRow.tsx</b><span class="ell">src/components/CartRow.tsx</span></div><span class="mut" style="font-size:13px;white-space:nowrap">Satır: 48 &nbsp; Karakter: 1204</span><span class="ib">' + ic("save", 20) + '</span><span class="ib">' + ic("more") + "</span></div>" + code()); }];
+  function chg(h) { return CH.map(function (c) { return '<div style="min-height:' + h + 'px;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:' + (h > 40 ? 15 : 14) + 'px"><i class="cb" style="' + (h > 40 ? "" : "width:14px;height:14px;background:#3b82f6") + '"></i><span class="mut">' + ic("chev", 16) + '</span><span class="ell f1">' + c[1] + '</span><span class="st">' + c[0] + "</span></div>"; }).join(""); }
+  var GT = ["Değişiklikler", "Karşılaştır", "Kayıtlar", "Dallar", "Çalışma ağaçları"];
+  P.git = [function () { return desk("Kaynak Kontrolü", 3, '<div class="row g8" style="height:57px;flex:none;padding:0 16px;border-bottom:1px solid var(--border);font-size:14px">' + ic("git", 16) + '<span class="f1">main ↑2</span><span class="db p">Getir</span><span class="db" style="background:#ea580c;border:0;color:#fff">2 gönder</span><span class="mut">' + ic("ref", 16) + '</span></div><div class="row" style="height:37px;flex:none;border-bottom:1px solid var(--border);font-size:13px">' + GT.map(function (g, i) { return '<span class="ell" style="flex:1;text-align:center;' + (i ? "color:var(--muted-foreground)" : "color:#3b82f6") + '">' + g + "</span>"; }).join("") + '</div><div style="flex:none;padding:12px 16px;border-bottom:1px solid var(--border)"><div style="height:76px;border:1px solid var(--border);border-radius:12px;padding:8px 12px;font-size:14px;color:var(--muted-foreground)">Mesaj (kaydetmek için Ctrl+Enter)</div><div class="row" style="margin-top:8px;font-size:14px"><span class="f1 mut">5 dosya seçildi</span><span class="db p">Kaydet</span></div></div><div class="scr"' + dn(N.git) + ">" + chg(38) + "</div>"); }, function () {
+    return mob(HD("Kaynak Kontrolü") + '<div class="row" style="height:56px;flex:none;gap:8px;padding:0 8px 0 12px"' + dn(N.git2) + '><span class="btn s" style="background:var(--card);font-weight:500;font-size:15px">' + ic("git", 16) + "main ↑2" + ic("down", 16) + '</span><div class="row scr" style="gap:8px;flex:1">' + GT.map(function (g, i) { return '<span class="tag' + (i ? "" : " on") + '">' + g + "</span>"; }).join("") + '</div><span class="ic">' + ic("ref", 20) + '</span><span class="ic">' + ic("upl", 20) + '</span><span class="ic">' + ic("more", 20) + '</span></div><div class="row scr" style="align-items:stretch;gap:12px;padding:0 12px 8px"><div class="scr"' + dn(N.git) + '><div class="card">' + chg(52) + '</div></div><div class="card" style="width:320px;flex:none;padding:12px;display:flex;flex-direction:column"' + dn(N.git3) + '><div style="flex:1;border:1px solid color-mix(in srgb,var(--foreground) 8%,transparent);border-radius:16px;padding:12px 16px;font-size:16px;color:var(--muted-foreground)">Mesaj (kaydetmek için Ctrl+Enter)</div><div class="row" style="border:0;padding-top:10px"><span class="f1 mut" style="font-size:13px">5 dosya seçildi</span><span class="btn p s">Kaydet</span></div></div></div>'); }];
+  function tk(x) { return '<div class="tk"><small>' + x[0] + "</small>" + x[1] + "</div>"; }
+  P.task = [function () { return desk("TaskMaster", 4, '<div style="padding:16px;flex:none"><div class="inp" style="height:42px;border-radius:8px;max-width:448px;font-size:16px">' + ic("search", 16) + 'Görevlerde ara...</div><div class="row g8" style="margin-top:12px"><span class="db" style="height:40px">' + ic("filt", 16) + 'Filtreler</span><span class="db" style="height:40px;background:#9333ea;color:#fff;border:0">PRD Ekle</span><span class="db" style="height:40px;background:#2563eb;color:#fff;border:0">Görev Ekle</span></div></div><div class="scr" style="padding:0 16px"' + dn(N.task) + '><div class="two" style="gap:24px">' + TASKS.map(function (c) { return '<div style="border:1px solid var(--border);border-radius:12px;min-height:252px"><div style="padding:12px 16px;font-size:14px;font-weight:600;border-bottom:1px solid var(--border)">' + c[0] + '</div><div style="padding:12px;display:grid;gap:12px">' + c[1].map(tk).join("") + "</div></div>"; }).join("") + "</div></div>"); }, function () {
+    return mob(HD("TaskMaster") + '<div class="row" style="gap:4px;padding:6px 8px 6px 16px;flex:none"' + dn(N.task2) + '><div class="inp f1" style="height:44px">' + ic("search", 18) + 'Görevlerde ara...</div><span class="ic">' + ic("filt", 20) + '</span><span class="ic">' + ic("plus") + '</span><span class="ic">' + ic("more", 20) + '</span></div><div class="scr" style="padding:4px 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-content:start"' + dn(N.task) + ">" + TASKS.map(function (c) { return '<div><div class="row" style="font-size:13px;font-weight:600;color:var(--muted-foreground);padding:0 4px 8px"><span class="f1">' + c[0] + "</span>" + c[1].length + '</div><div style="display:grid;gap:8px">' + c[1].map(tk).join("") + "</div></div>"; }).join("") + "</div>"); }];
+  function web(w, h) { return '<div class="web" style="width:' + w + "px;height:" + h + 'px"><div style="height:24px;background:#1f6f5c"></div><div style="padding:14px 18px;font:600 15px Roboto,sans-serif">Sepetim<br><span style="font-weight:400;font-size:13px;color:#777">Seramik kupa, ₺1.249,90</span></div></div>'; }
+  P.brow = [function () { return desk("Tarayıcı", 5, '<div class="row" style="height:61px;flex:none;padding:0 16px;border-bottom:1px solid var(--border)"><span class="f1"><b style="font-size:14px">Tarayıcı</b><span class="mut ell" style="display:block;font-size:12px">Yapay zekâ ajanlarının açtığı tarayıcı oturumlarını izleyin.</span></span></div><div class="row" style="height:47px;flex:none;padding:0 12px;border-bottom:1px solid var(--border)"><span class="db" style="font-size:12px">Sepet sayfası</span></div><div class="row" style="height:37px;flex:none;padding:0 16px;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted-foreground)">1 etkin / 1 toplam</div><div class="scr" style="padding:16px"' + dn(N.brow) + '><div style="border:1px solid var(--border);border-radius:6px;height:500px"><div class="row" style="height:53px;padding:0 12px;font-size:14px">Sepet sayfası</div><div style="background:#0a0a0a;height:420px;display:grid;place-items:center">' + web(420, 262) + "</div></div></div>"); }, function () {
+    return mob(HD("Tarayıcı", "Sepet sayfası") + '<div class="row scr" style="align-items:stretch"><div class="scr" style="background:#0a0a0a;display:grid;place-items:center"' + dn(N.brow) + ">" + web(504, 315) + '</div><div style="width:280px;flex:none;padding:12px;display:flex;flex-direction:column;gap:8px"' + dn(N.brow2) + '><div class="row"><span class="f1"><b class="ell" style="display:block;font-size:15px;font-weight:500">Sepet sayfası</b><span class="mut" style="font-size:13px">localhost:5173</span></span><span class="ic">' + ic("exp", 20) + '</span><span class="ic">' + ic("stop", 20) + '</span><span class="ic">' + ic("trash", 20) + '</span></div><span style="flex:1"></span><div class="inp"><span class="ell">Metni yazın, sayfaya göndermek için Enter\'a basın</span></div><span class="btn p">Gönder</span><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><span class="btn s" style="padding:0;font-size:13px">Backspace</span><span class="btn s" style="padding:0;font-size:13px">Tab</span><span class="btn s" style="padding:0;font-size:13px">Enter</span></div></div></div>'); }];
+  P.quick = [function () { var r = function (i, l) { return '<div class="row" style="height:44px;gap:8px;font-size:14px;padding:0 12px"><span class="mut">' + ic(i, 16) + '</span><span class="f1 ell">' + l + '</span><i class="cb" style="width:16px;height:16px"></i></div>'; }; return under('<div class="veil" style="background:color-mix(in srgb,var(--background) 80%,transparent)"></div><div style="position:absolute;right:0;top:0;bottom:0;width:256px;border-left:1px solid var(--border);background:var(--background);overflow:hidden"' + dn(N.quick) + '><div class="row" style="height:65px;padding:0 16px;font-size:18px;font-weight:600;border-bottom:1px solid var(--border)"><span class="f1">Hızlı Ayarlar</span>' + ic("x", 16) + '</div><div class="row" style="height:38px;border-bottom:1px solid var(--border);font-size:14px"><span style="flex:1;text-align:center">Ayarlar</span><span class="mut" style="flex:1;text-align:center">Komutlar</span></div><div style="padding:16px"><div class="hd2">Görünüm</div>' + r("pen", "Koyu Mod") + '<div class="hd2" style="margin-top:20px">Araç Gösterimi</div>' + r("msg", "Ham parametreleri göster") + r("bot", "Düşünmeyi göster") + "</div></div>"); }, function () {
+    return full('<div class="ttl s"><span class="ic">' + ic("x", 24) + '</span><span class="f1">Hızlı Ayarlar</span><span class="row" style="background:var(--muted);border-radius:22px;padding:3px;font-size:14px;font-weight:500"><span style="height:38px;border-radius:19px;background:var(--background);padding:0 18px;display:grid;place-items:center">Ayarlar</span><span class="mut" style="padding:0 18px">Komutlar</span></span></div><div class="two scr" style="gap:16px;padding:8px 16px"' + dn(N.quick) + '><div><div class="hd2">Görünüm</div><div class="card">' + it("pen", "Koyu Mod", "", "", '<span class="tgl"></span>') + it("msg", "Türkçe", "", "", '<span class="mut">' + ic("down", 18) + "</span>") + '</div></div><div><div class="hd2">Araç Gösterimi</div><div class="card">' + it("msg", "Ham parametreleri göster", "", "", '<i class="cb"></i>') + it("bot", "Düşünmeyi göster", "", "", '<i class="cb"></i>') + '</div><div class="hd2" style="padding-top:14px">Girdi Ayarları</div><div class="card">' + it("send", "Ctrl+Enter ile gönder", "", "", '<i class="cb"></i>') + "</div></div></div>"); }];
+  function fld(l, v, h, sm) { return '<div><div class="lab">' + l + '</div><div class="inp" style="height:' + h + "px;border-radius:" + (h > 45 ? 16 : 6) + 'px"><span class="ell">' + v + "</span></div>" + (sm ? '<div class="mut" style="font-size:13px;margin-top:8px">' + sm + "</div>" : "") + "</div>"; }
+  P.wiz = [function () { return under('<div class="veil"><div style="width:672px;flex:none;border:1px solid var(--border);border-radius:8px;background:#1f2937;color:#fff"' + dn(N.wiz) + '><div class="row" style="height:81px;padding:0 24px;font-size:18px;font-weight:600;border-bottom:1px solid #374151"><span class="f1">Yeni Proje Oluştur</span>' + ic("x", 20) + '</div><div class="row" style="height:56px;padding:0 24px;font-size:14px">1 &nbsp;Yapılandır<span style="flex:1;height:4px;background:#374151;margin:0 8px"></span>2 &nbsp;Onayla</div><div style="min-height:300px;padding:24px;display:grid;gap:16px;align-content:start">' + fld("Çalışma Alanı Yolu", "/path/to/project/workspace", 36, "Çalışma alanı dizinine giden tam yol") + fld("GitHub URL'si (İsteğe Bağlı)", "https://github.com/username/repository", 36, "İsteğe bağlı: bir depoyu klonlamak için GitHub URL'si gir") + '</div><div class="row" style="height:85px;padding:0 24px;justify-content:space-between;border-top:1px solid #374151"><span class="db">İptal</span><span class="db p">İleri</span></div></div></div>'); }, function () {
+    return full('<div class="ttl" style="padding-right:12px"' + dn(N.wiz) + '><span class="ic">' + ic("x", 24) + '</span><span class="f1">Yeni Proje Oluştur</span><span class="btn s">İptal</span><span style="width:4px"></span><span class="btn p s">İleri</span></div><div class="two" style="gap:20px;padding:16px"' + dn(N.wiz2) + ">" + fld("Çalışma Alanı Yolu", "/path/to/project/workspace", 52, "Çalışma alanı dizinine giden tam yol") + fld("GitHub URL'si (İsteğe Bağlı)", "https://github.com/username/repository", 52, "İsteğe bağlı: bir depoyu klonlamak için GitHub URL'si gir") + "</div>"); }];
+  P.login = [function () { return full('<div style="padding:32px 16px;display:flex;justify-content:center"><div style="width:448px;border:1px solid var(--border);border-radius:16px;background:var(--card);padding:40px;text-align:center"' + dn(N.login) + '><i style="width:64px;height:64px;border-radius:16px;background:#d97757;display:block;margin:0 auto 20px"></i><div style="font:700 30px Merriweather,Georgia,serif">Tekrar Hoş Geldin</div><div class="mut" style="font-size:14px;margin:8px 0 32px">Alfie Code\'a giriş yap</div><div style="text-align:left;display:grid;gap:16px">' + fld("Kullanıcı Adı", "Kullanıcı adını gir", 46) + fld("Şifre", "Şifreni gir", 46) + '<span class="btn p" style="border-radius:12px;height:44px">Giriş Yap</span></div></div></div>'); }, function () {
+    return full('<div class="two" style="flex:1;align-items:center;gap:40px;padding:0 64px"><div' + dn(N.login2) + '><i style="width:48px;height:48px;border-radius:14px;background:#d97757;display:block;margin-bottom:24px"></i><div style="font-size:32px;font-weight:600;letter-spacing:-.5px">Tekrar Hoş Geldin</div><div class="mut" style="font-size:16px;margin-top:8px">Alfie Code\'a giriş yap</div></div><div style="display:grid;gap:14px"' + dn(N.login) + ">" + fld("Kullanıcı Adı", "Kullanıcı adını gir", 54) + fld("Şifre", "Şifreni gir", 54) + '<span class="btn p" style="height:54px;border-radius:27px;margin-top:6px">Giriş Yap</span></div></div>'); }];
+  function foot(over) { return '<div class="foot l"><div class="cw" style="max-width:640px">' + over + '<div class="cm"><span class="plus" style="bottom:6px">' + ic("plus", 20, 2.2) + '</span><div class="ta mut">Mesaj yaz</div>' + fr() + "</div></div></div>"; }
+  function oldFoot(over) { return chatUnder().replace('<div class="dfoot">', '<div class="dfoot">' + over); }
+  P.perm = [function () { return oldFoot('<div style="border:1px solid var(--border);border-radius:8px;background:var(--card);padding:12px 16px;margin-bottom:12px;font-size:14px"' + dn(N.perm) + '><b style="font-weight:500">İzin gerekiyor</b> <span class="mut">Araç: Bash</span><div class="mut" style="font-size:12px;margin-top:4px">İzin kuralı: Bash(npm run test:*)</div><div class="mut" style="font-size:12px;margin-top:8px">Araç girdisini göster</div><div class="row g8" style="justify-content:flex-end;margin-top:8px"><span class="db">Reddet</span><span class="db">İzin ver ve hatırla</span><span class="db p">Bir kez izin ver</span></div></div>'); }, function () {
+    return mob(mhead(true) + msgs(640) + foot('<div style="border:1px solid color-mix(in srgb,var(--foreground) 8%,transparent);border-radius:24px;background:var(--card);padding:12px 12px 12px 16px;margin-bottom:8px"' + dn(N.perm) + '><div class="row" style="gap:12px"><b style="font-size:16px;font-weight:600;flex:none">İzin gerekiyor</b><code class="ell f1" style="font:13px ui-monospace,Menlo,monospace;background:var(--background);border-radius:12px;padding:10px 12px">npm run test -- cart</code></div><div class="row g8" style="margin-top:10px"><span class="btn s f1" style="background:none;color:var(--muted-foreground);padding:0">İzin ver ve hatırla</span><span class="btn s" style="width:140px">Reddet</span><span class="btn s p" style="width:180px">Bir kez izin ver</span></div></div>')); }];
+  var OPT = [["İçeriğe göre genişlet", "Fiyat sütunu en uzun tutara uyar"], ["Küçük yazı tipi", "Uzun tutarlarda yazı küçülür"], ["İki satıra böl", "Tutar ürün adının altına iner"], ["Diğer...", ""]];
+  P.ask = [function () { var c = chatUnder(); var a = c.indexOf('<div class="dfoot">'); return c.slice(0, a) + '<div class="dfoot"><div style="border:1px solid var(--border);border-radius:12px;background:var(--card);overflow:hidden"' + dn(N.ask) + '><div style="padding:10px 16px 6px"><div class="mut" style="font-size:10px">CLAUDE</div><div style="font-size:14px;font-weight:500;margin-top:6px">Uzun fiyatlar nasıl gösterilsin?</div></div><div style="max-height:192px;overflow:hidden;padding:0 16px 8px;display:grid;gap:4px">' + OPT.map(function (o) { return '<div style="border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px">' + o[0] + (o[1] ? '<div class="mut" style="font-size:11px">' + o[1] + "</div>" : "") + "</div>"; }).join("") + '</div><div class="row" style="padding:8px 16px;font-size:11px;justify-content:space-between"><span class="mut">Atla</span><span class="db p" style="height:29px;font-size:11px">Gönder</span></div></div></div></div></div>'; }, function () {
+    return mob(mhead(true) + msgs(640) + '<div class="foot l"><div class="cw" style="max-width:720px"><div style="border:1px solid color-mix(in srgb,var(--foreground) 8%,transparent);border-radius:24px;background:var(--card);padding:14px 12px 12px"' + dn(N.ask) + '><div class="row" style="padding:0 4px 10px;font-size:16px;font-weight:600">Uzun fiyatlar nasıl gösterilsin?</div><div class="two" style="gap:6px">' + OPT.map(function (o, i) { return '<div style="border-radius:16px;min-height:52px;padding:8px 14px;font-size:15px;background:' + (i ? "color-mix(in srgb,var(--foreground) 4%,transparent)" : "var(--muted)") + ';display:flex;flex-direction:column;justify-content:center">' + o[0] + (o[1] ? '<span class="mut" style="font-size:13px">' + o[1] + "</span>" : "") + "</div>"; }).join("") + '</div><div class="row" style="margin-top:8px;padding-left:4px"><span class="f1 mut" style="font-size:15px">Atla</span><span class="btn p s">Gönder</span></div></div></div></div>'); }];
+  function shareImg(h) { return '<div style="height:' + h + "px;width:" + Math.round(h * .9) + 'px;background:#d97757;border-radius:10px;padding:' + Math.round(h * .08) + 'px;display:flex;align-items:center;overflow:hidden"' + dn(N.share) + '><div style="background:#1f1f1f;color:#eee;border-radius:8px;padding:8px;font-size:' + Math.max(6, Math.round(h * .05)) + 'px;line-height:1.4">' + DATA.q + "</div></div>"; }
+  var STY = '<div class="row" style="background:var(--card);border-radius:24px;padding:4px;font-size:14px;font-weight:500"><span style="flex:1;height:40px;border-radius:20px;background:var(--muted);display:grid;place-items:center">Sohbet</span><span class="mut" style="flex:1;text-align:center">Alıntı</span></div><div class="row" style="gap:12px;height:44px"><span class="f1 mut" style="font-size:14px">Arka plan</span>' + ["#d97757", "#1f1f1f", "#e8dcc8"].map(function (c) { return '<i style="width:32px;height:32px;border-radius:16px;background:' + c + ';box-shadow:inset 0 0 0 1px rgba(127,127,127,.4)"></i>'; }).join("") + "</div>";
+  P.share = [function () { return under('<div class="veil" style="background:rgba(0,0,0,.6)"></div><div class="sheet" style="height:300px;display:flex;flex-direction:column"><div style="width:40px;height:4px;border-radius:2px;background:var(--muted-foreground);opacity:.3;margin:10px auto 4px;flex:none"></div><div class="row" style="height:52px;flex:none;padding:0 8px 0 20px;font-size:20px;font-weight:600"><span class="f1">Paylaş</span><span class="ic">' + ic("x") + '</span></div><div class="scr" style="display:flex;justify-content:center"' + dn(N.share) + '>' + shareImg(26).replace(/ data-n="[^"]*"/, "") + '</div><div style="padding:10px 20px 0;display:grid;gap:12px;flex:none">' + STY + '</div><div class="row" style="gap:10px;padding:14px 20px 24px;flex:none"><span class="btn" style="flex:1;height:52px;border-radius:26px">Kaydet</span><span class="btn p" style="flex:1.6;height:52px;border-radius:26px">Paylaş</span></div></div>'); }, function () {
+    return full('<div class="row scr" style="align-items:stretch"><div class="scr" style="background:var(--card);display:grid;place-items:center">' + shareImg(316) + '</div><div style="width:360px;flex:none;padding:8px 20px 16px;display:flex;flex-direction:column;gap:12px"' + dn(N.share2) + '><div class="row" style="font-size:20px;font-weight:600;margin-right:-12px"><span class="f1">Paylaş</span><span class="ic">' + ic("x") + "</span></div>" + STY + '<span style="flex:1"></span><div class="row" style="gap:10px"><span class="btn" style="flex:1;height:52px;border-radius:26px">' + ic("dl", 18) + 'Kaydet</span><span class="btn p" style="flex:1.3;height:52px;border-radius:26px">' + ic("shr", 18) + "Paylaş</span></div></div></div>"); }];
+  var DLG = '<div style="font-size:17px;font-weight:600">Bağlamı temizle</div><div class="mut" style="font-size:15px;line-height:1.45;margin-top:8px">Bu oturumun bağlamı temizlensin mi? Sohbet burada kalır, ancak sonraki mesaj sıfırdan başlar.</div>';
+  P.dlg = [function () { return under('<div class="veil"><div style="width:512px;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:24px"' + dn(N.dlg) + ">" + DLG + '<div class="row g8" style="justify-content:flex-end;margin-top:20px"><span class="db">İptal</span><span class="db p">Temizle</span></div></div></div>'); }, function () {
+    return '<div class="app"><div class="main">' + mhead(true) + msgs(640) + foot("") + '</div><div class="veil" style="align-items:flex-end"><div style="width:480px;background:var(--background);border-radius:28px 28px 0 0;padding:20px 20px 16px"' + dn(N.dlg) + ">" + DLG + '<div class="row g8" style="margin-top:18px"><span class="btn" style="flex:1">İptal</span><span class="btn p" style="flex:1">Temizle</span></div></div></div></div>'; }];
+
+  function page(proposed) {
+    var k = SCENES[scene].k;
+    var body = P[k] ? P[k][proposed ? 1 : 0]() : k === "menu" ? (proposed ? menuNew() : menuNow()) : k === "chat" ? (proposed ? landNew(false) : chatNow()) : k === "land" ? (proposed ? landNew(true) : chatNow().replace(/ data-n="[^"]*"/g, "").replace('class="dft"', 'class="dft"' + dn(8))) : (proposed ? editNew() : editNow());
+    return '<div class="screen">' + body + "</div>";
+  }
+
+  var INTRO = "On dokuz ekran var, üstteki listeden seçilir. Bir maddeye tıklayınca ilgili ekran açılır. Yatayda üstte şimdiki, altta önerilen hâl durur. Durum çubuğu ve gezinme çubuğu 24'er pt varsayıldı.";
+  var NOTES = [
+    { sc: 0, h: "Araç satırı yerine liste", b: "Bugün + basınca kutunun içine <span class=\"m\">109 pt</span> yüksekliğinde iki sıra düğme giriyor. Önerilende kutu değişmiyor, üstünde model ve izin menülerinin zaten kullandığı yüzeyle bir liste açılıyor. Her satır <span class=\"m\">52 pt</span>, ikon ve isim yan yana." },
+    { sc: 0, h: "+ ekin üstüne binmiyor", b: "Bugün menü açılınca + kutunun sol üstüne sıçrıyor, ek varsa küçük resmin üstüne biniyor. Önerilende yazı satırında, aynı yerde kalıyor. Açıkken dönüp kapatma işareti oluyor." },
+    { sc: 0, h: "Model ve izin modu değeriyle görünür", b: "Bugün izin modu yalnız bir üçgen ikon. Önerilende adı ve seçili değeri yazıyor, dokununca bugünkü seçim menüsü açılıyor. İzinleri Atla turuncu kalıyor." },
+    { sc: 0, h: "Boy farkı ve rozet kalkıyor", b: "Bugün aynı satırda <span class=\"m\">32 pt</span> ve <span class=\"m\">44 pt</span> düğmeler karışık, komut sayısı ikonun üstüne binen <span class=\"m\">16 pt</span> rozet. Önerilende sayılar sağda düz değer. Token sayısı da satıra taşınıyor." },
+    { sc: 1, h: "Yatayda masaüstü düzenine düşme", b: "Telefon yan dönünce genişlik 768 pt'yi geçiyor, uygulama kendini masaüstü sanıyor. Kenar çubuğu ekranın <span class=\"m\">288 pt</span>'sini alıyor. Önerilende telefon yatayda da mobil düzende kalır, liste geri okuyla açılır.", w: "Kırılım kuralı bütün mobil ekranları etkiler: kısa (500 pt altı) ve dokunmatik ekran mobil sayılır. Tablet ve bilgisayar etkilenmez." },
+    { sc: 1, h: "İnce başlık, tek satır kutu", b: "Başlık <span class=\"m\">55</span> pt'den <span class=\"m\">49</span> pt'ye iner, proje adı başlığın yanına geçer. Yazı alanı <span class=\"m\">147</span> pt'den <span class=\"m\">70</span> pt'ye iner. Dokunma alanları 44 pt." },
+    { sc: 1, h: "Sohbete yer açılıyor", b: "Mesaj alanı <span class=\"m\">162</span> pt'den <span class=\"m\">245</span> pt yüksekliğe çıkar. Metin ve kutu <span class=\"m\">640 pt</span> genişlikte ortalanır, satırlar ekran boyu uzamaz." },
+    { sc: 2, h: "Yatayda + menüsü iki sütun", b: "Tek sütun liste yatay ekrana sığmıyor. İki sütunda <span class=\"m\">226 pt</span>, kaydırma gerekmiyor." },
+    { sc: 3, h: "Editörde araçlar yanlara", b: "Bugün üst çubuk, renk ve araçlar üst üste dizilince görsele <span class=\"m\">120 pt</span> yükseklik kalıyor. Önerilende araçlar solda, Bitti, geri al ve renkler sağda. Görsel <span class=\"m\">340 pt</span>, dikey editör değişmiyor." },
+  ];
+
+  var MORE = [
+    ["list", "list", "Projeler: tam ekran liste", "Bugün liste 288 pt'lik masaüstü çubuğunda, ekranın geri kalanı boş. Önerilende başlık, sekmeler ve arama tek satırda (<span class=\"m\">56 pt</span>)."],
+    ["list", "list2", "Projeler: iki sütun", "Satır <span class=\"m\">68 pt</span>, dikeydeki gibi. İki sütunla aynı anda iki kat proje görünür. Konuşmalar sekmesi de aynı düzeni kullanır."],
+    ["set", "set", "Ayarlar: menünün sonu erişilemiyor", "Bugün pencere 328 pt, soldaki menü kaymıyor. 10 maddenin altta kalanları kesiliyor ve dokunulamıyor. Önerilende liste tam ekran ve kayar, satır <span class=\"m\">48 pt</span>."],
+    ["set", "set2", "Ayarlar: liste ve içerik yan yana", "Dikeyde liste sonra bölüm açılıyor. Yatayda ikisi yan yana, geri gidip gelmek gerekmiyor. Bütün ayar sekmeleri sağda açılır."],
+    ["shell", "shell", "Terminal: yer açılıyor", "Kenar çubuğu kalkınca terminal <span class=\"m\">627 pt</span>'den <span class=\"m\">915 pt</span> genişliğe çıkıyor, yükseklik 260 pt civarında aynı kalıyor."],
+    ["shell", "shell2", "Terminal: kısayol tuşları geri geliyor", "Bugün yatayda Esc, Tab, CTRL ve ok tuşları hiç yok, masaüstünde gizleniyor. Önerilende durum, tuşlar ve bağlantı düğmeleri tek satırda (<span class=\"m\">56 pt</span>)."],
+    ["files", "files", "Dosyalar: dokunulabilir satırlar", "Satır <span class=\"m\">23 pt</span>'den <span class=\"m\">44 pt</span>'ye çıkıyor, liste tam genişlikte."],
+    ["files", "files2", "Dosyalar: arama ve düğmeler tek satır", "İki katlı üst bölüm yerine arama, yükle ve diğer menüsü yan yana."],
+    ["code", "code", "Dosya düzenleyici: kod alanı", "Bugün kenar çubuğu, dosya ağacı ve kod üç sütuna sıkışıyor. Kod alanı <span class=\"m\">427×231 pt</span>'den <span class=\"m\">915×315 pt</span>'ye çıkıyor."],
+    ["code", "code2", "Dosya düzenleyici: tek ince başlık", "Dosya adı, yol, satır sayısı ve kaydet aynı satırda. Alttaki bilgi çubuğu kalkıyor, bilgisi başlıkta."],
+    ["git", "git", "Kaynak Kontrolü: dosya listesi", "Bugün listeye neredeyse yer kalmıyor. Liste yüksekliği <span class=\"m\">74 pt</span>'den <span class=\"m\">251 pt</span>'ye çıkıyor."],
+    ["git", "git2", "Kaynak Kontrolü: dal ve sekmeler tek satır", "Dal, sekmeler, getir ve gönder <span class=\"m\">56 pt</span>'lik tek satırda."],
+    ["git", "git3", "Kaynak Kontrolü: kayıt kutusu sağda", "Mesaj ve Kaydet sağ sütunda, liste kayarken görünür kalır."],
+    ["task", "task", "Görevler: üç sütun yan yana", "Bugün sütunlar ikişerli ve çoğu ekran dışında. Önerilende üç durum birlikte görünür. Pano yüksekliği <span class=\"m\">183 pt</span>'den <span class=\"m\">259 pt</span>'ye çıkıyor."],
+    ["task", "task2", "Görevler: araç çubuğu tek satır", "Arama, filtre, ekle ve diğer menüsü yan yana."],
+    ["brow", "brow", "Tarayıcı: görüntü sığıyor", "Bugün görüntü 500 pt'lik kutuda, kaydırmadan görünmüyor. Önerilende ekran görüntüsünün tamamı görünür."],
+    ["brow", "brow2", "Tarayıcı: kontroller sağda", "Yazı alanı, Gönder ve tuşlar <span class=\"m\">280 pt</span>'lik sağ sütunda."],
+    ["quick", "quick", "Hızlı Ayarlar: iki sütun", "256 pt'lik dar çekmece yerine tam ekran, satır <span class=\"m\">56 pt</span>. Yazılar kesilmez."],
+    ["wiz", "wiz", "Yeni Proje: düğmeler ekran dışında", "Bugün pencere <span class=\"m\">524 pt</span> yüksekliğinde, ekran 364 pt. Kapat ve İleri ekranın dışında kalıyor, kaydırma da yok. Önerilende düğmeler başlıkta."],
+    ["wiz", "wiz2", "Yeni Proje: alanlar yan yana", "İki alan yan yana, klavye açıkken de görünür. Klasör seçici, MCP ve görev formları da aynı kuralı kullanır."],
+    ["login", "login", "Giriş: kaydırmadan giriş", "Bugün kart <span class=\"m\">474 pt</span> yüksekliğinde, Giriş Yap düğmesi ekranın altında kalıyor. Önerilende form sağda, tek ekranda."],
+    ["login", "login2", "Giriş: karşılama solda", "Logo ve başlık sol yarıda. Kayıt ve kurulum ekranları da aynı düzeni kullanır."],
+    ["perm", "perm", "İzin kartı: komut görünür, düğmeler 44 pt", "Düğmeler <span class=\"m\">32 pt</span>'den <span class=\"m\">44 pt</span>'ye çıkıyor, hepsi tek satırda. Komut dokunmadan görünür."],
+    ["ask", "ask", "Soru kartı: seçenekler iki sütun", "Dört seçenek iki sütunda, kaydırma gerekmiyor. Satır <span class=\"m\">52 pt</span>."],
+    ["share", "share", "Paylaş: önizleme gerçekten görünüyor", "Bugün denetimler yüzünden önizlemeye <span class=\"m\">26 pt</span> civarı kalıyor. Önerilende <span class=\"m\">316 pt</span>."],
+    ["share", "share2", "Paylaş: denetimler sağda", "Stil, arka plan ve düğmeler sağ sütunda."],
+    ["dlg", "dlg", "Pencereler: 480 pt sınırı", "Onay ve sonuç pencereleri mobil kuralla ekran boyu yayılırdı. Yatayda <span class=\"m\">480 pt</span> genişlikte alttan açılır. Token kullanımı, oturum menüsü ve silme onayları da bu kurala uyar."],
+  ];
+  MORE.forEach(function (m) { NOTES.push({ sc: SCENES.map(function (x) { return x.k; }).indexOf(m[0]), h: m[2], b: m[3] }); N[m[1]] = NOTES.length; });
+  var KEEP = "dikey sohbet ve dikey editör düzeni, masaüstü görünümü, menülerdeki işlevler, bütün metinler (yeni metin yok), model ve izin seçim menüleri.";
+  var scene = 0, W = 412, H = 915;
+
+  var root = document.documentElement;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var scale = 1, active = 0;
+
+  var SB = '<div class="sb" aria-hidden="true"><span class="t">15:42</span><span class="r"><svg width="24" height="12" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.8" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.5" fill="currentColor"/></svg></span></div><div class="hi"></div>';
+  var devices = [{ el: document.getElementById("dev-now"), p: false }, { el: document.getElementById("dev-new"), p: true }];
+  var scenesEl = document.getElementById("scenes");
+  scenesEl.innerHTML = SCENES.map(function (x, i) { return '<option value="' + i + '">' + (i + 1) + ". " + x.label + "</option>"; }).join("");
+  scenesEl.addEventListener("change", function () { var v = +scenesEl.value; if (active) activate(active); setScene(v); });
+  function setScene(i) {
+    scene = i; W = SCENES[i].W; H = SCENES[i].H;
+    root.style.setProperty("--w", W + "px"); root.style.setProperty("--h", H + "px"); root.style.setProperty("--st", SCENES[i].st + "px");
+    document.querySelector(".phones").classList.toggle("land", W > H);
+    scenesEl.value = i;
+    devices.forEach(function (d) {
+      d.el.innerHTML = '<div class="scroller"><div class="content">' + page(d.p) + "</div></div>" + SB;
+      d.scroller = d.el.querySelector(".scroller"); d.content = d.el.querySelector(".content");
+    });
+    fit();
+  }
+
+  var notesEl = document.getElementById("notes");
+  notesEl.innerHTML = '<p class="notes-intro">' + INTRO + "</p>" +
+    NOTES.map(function (n, i) {
+      return (!i || NOTES[i - 1].sc !== n.sc ? '<div class="grp">' + SCENES[n.sc].label + "</div>" : "") + '<button type="button" class="note" data-k="' + (i + 1) + '" aria-pressed="false"><span class="num">' + (i + 1) + "</span><span>" +
+        '<span class="h">' + n.h + '</span><span class="b">' + n.b + "</span>" + (n.w ? '<span class="w">' + n.w + "</span>" : "") + "</span></button>";
+    }).join("") +
+    '<div class="keep"><b>Değişmeyenler:</b> ' + KEEP + "</div>";
+  document.getElementById("kmax").textContent = NOTES.length;
+  notesEl.addEventListener("click", function (e) {
+    var b = e.target.closest(".note");
+    if (b) activate(+b.getAttribute("data-k"));
+  });
+
+  function activate(k) {
+    active = active === k ? 0 : k;
+    notesEl.querySelectorAll(".note").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-k") === active)); });
+    if (active && NOTES[active - 1].sc !== scene) setScene(NOTES[active - 1].sc);
+    devices.forEach(function (d) { rings(d, true); });
+    var btn = active && notesEl.querySelector('.note[data-k="' + active + '"]');
+    if (btn) btn.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+  }
+
+  function rings(d, scroll) {
+    d.content.querySelectorAll(".ring").forEach(function (r) { r.remove(); });
+    if (!active) return;
+    var cr = d.content.getBoundingClientRect(), minTop = Infinity;
+    d.content.querySelectorAll('[data-n~="' + active + '"]').forEach(function (el, i) {
+      var r = el.getBoundingClientRect(), top = (r.top - cr.top) / scale, left = (r.left - cr.left) / scale;
+      minTop = Math.min(minTop, top);
+      var ring = document.createElement("div");
+      ring.className = "ring";
+      ring.style.cssText = "top:" + (top - 5) + "px;left:" + (left - 5) + "px;width:" + (r.width / scale + 10) + "px;height:" + (r.height / scale + 10) + "px";
+      if (!i) ring.innerHTML = "<i>" + active + "</i>";
+      d.content.appendChild(ring);
+    });
+    if (scroll && minTop < Infinity) d.scroller.scrollTo({ top: NOTES[active - 1].top ? 0 : Math.max(0, minTop - 150), behavior: reduce ? "auto" : "smooth" });
+  }
+
+  function fit() {
+    var phones = document.querySelector(".phones");
+    scale = innerWidth <= 900 ? Math.min(1, (phones.clientWidth - 24) / W) : W > H ? Math.min(1, (phones.clientHeight - 90) / 2 / H, (phones.clientWidth - 30) / W) : Math.min(1, (phones.clientHeight - 30) / H, (phones.clientWidth - 40) / 2 / W);
+    root.style.setProperty("--s", scale.toFixed(4));
+    devices.forEach(function (d) { rings(d, false); });
+  }
+
+  function setTheme(t) {
+    root.setAttribute("data-theme", t);
+    document.querySelectorAll("[data-theme-btn]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-theme-btn") === t)); });
+  }
+  document.querySelectorAll("[data-theme-btn]").forEach(function (b) {
+    b.addEventListener("click", function () { setTheme(b.getAttribute("data-theme-btn")); });
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "t" || e.key === "T") setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    else if (e.key === "Escape" && active) activate(active);
+    else if (/^[1-9]$/.test(e.key) && +e.key <= NOTES.length) activate(+e.key);
+  });
+
+  window.addEventListener("resize", fit);
+  setScene(0);
+  document.fonts.ready.then(fit);
+})();
+</script>
+</body>
+</html>

@@ -15,6 +15,7 @@ type CodeEditorHeaderProps = {
   saving: boolean;
   saveSuccess: boolean;
   hasUnsavedChanges: boolean;
+  countsLabel: string;
   onToggleMarkdownPreview: () => void;
   onOpenHtmlPreview: () => void;
   onOpenSettings: () => void;
@@ -53,6 +54,7 @@ export default function CodeEditorHeader({
   saving,
   saveSuccess,
   hasUnsavedChanges,
+  countsLabel,
   onToggleMarkdownPreview,
   onOpenHtmlPreview,
   onOpenSettings,
@@ -85,7 +87,7 @@ export default function CodeEditorHeader({
   };
 
   return (
-    <div className="flex min-w-0 flex-shrink-0 items-center justify-between gap-2 border-b border-border px-3 py-1.5 max-md:min-h-14 max-md:gap-0.5 max-md:border-foreground/[0.08] max-md:pb-0 max-md:pl-1 max-md:pr-1 max-md:pt-[env(safe-area-inset-top)]">
+    <div className="flex min-w-0 flex-shrink-0 items-center justify-between gap-2 border-b border-border px-3 py-1.5 max-md:min-h-14 max-md:gap-0.5 max-md:border-foreground/[0.08] max-md:pb-0 max-md:pl-1 max-md:pr-1 max-md:pt-[env(safe-area-inset-top)] land:min-h-12">
       <button
         type="button"
         onClick={onClose}
@@ -96,7 +98,7 @@ export default function CodeEditorHeader({
       </button>
       {/* File info - can shrink */}
       <div className="flex min-w-0 flex-1 shrink items-center gap-2">
-        <div className="min-w-0 shrink">
+        <div className="min-w-0 shrink land:flex land:items-baseline land:gap-2.5">
           <div className="flex min-w-0 items-center gap-2">
             <h3 className="truncate text-sm font-medium text-gray-900 dark:text-white max-md:text-[17px] max-md:font-semibold max-md:text-foreground">{file.name}</h3>
             {hasUnsavedChanges && (
@@ -134,6 +136,7 @@ export default function CodeEditorHeader({
 
       {/* Buttons - don't shrink, always visible */}
       <div className="flex shrink-0 items-center gap-0.5">
+        <span className="mr-2 hidden whitespace-pre text-[13px] text-muted-foreground land:inline">{countsLabel}</span>
         {isMarkdownFile && (
           <button
             type="button"

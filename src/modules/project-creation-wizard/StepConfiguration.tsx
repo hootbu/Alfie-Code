@@ -46,7 +46,7 @@ export default function StepConfiguration({
   const showGithubAuth = shouldShowGithubAuthentication(githubUrl);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 land:grid land:grid-cols-2 land:gap-5 land:space-y-0">
       <div>
         <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300 max-md:text-[13px] max-md:text-muted-foreground">
           {t('projectWizard.step2.newPath')}

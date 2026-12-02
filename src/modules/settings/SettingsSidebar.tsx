@@ -67,7 +67,7 @@ export default function SettingsSidebar({ activeTab, onChange, isMobileListVisib
         </nav>
       </aside>
 
-      <div className={cn('min-h-0 flex-1 space-y-6 overflow-y-auto px-4 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] pt-2 md:hidden', !isMobileListVisible && 'hidden')}>
+      <div className={cn('min-h-0 flex-1 space-y-6 overflow-y-auto px-4 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] pt-2 md:hidden land:!block land:w-[300px] land:flex-none land:space-y-3 land:pr-0', !isMobileListVisible && 'hidden')}>
         {MOBILE_GROUPS.map((group) => (
           <div key={group[0]} className="divide-y divide-foreground/[0.08] overflow-hidden rounded-[20px] bg-card">
             {group.map((id) => {
@@ -82,7 +82,7 @@ export default function SettingsSidebar({ activeTab, onChange, isMobileListVisib
                   key={item.id}
                   type="button"
                   onClick={() => onChange(item.id)}
-                  className="flex min-h-[56px] w-full touch-manipulation items-center gap-4 px-4 text-left active:bg-foreground/[0.05]"
+                  className={cn('flex min-h-[56px] w-full touch-manipulation items-center gap-4 px-4 text-left active:bg-foreground/[0.05] land:min-h-12', activeTab === item.id && 'land:bg-muted')}
                 >
                   <Icon className="h-5 w-5 flex-shrink-0 text-muted-foreground" />
                   <span className="min-w-0 flex-1 truncate text-[15px] text-foreground">{t(item.labelKey)}</span>

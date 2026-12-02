@@ -296,7 +296,7 @@ export default function Shell({
   const overlayDescription = overlayMode === 'connecting' ? connectingDescription : readyDescription;
 
   return (
-    <div className="flex h-full w-full flex-col bg-card max-md:bg-background">
+    <div className="flex h-full w-full flex-col bg-card max-md:bg-background land:grid land:grid-cols-[auto_minmax(0,1fr)_auto] land:grid-rows-[minmax(0,1fr)_56px_auto]">
       <ShellHeader
         isConnected={isConnected}
         isInitialized={isInitialized}
@@ -324,7 +324,7 @@ export default function Shell({
         )}
       />
 
-      <div className="relative min-h-0 flex-1 overflow-hidden p-2 max-md:bg-card max-md:px-1.5 max-md:py-1.5">
+      <div className="relative min-h-0 flex-1 overflow-hidden p-2 max-md:bg-card max-md:px-1.5 max-md:py-1.5 land:col-span-3 land:row-start-1">
         <div
           ref={terminalContainerRef}
           className="h-full w-full focus:outline-none"

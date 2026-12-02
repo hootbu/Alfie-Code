@@ -54,9 +54,9 @@ export default function ShellHeader({
   bypassTitle,
 }: ShellHeaderProps) {
   return (
-    <div className="flex-shrink-0 border-b border-border bg-card px-4 py-2 max-md:border-foreground/[0.08] max-md:bg-background max-md:py-1 max-md:pr-2">
-      <div className="flex items-center justify-between max-md:min-h-12 max-md:gap-2">
-        <div className="flex items-center space-x-2 max-md:min-w-0 max-md:flex-1 max-md:text-[13px]">
+    <div className="flex-shrink-0 border-b border-border bg-card px-4 py-2 max-md:border-foreground/[0.08] max-md:bg-background max-md:py-1 max-md:pr-2 land:contents">
+      <div className="flex items-center justify-between max-md:min-h-12 max-md:gap-2 land:contents">
+        <div className="flex items-center space-x-2 max-md:min-w-0 max-md:flex-1 max-md:text-[13px] land:col-start-1 land:row-start-2 land:pl-4 land:pr-1.5 land:[&>span]:hidden">
           <div className={`h-2 w-2 flex-shrink-0 rounded-full ${isConnected ? 'bg-green-500 max-md:bg-[#d97757]' : 'bg-red-500 max-md:bg-muted-foreground/40'}`} />
 
           {hasSession && sessionDisplayNameShort && (
@@ -70,7 +70,7 @@ export default function ShellHeader({
           {isRestarting && <span className="text-xs text-blue-600 dark:text-blue-400 max-md:truncate max-md:text-[13px] max-md:text-muted-foreground max-md:dark:text-muted-foreground">{statusRestartingText}</span>}
         </div>
 
-        <div className="flex items-center gap-2 max-md:flex-shrink-0 max-md:gap-0.5">
+        <div className="flex items-center gap-2 max-md:flex-shrink-0 max-md:gap-0.5 land:col-start-3 land:row-start-2 land:pr-2">
           {showBypassToggle && (
             <button
               type="button"
@@ -122,7 +122,7 @@ export default function ShellHeader({
 
       {/* A running Claude CLI keeps the theme it was launched in; Restart applies the new one. */}
       {showThemeRestartHint && (
-        <p role="status" className="mt-1.5 flex items-center gap-1.5 text-xs text-muted-foreground max-md:mb-1.5 max-md:mt-0 max-md:text-[13px]">
+        <p role="status" className="mt-1.5 flex items-center gap-1.5 text-xs text-muted-foreground max-md:mb-1.5 max-md:mt-0 max-md:text-[13px] land:col-span-3 land:row-start-3 land:px-4">
           <Palette className="h-3.5 w-3.5 flex-shrink-0" aria-hidden="true" />
           <span>{themeRestartHintText}</span>
         </p>

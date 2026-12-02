@@ -200,7 +200,7 @@ export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps
             'rounded-xl border bg-popover text-popover-foreground shadow-lg',
             animationClassName ?? 'animate-dialog-content-show max-md:animate-bottom-sheet-content-show',
             className,
-            'max-md:bottom-0 max-md:left-0 max-md:top-auto max-md:flex max-md:max-h-[92dvh] max-md:w-full max-md:max-w-none max-md:translate-x-0 max-md:translate-y-0 max-md:flex-col max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:bg-background max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)] max-md:font-sans max-md:shadow-none max-md:backdrop-blur-none'
+            'max-md:bottom-0 max-md:left-0 max-md:top-auto max-md:flex max-md:max-h-[92dvh] max-md:w-full max-md:max-w-none max-md:translate-x-0 max-md:translate-y-0 max-md:flex-col max-md:rounded-b-none max-md:rounded-t-[28px] max-md:border-0 max-md:bg-background max-md:pb-[calc(env(safe-area-inset-bottom)+1rem)] max-md:font-sans max-md:shadow-none max-md:backdrop-blur-none land:left-0 land:right-0 land:mx-auto land:w-[30rem]'
           )}
           {...props}
         >
