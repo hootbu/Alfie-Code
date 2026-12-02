@@ -1,6 +1,8 @@
 package com.hootbu.claudedashboard;
 
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
 
 import androidx.core.splashscreen.SplashScreen;
@@ -8,6 +10,12 @@ import androidx.core.splashscreen.SplashScreen;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
+    private static final long SPLASH_TIMEOUT_MS = 5000;
+    private static final long READY_POLL_MS = 60;
+
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private boolean appReady = false;
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         SplashScreen splashScreen = SplashScreen.installSplashScreen(this);
@@ -15,9 +23,9 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         splashScreen.setKeepOnScreenCondition(() -> {
             long elapsed = SystemClock.uptimeMillis() - startedAt;
-            if (elapsed > 5000) return false;
+            if (elapsed > SPLASH_TIMEOUT_MS) return false;
             if (elapsed < 1000) return true;
-            return getBridge() == null || getBridge().getWebView().getProgress() < 100;
+            return !appReady;
         });
         splashScreen.setOnExitAnimationListener(provider -> provider.getView()
             .animate()
@@ -25,5 +33,17 @@ public class MainActivity extends BridgeActivity {
             .setDuration(220)
             .withEndAction(provider::remove)
             .start());
+        pollAppReady(startedAt);
+    }
+
+    private void pollAppReady(long startedAt) {
+        if (isDestroyed() || SystemClock.uptimeMillis() - startedAt > SPLASH_TIMEOUT_MS) return;
+        getBridge().getWebView().evaluateJavascript("document.documentElement.dataset.appReady === 'true'", value -> {
+            if ("true".equals(value)) {
+                appReady = true;
+                return;
+            }
+            handler.postDelayed(() -> pollAppReady(startedAt), READY_POLL_MS);
+        });
     }
 }

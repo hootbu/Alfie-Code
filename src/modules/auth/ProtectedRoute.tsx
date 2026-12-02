@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 
 import { IS_PLATFORM } from '@/shared/utils';
@@ -14,6 +15,12 @@ type ProtectedRouteProps = {
 /** Used by App to gate the routed application behind setup, login and onboarding. */
 export default function ProtectedRoute({ children }: ProtectedRouteProps) {
   const { user, isLoading, needsSetup, hasCompletedOnboarding, refreshOnboardingStatus } = useAuth();
+
+  useEffect(() => {
+    if (!isLoading) {
+      document.documentElement.dataset.appReady = 'true';
+    }
+  }, [isLoading]);
 
   if (isLoading) {
     return <AuthLoadingScreen />;
