@@ -83,8 +83,76 @@
                 <objectAnimator android:duration="1000">
                     <propertyValuesHolder android:propertyName="translateY" android:valueType="floatType">
                         <keyframe android:fraction="0" android:value="22"/>
-                        <keyframe android:fraction="0.3" android:value="0" android:interpolator="@android:interpolator/linear_out_slow_in"/>
+                        <keyframe android:fraction="0.26" android:value="0" android:interpolator="@android:interpolator/linear_out_slow_in"/>
                         <keyframe android:fraction="1" android:value="0" android:interpolator="@android:interpolator/linear_out_slow_in"/>
+                    </propertyValuesHolder>
+                </objectAnimator>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="man">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:duration="1000">
+                    <propertyValuesHolder android:propertyName="rotation" android:valueType="floatType">
+                        <keyframe android:fraction="0" android:value="0"/>
+                        <keyframe android:fraction="0.2" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.46" android:value="2.5" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.7" android:value="2.5" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.96" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="1" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                    </propertyValuesHolder>
+                </objectAnimator>
+                <objectAnimator android:duration="1000">
+                    <propertyValuesHolder android:propertyName="translateY" android:valueType="floatType">
+                        <keyframe android:fraction="0" android:value="0"/>
+                        <keyframe android:fraction="0.2" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.46" android:value="6" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.7" android:value="6" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.96" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="1" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                    </propertyValuesHolder>
+                </objectAnimator>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="head">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:duration="1000">
+                    <propertyValuesHolder android:propertyName="rotation" android:valueType="floatType">
+                        <keyframe android:fraction="0" android:value="0"/>
+                        <keyframe android:fraction="0.2" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.46" android:value="5" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.7" android:value="5" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.96" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="1" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                    </propertyValuesHolder>
+                </objectAnimator>
+                <objectAnimator android:duration="1000">
+                    <propertyValuesHolder android:propertyName="translateY" android:valueType="floatType">
+                        <keyframe android:fraction="0" android:value="0"/>
+                        <keyframe android:fraction="0.2" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.46" android:value="4.5" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.7" android:value="4.5" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.96" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="1" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                    </propertyValuesHolder>
+                </objectAnimator>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="arm">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:duration="1000">
+                    <propertyValuesHolder android:propertyName="translateY" android:valueType="floatType">
+                        <keyframe android:fraction="0" android:value="0"/>
+                        <keyframe android:fraction="0.2" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.46" android:value="5" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.7" android:value="5" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.96" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="1" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
                     </propertyValuesHolder>
                 </objectAnimator>
             </set>
@@ -97,9 +165,9 @@
                     <propertyValuesHolder android:propertyName="translateY" android:valueType="floatType">
                         <keyframe android:fraction="0" android:value="0"/>
                         <keyframe android:fraction="0.32" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                        <keyframe android:fraction="0.56" android:value="-30" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                        <keyframe android:fraction="0.76" android:value="-30" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                        <keyframe android:fraction="0.94" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.54" android:value="-30" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.72" android:value="-30" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.92" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
                         <keyframe android:fraction="1" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
                     </propertyValuesHolder>
                 </objectAnimator>
@@ -107,9 +175,9 @@
                     <propertyValuesHolder android:propertyName="rotation" android:valueType="floatType">
                         <keyframe android:fraction="0" android:value="0"/>
                         <keyframe android:fraction="0.32" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                        <keyframe android:fraction="0.56" android:value="-7" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                        <keyframe android:fraction="0.76" android:value="-7" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                        <keyframe android:fraction="0.94" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.54" android:value="-7" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.72" android:value="-7" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.92" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
                         <keyframe android:fraction="1" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
                     </propertyValuesHolder>
                 </objectAnimator>
@@ -122,10 +190,10 @@
                 <objectAnimator android:duration="1000">
                     <propertyValuesHolder android:propertyName="strokeAlpha" android:valueType="floatType">
                         <keyframe android:fraction="0" android:value="0"/>
-                        <keyframe android:fraction="0.3" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                        <keyframe android:fraction="0.31" android:value="1" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                        <keyframe android:fraction="0.9" android:value="1" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                        <keyframe android:fraction="0.91" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.31" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.32" android:value="1" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.88" android:value="1" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.89" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
                         <keyframe android:fraction="1" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
                     </propertyValuesHolder>
                 </objectAnimator>
@@ -138,10 +206,10 @@
                 <objectAnimator android:duration="1000">
                     <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
                         <keyframe android:fraction="0" android:value="0"/>
-                        <keyframe android:fraction="0.3" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                        <keyframe android:fraction="0.31" android:value="1" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                        <keyframe android:fraction="0.9" android:value="1" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                        <keyframe android:fraction="0.91" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.31" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.32" android:value="1" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.88" android:value="1" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                        <keyframe android:fraction="0.89" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
                         <keyframe android:fraction="1" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
                     </propertyValuesHolder>
                 </objectAnimator>
