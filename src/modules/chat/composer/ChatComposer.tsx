@@ -108,6 +108,7 @@ type ChatComposerProps = {
   pendingSteers?: PendingSteer[];
   attachedFiles: File[];
   onRemoveAttachment: (index: number) => void;
+  onReplaceAttachment: (index: number, file: File) => void;
   /** Files the latest attach attempt refused (too large, or past the count limit), listed in a notice above the chips. */
   attachmentRejections: AttachmentRejection[];
   onDismissAttachmentRejections: () => void;
@@ -191,6 +192,7 @@ export default function ChatComposer({
   pendingSteers = NO_PENDING_STEERS,
   attachedFiles,
   onRemoveAttachment,
+  onReplaceAttachment,
   attachmentRejections,
   onDismissAttachmentRejections,
   showFileDropdown,
@@ -490,6 +492,7 @@ export default function ChatComposer({
                         key={`${file.name}-${file.lastModified}-${index}`}
                         file={file}
                         onRemove={() => onRemoveAttachment(index)}
+                        onEdit={(edited) => onReplaceAttachment(index, edited)}
                       />
                     ))}
                   </div>

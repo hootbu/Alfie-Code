@@ -604,6 +604,27 @@
     },
     "noCommands": "No commands available"
   },
+  "imageEditor": {
+    "title": "Edit image",
+    "open": "Edit {{name}}",
+    "cancel": "Cancel",
+    "undo": "Undo",
+    "redo": "Redo",
+    "done": "Done",
+    "tools": {
+      "crop": "Crop",
+      "box": "Box",
+      "arrow": "Arrow",
+      "pen": "Pen"
+    },
+    "colors": {
+      "red": "Red",
+      "orange": "Orange",
+      "yellow": "Yellow",
+      "green": "Green",
+      "white": "White"
+    }
+  },
   "composerAttachment": {
     "remove": "Remove {{name}}"
   },

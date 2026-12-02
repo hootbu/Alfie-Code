@@ -86,7 +86,7 @@ function useChatImageSrc(image: ChatImage, projectId?: string | null): { src: st
  * Fullscreen image overlay in the claude.ai style: dark backdrop, centered
  * image, closes on backdrop click, close button, or Escape.
  *
- * Used by chat's ChatMessageImages and ComposerAttachment to expand a
+ * Used by chat's ChatMessageImages and MarkdownImage to expand a
  * thumbnail to full size.
  */
 export function ImageLightbox({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {

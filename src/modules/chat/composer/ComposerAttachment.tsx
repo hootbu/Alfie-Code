@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react';
 import { FileIcon, XIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { ImageLightbox } from '@/modules/chat/transcript/ChatMessageImages';
+import ImageEditor from '@/modules/chat/composer/ImageEditor';
 
 type ComposerAttachmentProps = {
   file: File;
   onRemove: () => void;
+  onEdit: (file: File) => void;
 };
 
 const formatFileSize = (size: number) => {
@@ -19,10 +20,10 @@ const formatFileSize = (size: number) => {
  * Rendered by chat's ChatComposer for each pending attachment, showing its
  * thumbnail or file chip and remove control.
  */
-const ComposerAttachment = ({ file, onRemove }: ComposerAttachmentProps) => {
+const ComposerAttachment = ({ file, onRemove, onEdit }: ComposerAttachmentProps) => {
   const { t } = useTranslation('chat');
   const [preview, setPreview] = useState<string | undefined>(undefined);
-  const [expanded, setExpanded] = useState(false);
+  const [editing, setEditing] = useState(false);
   const isImage = file.type.startsWith('image/');
 
   useEffect(() => {
@@ -40,12 +41,12 @@ const ComposerAttachment = ({ file, onRemove }: ComposerAttachmentProps) => {
       {isImage ? (
         <button
           type="button"
-          onClick={() => preview && setExpanded(true)}
-          aria-label={t('misc.expandImage', { name: file.name })}
+          onClick={() => preview && setEditing(true)}
+          aria-label={t('imageEditor.open', { name: file.name })}
           className="block overflow-hidden rounded-xl border border-border/50 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/60"
         >
           {preview
-            ? <img src={preview} alt={file.name} className="h-20 w-20 cursor-zoom-in object-cover" />
+            ? <img src={preview} alt={file.name} className="h-20 w-20 cursor-pointer object-cover" />
             : <div className="h-20 w-20 animate-pulse bg-muted" />}
         </button>
       ) : (
@@ -67,8 +68,15 @@ const ComposerAttachment = ({ file, onRemove }: ComposerAttachmentProps) => {
       >
         <XIcon className="h-3 w-3" aria-hidden />
       </button>
-      {expanded && preview && (
-        <ImageLightbox src={preview} alt={file.name} onClose={() => setExpanded(false)} />
+      {editing && (
+        <ImageEditor
+          file={file}
+          onCancel={() => setEditing(false)}
+          onDone={(edited) => {
+            setEditing(false);
+            onEdit(edited);
+          }}
+        />
       )}
     </div>
   );

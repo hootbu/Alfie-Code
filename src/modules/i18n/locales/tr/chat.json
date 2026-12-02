@@ -604,6 +604,27 @@
     },
     "noCommands": "Kullanılabilir komut yok"
   },
+  "imageEditor": {
+    "title": "Görseli düzenle",
+    "open": "{{name}} görselini düzenle",
+    "cancel": "Vazgeç",
+    "undo": "Geri al",
+    "redo": "Yinele",
+    "done": "Bitti",
+    "tools": {
+      "crop": "Kırp",
+      "box": "Kutu",
+      "arrow": "Ok",
+      "pen": "Kalem"
+    },
+    "colors": {
+      "red": "Kırmızı",
+      "orange": "Turuncu",
+      "yellow": "Sarı",
+      "green": "Yeşil",
+      "white": "Beyaz"
+    }
+  },
   "composerAttachment": {
     "remove": "{{name}} kaldır"
   },
