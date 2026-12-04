@@ -1,10 +1,11 @@
 import { type ReactNode } from 'react';
-import { Activity, Archive, Folder, MessageSquare, RotateCcw, Search, Trash2 } from 'lucide-react';
+import { Activity, Archive, Folder, MessageSquare, RefreshCw, RotateCcw, Search, Trash2 } from 'lucide-react';
 import type { TFunction } from 'i18next';
 
 import { LLMProviderLogo, ScrollArea } from '@/shared/ui';
 import type { ArchivedProjectListItem, ArchivedSessionListItem, ConversationSearchResults, Project, RecentConversationListItem, ReleaseInfo, SearchProgress, SidebarProjectListProps, SidebarSearchMode } from '@/shared/types';
 import { formatCompactAge, getAllSessions } from '@/modules/sidebar/utils/sidebarProjectFormatting';
+import { usePullToRefresh } from '@/modules/sidebar/hooks/usePullToRefresh';
 import SidebarFooter from '@/modules/sidebar/SidebarFooter';
 import SidebarHeader from '@/modules/sidebar/SidebarHeader';
 import SidebarProjectList from '@/modules/sidebar/SidebarProjectList';
@@ -89,6 +90,7 @@ type SidebarContentProps = {
   isLoading: boolean;
   projects: Project[];
   runningSessionsCount: number;
+  finishedSessionsCount: number;
   archivedProjects: ArchivedProjectListItem[];
   archivedSessions: ArchivedSessionListItem[];
   archivedSessionsCount: number;
@@ -138,6 +140,7 @@ export default function SidebarContent({
   isLoading,
   projects,
   runningSessionsCount,
+  finishedSessionsCount,
   archivedProjects,
   archivedSessions,
   archivedSessionsCount,
@@ -186,6 +189,7 @@ export default function SidebarContent({
   const groupedArchivedSessions = groupArchivedSessionsByProject(archivedSessions);
   const visibleArchivedItemsCount = archivedProjects.length + archivedSessions.length;
   const isRenamingOnMobile = isMobile && projectListProps.activeRename !== null;
+  const pullToRefresh = usePullToRefresh(isMobile, isRefreshing, onRefresh);
 
   return (
     <div
@@ -198,6 +202,7 @@ export default function SidebarContent({
         isLoading={isLoading}
         projectsCount={projects.length}
         runningSessionsCount={runningSessionsCount}
+        finishedSessionsCount={finishedSessionsCount}
         archivedSessionsCount={archivedSessionsCount}
         isArchivedSessionsLoading={isArchivedSessionsLoading}
         searchFilter={searchFilter}
@@ -213,7 +218,14 @@ export default function SidebarContent({
         t={t}
       />
 
-      <ScrollArea className="flex-1 overflow-y-auto overscroll-contain md:px-1.5 md:py-2">
+      <div className="relative z-10 h-0">
+        <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-center">
+          <div ref={pullToRefresh.indicatorRef} className="mt-1 flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-muted-foreground opacity-0 shadow-sm">
+            <RefreshCw className={pullToRefresh.isHolding ? 'h-4 w-4 animate-spin' : 'h-4 w-4'} />
+          </div>
+        </div>
+      </div>
+      <ScrollArea ref={pullToRefresh.scrollRef} className="flex-1 overflow-y-auto overscroll-contain md:px-1.5 md:py-2">
         {(showPinsAboveLists || showConversationSearch) && (
           <SidebarPinnedSessions
             showSessions={showPinsAboveLists && searchMode === 'conversations'}
@@ -449,7 +461,7 @@ export default function SidebarContent({
                   {runningSessionsCount}
                 </span>
               </div>
-              <SidebarProjectList {...projectListProps} includeOffPagePins={false} />
+              <SidebarProjectList {...projectListProps} />
             </div>
           )
         ) : searchMode === 'archived' ? (

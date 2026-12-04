@@ -246,7 +246,7 @@ function notifyUserIfEnabled({ userId, event }) {
   if (!isNotificationEventEnabled(preferences, normalizedEvent)) {
     return;
   }
-  const duplicate = isDuplicate(normalizedEvent);
+  const duplicate = normalizedEvent.code !== 'run.stopped' && isDuplicate(normalizedEvent);
 
   const payload = buildNotificationPayload(normalizedEvent);
   for (const channel of notificationChannels) {

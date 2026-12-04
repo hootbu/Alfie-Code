@@ -67,7 +67,8 @@
     "openCommandPalette": "Komut paletini aç",
     "attentionRequiredIndicator": "Oturum ilgi bekliyor",
     "backgroundWorkIndicator": "Arka planda çalışan iş var",
-    "processingSessionIndicator": "Oturum işleniyor"
+    "processingSessionIndicator": "Oturum işleniyor",
+    "finishedSessionIndicator": "Bitti, henüz bakılmadı"
   },
   "navigation": {
     "chat": "Sohbet",
@@ -169,7 +170,13 @@
     "loadFailed": "Son konuşmalar yüklenemedi",
     "loadMore": "Daha eski konuşmaları yükle",
     "loadingMore": "Daha fazlası yükleniyor...",
-    "loading": "Son sohbetler yükleniyor"
+    "loading": "Son sohbetler yükleniyor",
+    "status": {
+      "running": "Çalışıyor",
+      "background": "Arka planda",
+      "attention": "Seni bekliyor",
+      "unread": "Yeni"
+    }
   },
   "deleteConfirmation": {
     "deleteProject": "Projeyi Kaldır",

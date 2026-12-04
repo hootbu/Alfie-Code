@@ -11,6 +11,7 @@ import path from 'node:path';
 type LiveClaudeCliSession = {
   providerSessionId: string;
   startedAt: number;
+  entrypoint: string | null;
 };
 
 /**
@@ -90,7 +91,7 @@ async function readLiveBusySession(filePath: string): Promise<LiveClaudeCliSessi
   }
 
   const startedAt = typeof record.startedAt === 'number' ? record.startedAt : Date.now();
-  return { providerSessionId, startedAt };
+  return { providerSessionId, startedAt, entrypoint: typeof record.entrypoint === 'string' ? record.entrypoint : null };
 }
 
 /**

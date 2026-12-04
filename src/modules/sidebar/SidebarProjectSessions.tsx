@@ -376,7 +376,7 @@ export default function SidebarProjectSessions({
                     isSelecting={isSelecting}
                     isChecked={checkedSessionIds.has(session.id)}
                     onToggleSessionSelected={onToggleSessionSelected}
-                    treeRow={hasForks}
+                    treeRow
                     t={t}
                   />
                 </div>

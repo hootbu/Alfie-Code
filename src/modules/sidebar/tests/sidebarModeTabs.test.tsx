@@ -42,6 +42,7 @@ const renderTabs = (rowWidth: number, searchMode: SidebarSearchMode) => {
       searchMode={searchMode}
       onSearchModeChange={(mode) => changes.push(mode)}
       runningSessionsCount={0}
+      finishedSessionsCount={0}
       t={t}
     />,
   );

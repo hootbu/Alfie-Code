@@ -17,6 +17,7 @@ type SidebarHeaderProps = {
   isLoading: boolean;
   projectsCount: number;
   runningSessionsCount: number;
+  finishedSessionsCount: number;
   archivedSessionsCount: number;
   isArchivedSessionsLoading: boolean;
   searchFilter: string;
@@ -54,6 +55,7 @@ export default function SidebarHeader({
   isLoading,
   projectsCount,
   runningSessionsCount,
+  finishedSessionsCount,
   archivedSessionsCount,
   isArchivedSessionsLoading,
   searchFilter,
@@ -143,6 +145,7 @@ export default function SidebarHeader({
               searchMode={searchMode}
               onSearchModeChange={onSearchModeChange}
               runningSessionsCount={runningSessionsCount}
+              finishedSessionsCount={finishedSessionsCount}
               t={t}
             />
             <div className="relative">
@@ -186,7 +189,7 @@ export default function SidebarHeader({
         style={isPWA && isMobile ? { paddingTop: '16px' } : {}}
       >
         <div className="flex h-14 items-center pl-5 pr-2 land:contents">
-          <h1 className="min-w-0 flex-1 truncate text-[28px] font-semibold tracking-tight text-foreground land:order-1 land:flex-none land:pl-5 land:text-[22px]">{t('projects.title')}</h1>
+          <h1 className="min-w-0 flex-1 truncate text-[28px] font-semibold tracking-tight text-foreground land:order-1 land:flex-none land:pl-5 land:text-[22px]">{searchMode === 'conversations' ? t('search.modeConversations') : t('projects.title')}</h1>
           <button
             className="flex h-11 w-11 items-center justify-center rounded-full text-foreground active:bg-foreground/10 land:order-3 land:flex-none"
             onClick={onCreateProject}
@@ -210,6 +213,7 @@ export default function SidebarHeader({
                 searchMode={searchMode}
                 onSearchModeChange={onSearchModeChange}
                 runningSessionsCount={runningSessionsCount}
+              finishedSessionsCount={finishedSessionsCount}
                 t={t}
               />
             </div>

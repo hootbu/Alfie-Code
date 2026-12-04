@@ -13,7 +13,7 @@ import SidebarCollapsed from '@/modules/sidebar/SidebarCollapsed';
 import SidebarContent from '@/modules/sidebar/SidebarContent';
 import SidebarModals from '@/modules/sidebar/SidebarModals';
 import { SessionPinsProvider } from '@/modules/sidebar/SessionPinsProvider';
-import { markSessionViewed } from '@/modules/sidebar/hooks/useSessionReadState';
+import { markSessionViewed, useTrackSessionRuns } from '@/modules/sidebar/hooks/useSessionReadState';
 
 type SidebarProps = {
   projects: Project[];
@@ -59,7 +59,7 @@ function useMarkSelectedSessionViewed(sessionId: string | undefined) {
   }, [sessionId]);
 }
 
-function Sidebar({
+function SidebarBody({
   projects,
   selectedProject,
   selectedSession,
@@ -96,6 +96,7 @@ function Sidebar({
   // would re-render the whole tree on every provider status frame.
   const activeSessions = useBusySessionIdSet();
   const backgroundSessionIds = useBackgroundSessionIdSet();
+  useTrackSessionRuns(activeSessions);
 
   const {
     isSidebarCollapsed,
@@ -113,6 +114,7 @@ function Sidebar({
     searchProgress,
     clearConversationResults,
     runningSessionsCount,
+    finishedSessionsCount,
     deletingProjects,
     pendingDeletion,
     showVersionModal,
@@ -258,7 +260,7 @@ function Sidebar({
   };
 
   return (
-    <SessionPinsProvider projects={projects}>
+    <>
         <SidebarModals
           projects={projects}
         showSettings={showSettings}
@@ -298,6 +300,7 @@ function Sidebar({
             isLoading={isLoading}
             projects={projects}
             runningSessionsCount={runningSessionsCount}
+            finishedSessionsCount={finishedSessionsCount}
             archivedProjects={archivedProjects}
             archivedSessions={archivedSessions}
             archivedSessionsCount={archivedSessionsCount}
@@ -373,6 +376,14 @@ function Sidebar({
         </>
       )}
 
+    </>
+  );
+}
+
+function Sidebar(props: SidebarProps) {
+  return (
+    <SessionPinsProvider projects={props.projects}>
+      <SidebarBody {...props} />
     </SessionPinsProvider>
   );
 }

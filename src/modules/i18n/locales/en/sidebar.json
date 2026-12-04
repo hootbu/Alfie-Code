@@ -67,7 +67,8 @@
     "openCommandPalette": "Open command palette",
     "attentionRequiredIndicator": "Session needs attention",
     "backgroundWorkIndicator": "Background work running",
-    "processingSessionIndicator": "Processing session"
+    "processingSessionIndicator": "Processing session",
+    "finishedSessionIndicator": "Finished, not yet viewed"
   },
   "navigation": {
     "chat": "Chat",
@@ -169,7 +170,13 @@
     "loadFailed": "Could not load recent conversations",
     "loadMore": "Load older conversations",
     "loadingMore": "Loading more...",
-    "loading": "Loading recent conversations"
+    "loading": "Loading recent conversations",
+    "status": {
+      "running": "Running",
+      "background": "Background",
+      "attention": "Needs you",
+      "unread": "New"
+    }
   },
   "deleteConfirmation": {
     "deleteProject": "Remove Project",

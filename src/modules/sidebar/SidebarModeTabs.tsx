@@ -20,6 +20,7 @@ type SidebarModeTabsProps = {
   searchMode: SidebarSearchMode;
   onSearchModeChange: (mode: SidebarSearchMode) => void;
   runningSessionsCount: number;
+  finishedSessionsCount: number;
   t: TFunction;
 };
 
@@ -35,6 +36,7 @@ export default function SidebarModeTabs({
   searchMode,
   onSearchModeChange,
   runningSessionsCount,
+  finishedSessionsCount,
   t,
 }: SidebarModeTabsProps) {
   const tabs: ModeTab[] = [
@@ -47,7 +49,10 @@ export default function SidebarModeTabs({
   const activeIndex = tabs.findIndex((tab) => tab.mode === searchMode);
   const { rowRef, mirrorRef, visibleIndexes } = useTabOverflow(tabs.length, activeIndex);
   const hiddenTabs = tabs.filter((_, index) => !visibleIndexes.includes(index));
-  const runningBadgeText = runningSessionsCount > 99 ? '99+' : String(runningSessionsCount);
+  const hasFinished = finishedSessionsCount > 0;
+  const runningBadgeText = hasFinished
+    ? `${finishedSessionsCount}/${finishedSessionsCount + runningSessionsCount}`
+    : runningSessionsCount > 99 ? '99+' : String(runningSessionsCount);
   const moreLabel = t('search.modeMore', 'More');
 
   const renderTab = (tab: ModeTab, canGrow: boolean) => {
@@ -63,7 +68,7 @@ export default function SidebarModeTabs({
         className={cn(
           'flex min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-normal transition-all max-md:-mb-px max-md:h-10 max-md:rounded-none max-md:border-b-2 max-md:py-0 max-md:text-[15px] max-md:font-medium',
           tab.mode === 'archived' && 'px-2.5',
-          tab.showLabel && 'max-md:px-0',
+          tab.showLabel ? 'max-md:px-0' : 'max-md:h-11 max-md:w-11 max-md:px-0',
           canGrow && tab.showLabel && 'flex-1 max-md:flex-none',
           isActive
             ? 'bg-background text-foreground shadow-sm max-md:border-foreground max-md:bg-transparent max-md:shadow-none'
@@ -72,16 +77,16 @@ export default function SidebarModeTabs({
         )}
       >
         {tab.mode === 'running' ? (
-          <span className="relative flex h-3 w-3 items-center justify-center">
-            <Activity className={cn('h-3 w-3', runningSessionsCount > 0 && 'text-emerald-500')} />
-            {runningSessionsCount > 0 && (
-              <span className="absolute -right-2.5 -top-2 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-emerald-500 px-0.5 text-[8px] font-semibold leading-none text-white shadow-sm ring-1 ring-background">
+          <span className="relative flex h-3 w-3 items-center justify-center max-md:h-5 max-md:w-5">
+            <Activity className={cn('h-3 w-3 max-md:h-5 max-md:w-5', runningSessionsCount > 0 ? 'text-emerald-500' : hasFinished && 'text-amber-500')} />
+            {(runningSessionsCount > 0 || hasFinished) && (
+              <span className={cn('absolute -right-2.5 -top-2 flex h-3.5 min-w-3.5 items-center justify-center whitespace-nowrap rounded-full px-0.5 text-[8px] font-semibold max-md:h-4 max-md:min-w-4 max-md:px-1 max-md:text-[11px] leading-none shadow-sm ring-1 ring-background', hasFinished ? 'bg-amber-500 text-black' : 'bg-emerald-500 text-white')}>
                 {runningBadgeText}
               </span>
             )}
           </span>
         ) : (
-          <Icon className={cn('h-3 w-3', tab.showLabel ? 'max-md:hidden' : 'max-md:h-4 max-md:w-4')} />
+          <Icon className={cn('h-3 w-3', tab.showLabel ? 'max-md:hidden' : 'max-md:h-5 max-md:w-5')} />
         )}
         {tab.showLabel && <span className="truncate">{tab.label}</span>}
       </button>

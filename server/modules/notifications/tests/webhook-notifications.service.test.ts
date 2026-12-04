@@ -250,7 +250,7 @@ test('the existing event checkboxes gate webhooks: stop covers completed/cancell
   });
 });
 
-test('runs of one session that end the same way inside the dedupe window each reach the webhook; desktop still collapses them', async () => {
+test('runs of one session that end the same way inside the dedupe window each reach the webhook; desktop collapses only failures', async () => {
   await withDatabase(async (userId) => {
     const receiver = await startReceiver();
     const desktopCodes: string[] = [];
@@ -282,8 +282,7 @@ test('runs of one session that end the same way inside the dedupe window each re
         ['run.cancelled', 'run.cancelled', 'run.completed', 'run.completed', 'run.failed', 'run.failed'],
       );
       assert.equal(new Set(bodies.map((body) => body.id)).size, 6);
-      // Web Push and desktop keep their 20 s window.
-      assert.deepEqual(desktopCodes, ['run.stopped', 'run.stopped', 'run.failed']);
+      assert.deepEqual(desktopCodes, ['run.stopped', 'run.stopped', 'run.failed', 'run.stopped', 'run.stopped']);
     } finally {
       unregisterDesktopNotificationClient(desktopSocket);
       await receiver.close();

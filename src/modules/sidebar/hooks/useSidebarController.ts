@@ -15,6 +15,8 @@ import {
   readLegacyStarredProjectIds,
   readProjectSortOrder,
 } from '@/modules/sidebar/utils/sidebarStoredPreferences';
+import { useSessionPins } from '@/modules/sidebar/hooks/useSessionPins';
+import { useSessionReadState } from '@/modules/sidebar/hooks/useSessionReadState';
 
 
 const EXPANDED_PROJECTS_STORAGE_KEY = 'cloudcli-expanded-projects';
@@ -81,7 +83,7 @@ type UseSidebarControllerArgs = {
 export function useSidebarController({
   projects,
   selectedProject,
-  selectedSession: _selectedSession,
+  selectedSession,
   activeSessions,
   backgroundSessionIds,
   isLoading,
@@ -782,16 +784,20 @@ export function useSidebarController({
     [projectSortOrder, projectsWithResolvedStarState],
   );
 
+  const pins = useSessionPins();
+  const { hasUnseenRun } = useSessionReadState();
+  const selectedSessionId = selectedSession?.id;
   const runningProjects = useMemo(() => {
-    if (activeSessionIds.size === 0) {
-      return [];
-    }
+    const pinnedIds = pins?.pinnedIds ?? new Set<string>();
+    const pinnedProjectIds = new Set(pins?.sessions.map((pin) => pin.projectId));
+    const isListed = (sessionId: string) =>
+      activeSessionIds.has(sessionId)
+      || pinnedIds.has(sessionId)
+      || (sessionId !== selectedSessionId && hasUnseenRun(sessionId));
 
-    return sortedProjects.reduce<Project[]>((acc, project) => {
-      const sessions = (project.sessions ?? []).filter((session) => activeSessionIds.has(String(session.id)));
-      const runningCount = sessions.length;
-
-      if (runningCount === 0) {
+    const listed = sortedProjects.reduce<Project[]>((acc, project) => {
+      const sessions = (project.sessions ?? []).filter((session) => isListed(String(session.id)));
+      if (sessions.length === 0 && !pinnedProjectIds.has(project.projectId)) {
         return acc;
       }
 
@@ -800,13 +806,25 @@ export function useSidebarController({
         sessions,
         sessionMeta: {
           ...project.sessionMeta,
-          total: runningCount,
+          total: sessions.length,
           hasMore: false,
         },
       });
       return acc;
     }, []);
-  }, [activeSessionIds, sortedProjects]);
+    return [
+      ...listed.filter((project) => pinnedProjectIds.has(project.projectId)),
+      ...listed.filter((project) => !pinnedProjectIds.has(project.projectId)),
+    ];
+  }, [activeSessionIds, hasUnseenRun, pins?.pinnedIds, pins?.sessions, selectedSessionId, sortedProjects]);
+
+  const finishedSessionsCount = useMemo(
+    () => sortedProjects.reduce((count, project) => count + (project.sessions ?? []).filter((session) => {
+      const sessionId = String(session.id);
+      return !activeSessionIds.has(sessionId) && sessionId !== selectedSessionId && hasUnseenRun(sessionId);
+    }).length, 0),
+    [activeSessionIds, hasUnseenRun, selectedSessionId, sortedProjects],
+  );
 
   const filteredProjects = useMemo(
     () => filterProjects(searchMode === 'running' ? runningProjects : sortedProjects, debouncedSearchQuery),
@@ -1324,6 +1342,7 @@ export function useSidebarController({
     showVersionModal,
     filteredProjects,
     runningSessionsCount,
+    finishedSessionsCount,
     archivedProjects: filteredArchivedProjects,
     archivedSessions: filteredArchivedSessions,
     archivedSessionsCount: archivedProjects.length + archivedSessions.length,

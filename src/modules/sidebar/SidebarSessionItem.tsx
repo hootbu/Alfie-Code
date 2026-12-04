@@ -4,7 +4,7 @@ import { Archive, Check, CheckSquare, Edit2, GitBranch, Loader2, MoreHorizontal,
 import type { TFunction } from 'i18next';
 
 import { Badge, Dialog, DialogContent, DialogTitle, LLMProviderLogo, Tooltip, buttonVariants } from '@/shared/ui';
-import { cn } from '@/shared/utils';
+import { cn, haptic } from '@/shared/utils';
 import type { LLMProvider, Project, ProjectSession, SessionWithProvider } from '@/shared/types';
 import { useSessionForkingProviders } from '@/shared/hooks/useProviderCapabilities';
 import { PROVIDER_LABELS, createSessionViewModel, formatCompactAge } from '@/modules/sidebar/utils/sidebarProjectFormatting';
@@ -78,7 +78,8 @@ function SidebarSessionItem({
   const pins = useSessionPins();
   const sessionView = createSessionViewModel(session, currentTime, t);
   const isSelected = selectedSession?.id === session.id;
-  const { isUnread: isSessionUnread } = useSessionReadState();
+  const { isUnread: isSessionUnread, hasUnseenRun } = useSessionReadState();
+  const isFinished = !isSelected && !isProcessing && !hasBackgroundWork && hasUnseenRun(session.id);
   const isUnread = !isSelected && !isProcessing && isSessionUnread(session.id, sessionView.sessionTime);
   const compactSessionAge = formatCompactAge(sessionView.sessionTime, currentTime);
   const [isMobileOptionsOpen, setIsMobileOptionsOpen] = useState(false);
@@ -203,6 +204,7 @@ function SidebarSessionItem({
           onKeyDown={isSelecting ? handleSelectionKeyDown : undefined}
           onContextMenu={treeRow || isSelecting ? undefined : (event) => {
             event.preventDefault();
+            haptic('medium');
             setMobileOptionsOpen(true);
           }}
         >
@@ -230,6 +232,14 @@ function SidebarSessionItem({
                     <Tooltip content={t('tooltips.processingSessionIndicator', 'Processing session')} position="top">
                       <span className="flex h-5 w-5 items-center justify-center rounded-md text-muted-foreground">
                         <Loader2 className="h-3 w-3 animate-spin" />
+                      </span>
+                    </Tooltip>
+                  </span>
+                ) : isFinished && treeRow ? (
+                  <span className="ml-auto flex-shrink-0">
+                    <Tooltip content={t('tooltips.finishedSessionIndicator', 'Finished, not yet viewed')} position="top">
+                      <span className="flex h-5 w-5 items-center justify-center rounded-md text-emerald-500">
+                        <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
                       </span>
                     </Tooltip>
                   </span>

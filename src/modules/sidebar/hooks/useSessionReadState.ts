@@ -1,8 +1,9 @@
-import { useCallback, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
 
 type ReadState = {
   baseline: number;
   viewed: Record<string, number>;
+  ran?: Record<string, number>;
 };
 
 const STORAGE_KEY = 'sessionReadState';
@@ -42,9 +43,8 @@ const toTime = (value: unknown): number => {
   return Number.isFinite(time) ? time : 0;
 };
 
-export const markSessionViewed = (sessionId: string) => {
-  const current = getSnapshot();
-  state = { ...current, viewed: { ...current.viewed, [sessionId]: Date.now() } };
+const commit = (next: ReadState) => {
+  state = next;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
@@ -52,6 +52,25 @@ export const markSessionViewed = (sessionId: string) => {
   }
   listeners.forEach((listener) => listener());
 };
+
+export const markSessionViewed = (sessionId: string) => {
+  const current = getSnapshot();
+  const ran = { ...current.ran };
+  delete ran[sessionId];
+  commit({ ...current, viewed: { ...current.viewed, [sessionId]: Date.now() }, ran });
+};
+
+export function useTrackSessionRuns(busySessionIds: ReadonlySet<string>) {
+  const previousRef = useRef<ReadonlySet<string>>(new Set());
+  useEffect(() => {
+    const touched = [...busySessionIds, ...previousRef.current];
+    previousRef.current = busySessionIds;
+    if (touched.length === 0) return;
+    const current = getSnapshot();
+    const now = Date.now();
+    commit({ ...current, ran: { ...current.ran, ...Object.fromEntries(touched.map((id) => [id, now])) } });
+  }, [busySessionIds]);
+}
 
 export function useSessionReadState() {
   const snapshot = useSyncExternalStore(subscribe, getSnapshot);
@@ -62,5 +81,6 @@ export function useSessionReadState() {
     },
     [snapshot],
   );
-  return { isUnread };
+  const hasUnseenRun = useCallback((sessionId: string) => Boolean(snapshot.ran?.[sessionId]), [snapshot]);
+  return { isUnread, hasUnseenRun };
 }

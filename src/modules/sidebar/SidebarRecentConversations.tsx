@@ -167,6 +167,11 @@ export default function SidebarRecentConversations({
 
   return (
     <div className="px-1 max-md:px-0" data-testid={isPinnedList ? 'pinned-conversations-list' : 'recent-conversations-list'}>
+      {isPinnedList && (
+        <div className="hidden px-5 pb-1 pt-3 text-[13px] font-medium text-muted-foreground max-md:block">
+          {t('pinned.title', 'Pinned sessions')}
+        </div>
+      )}
       {!isPinnedList && (
         <div className="flex items-center justify-between px-2 pb-1.5 pt-0.5 max-md:px-5 max-md:pb-1 max-md:pt-3">
           <span className="text-[11px] font-medium text-muted-foreground max-md:text-[13px]">
@@ -178,7 +183,12 @@ export default function SidebarRecentConversations({
         </div>
       )}
 
-      <div className="space-y-0.5 max-md:space-y-0 land:grid land:grid-cols-2">
+      <div className={cn(
+        'space-y-0.5 max-md:space-y-0 land:grid land:grid-cols-2',
+        isPinnedList
+          ? 'max-md:flex max-md:gap-2 max-md:overflow-x-auto max-md:px-3 max-md:py-1 max-md:[scrollbar-width:none]'
+          : 'max-md:flex max-md:flex-col max-md:gap-2 max-md:px-3 max-md:pt-1',
+      )}>
         {visibleConversations.map((conversation) => {
           const isSelected = String(selectedSession?.id ?? '') === conversation.sessionId;
           const age = formatCompactAge(conversation.lastActivity, currentTime);
@@ -187,6 +197,15 @@ export default function SidebarRecentConversations({
           const isUnread = !isSelected && !isProcessing && isSessionUnread(conversation.sessionId, conversation.lastActivity);
           const showAttentionIndicator =
             sessionActions.attentionSessionIds.has(conversation.sessionId) && !isSelected;
+          const statusChip = isProcessing
+            ? { label: t('recent.status.running'), className: 'text-emerald-600 dark:text-emerald-400', pulse: true }
+            : hasBackgroundWork
+              ? { label: t('recent.status.background'), className: 'text-purple-600 dark:text-purple-400', pulse: true }
+              : showAttentionIndicator
+                ? { label: t('recent.status.attention'), className: 'text-amber-500', pulse: false }
+                : isUnread
+                  ? { label: t('recent.status.unread'), className: 'text-[#d97757]', pulse: false }
+                  : null;
           // Resolved per row so a keystroke in one rename does not redraw the rest.
           const rename = sessionActions.activeRename;
           const sessionRename =
@@ -205,14 +224,14 @@ export default function SidebarRecentConversations({
           };
 
           return (
-            <div key={conversation.sessionId} className="group relative min-w-0">
+            <div key={conversation.sessionId} className={cn('group relative min-w-0', isPinnedList && 'max-md:w-[200px] max-md:flex-none')}>
               {/*
                 * Only the amber "needs attention" dot, and the spinner below. The
                 * Projects row also has a green dot for a session touched recently,
                 * which carries no information in a list ordered by recency.
                 */}
               {showAttentionIndicator && (
-                <div className="absolute left-0 top-1/2 -translate-x-1 -translate-y-1/2 transform">
+                <div className="absolute left-0 top-1/2 -translate-x-1 -translate-y-1/2 transform max-md:hidden">
                   <Tooltip
                     content={t('tooltips.attentionRequiredIndicator', { defaultValue: 'Session needs attention' })}
                     position="right"
@@ -239,10 +258,11 @@ export default function SidebarRecentConversations({
                 }}
                 data-testid="recent-conversation-row"
                 className={cn(
-                  'flex min-w-0 items-center gap-2 rounded-lg px-2 py-2 text-left transition-colors max-md:min-h-[72px] max-md:gap-3 max-md:rounded-none max-md:px-5',
+                  'flex min-w-0 items-center gap-2 rounded-lg px-2 py-2 text-left transition-colors max-md:rounded-[20px] max-md:bg-card max-md:px-4 max-md:active:bg-muted',
+                  isPinnedList ? 'max-md:min-h-[96px] max-md:py-3.5' : 'max-md:min-h-[88px] max-md:pb-3 max-md:pt-3.5',
                   pins ? 'pr-[4.5rem]' : 'pr-11',
                   isSelected
-                    ? 'bg-primary/10 text-foreground max-md:bg-foreground/[0.04]'
+                    ? 'bg-primary/10 text-foreground max-md:bg-muted'
                     : 'text-foreground hover:bg-accent/60',
                 )}
               >
@@ -253,13 +273,18 @@ export default function SidebarRecentConversations({
                   <LLMProviderLogo provider={conversation.provider} className="h-3.5 w-3.5" />
                 </span>
 
-                <span className="min-w-0 flex-1">
-                  <span className={cn('block truncate text-[13px] font-normal leading-4 max-md:text-base max-md:font-medium max-md:leading-5 max-md:tracking-tight', isUnread && 'font-semibold max-md:font-semibold')}>
+                <span className="min-w-0 flex-1 max-md:flex max-md:h-full max-md:flex-col max-md:justify-between max-md:gap-2.5">
+                  <span className={cn(
+                    'block truncate text-[13px] font-normal leading-4 max-md:line-clamp-2 max-md:whitespace-normal max-md:font-medium max-md:tracking-tight',
+                    isPinnedList ? 'max-md:text-[15px] max-md:leading-5' : 'max-md:text-base max-md:leading-[22px]',
+                    isUnread && 'font-semibold max-md:font-semibold',
+                  )}>
                     {conversation.sessionTitle}
                   </span>
-                  <span className="mt-0.5 flex min-w-0 items-center gap-1.5 text-[10px] leading-3 text-muted-foreground max-md:mt-1 max-md:text-sm max-md:leading-5">
-                    {(isProcessing || isUnread) && <span className={cn('h-2 w-2 flex-shrink-0 rounded-full bg-[#d97757]', isProcessing && 'hidden animate-pulse max-md:block')} />}
-                    <span className="truncate">{conversation.projectDisplayName}</span>
+                  <span className="mt-0.5 flex min-w-0 items-center gap-1.5 text-[10px] leading-3 text-muted-foreground max-md:mt-0 max-md:text-sm max-md:leading-5">
+                    {isUnread && <span className={cn('h-2 w-2 flex-shrink-0 rounded-full bg-[#d97757]', !isPinnedList && 'max-md:hidden')} />}
+                    {!isPinnedList && <LLMProviderLogo provider={conversation.provider} className="hidden h-4 w-4 flex-shrink-0 max-md:block" />}
+                    <span className="truncate max-md:flex-1">{conversation.projectDisplayName}</span>
                     {isProcessing ? (
                       <span className="contents max-md:hidden">
                         <span className="flex-shrink-0 text-muted-foreground/40">·</span>
@@ -271,22 +296,28 @@ export default function SidebarRecentConversations({
                       // No spinner: nothing is responding. The purple of the
                       // workflow and agent cards says what is still running.
                       <>
-                        <span className="flex-shrink-0 text-muted-foreground/40">·</span>
+                        <span className="flex-shrink-0 text-muted-foreground/40 max-md:hidden">·</span>
                         <Tooltip content={t('tooltips.backgroundWorkIndicator', 'Background work running')} position="top">
                           <span
                             role="status"
                             aria-label={t('tooltips.backgroundWorkIndicator', 'Background work running')}
-                            className="h-2 w-2 flex-shrink-0 animate-pulse rounded-full bg-purple-500 dark:bg-purple-400"
+                            className="h-2 w-2 flex-shrink-0 animate-pulse rounded-full bg-purple-500 dark:bg-purple-400 max-md:hidden"
                           />
                         </Tooltip>
                       </>
                     ) : age && (
                       <>
-                        <span className="flex-shrink-0 text-muted-foreground/40">·</span>
+                        <span className="flex-shrink-0 text-muted-foreground/40 max-md:hidden">·</span>
                         <time className="flex-shrink-0 tabular-nums" dateTime={conversation.lastActivity ?? undefined}>
                           {age}
                         </time>
                       </>
+                    )}
+                    {!isPinnedList && statusChip && (
+                      <span className={cn('hidden h-[26px] flex-shrink-0 items-center gap-1.5 rounded-full bg-muted px-2.5 text-[13px] font-medium max-md:inline-flex', statusChip.className)}>
+                        <span className={cn('h-2 w-2 rounded-full bg-current', statusChip.pulse && 'animate-pulse')} />
+                        {statusChip.label}
+                      </span>
                     )}
                   </span>
                 </span>

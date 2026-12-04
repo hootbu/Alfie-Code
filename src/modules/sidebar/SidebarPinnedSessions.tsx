@@ -12,7 +12,7 @@ export default function SidebarPinnedSessions(props: Pick<ComponentProps<typeof 
   const pins = useSessionPins();
   if (!pins || (!pins.hasError && (!showSessions || pins.sessions.length === 0))) return null;
   return (
-    <div className="mx-1 mb-2 border-b border-border/60 pb-2" data-testid="pinned-sessions-section">
+    <div className="mx-1 mb-2 border-b border-border/60 pb-2 max-md:mx-0 max-md:mb-0 max-md:border-0 max-md:pb-0" data-testid="pinned-sessions-section">
       {pins.hasError && (
         <div role="alert" className="px-2 py-2 text-xs text-muted-foreground">
           <p>{props.t('pinned.error', 'Could not load or save session pins. Please try again.')}</p>

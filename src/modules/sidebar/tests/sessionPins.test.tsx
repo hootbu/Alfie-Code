@@ -57,7 +57,7 @@ const listProps: SidebarProjectListProps = {
   onToggleSessionSelected: noop, onCancelSessionSelection: noop, onDeleteSelectedSessions: noop, t,
 };
 const contentProps = (mode: 'projects' | 'conversations'): ComponentProps<typeof SidebarContent> => ({
-  isPWA: false, isMobile: false, isLoading: false, projects: PROJECTS, runningSessionsCount: 0,
+  isPWA: false, isMobile: false, isLoading: false, projects: PROJECTS, runningSessionsCount: 0, finishedSessionsCount: 0,
   archivedProjects: [], archivedSessions: [], archivedSessionsCount: 0, isArchivedSessionsLoading: false,
   recentConversations: [A, B], recentConversationsTotal: 2, recentConversationsHasMore: false,
   isRecentConversationsLoading: false, isLoadingMoreRecentConversations: false, recentConversationsError: false,
@@ -404,7 +404,7 @@ test('standalone recent rows retain their existing controls without a pin provid
 });
 
 
-test('Running does not reinsert ended off-page pins or include them in bulk selection', async () => {
+test('Running keeps off-page pins on top and includes them in bulk selection', async () => {
   mocks.load.mockResolvedValue(response([B]));
   const runningProjects: Project[] = [{ ...PROJECTS[0], sessions: [PROJECTS[0].sessions![0]],
     sessionMeta: { total: 1, hasMore: false } }];
@@ -419,11 +419,11 @@ test('Running does not reinsert ended off-page pins or include them in bulk sele
   }
   render(<SessionPinsProvider projects={PROJECTS}><PinReadiness /><SidebarContent {...props} /></SessionPinsProvider>);
   await screen.findByText('pins ready');
-  assert.equal(Boolean(screen.queryByText('Title b')), false);
+  await screen.findByText('Title b');
   assert.deepEqual([...screen.getByTestId('project-session-tree').querySelectorAll('[data-session-id]')]
-    .map((row) => row.getAttribute('data-session-id')), ['a']);
+    .map((row) => row.getAttribute('data-session-id')), ['b', 'a']);
   fireEvent.click(screen.getByRole('button', { name: 'sessions.selectAll' }));
-  assert.deepEqual([...select.mock.calls[0][0].sessionIds], ['a']);
+  assert.deepEqual([...select.mock.calls[0][0].sessionIds], ['b', 'a']);
 });
 
 test('an off-page pinned child supplies ancestry without a loaded descendant and keeps loaded metadata authoritative', async () => {
