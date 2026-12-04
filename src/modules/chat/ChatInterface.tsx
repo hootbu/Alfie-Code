@@ -9,6 +9,7 @@ import PermissionContext from '@/modules/chat/context/PermissionContext';
 import { MarkdownWorkspaceContext } from '@/modules/chat/context/MarkdownWorkspaceContext';
 import { TranscriptSessionContext } from '@/modules/chat/context/TranscriptSessionContext';
 import { api } from '@/shared/api';
+import { subscribePendingShare, takePendingShare } from '@/shared/pendingShare';
 import type {
   ChatMessage,
   LLMProvider,
@@ -266,6 +267,7 @@ function ChatInterface({
     selectFile,
     attachedFiles,
     setAttachedFiles,
+    handleAttachmentFiles,
     attachmentRejections,
     dismissAttachmentRejections,
     getRootProps,
@@ -391,6 +393,18 @@ function ChatInterface({
   }, [setInput, textareaRef]);
 
   usePaletteOpsRegister({ insertComposerText });
+
+  useEffect(() => {
+    const applyPendingShare = () => {
+      if (selectedSession || !selectedProject) return;
+      const share = takePendingShare();
+      if (!share) return;
+      if (share.text) insertComposerText(share.text);
+      if (share.files.length > 0) handleAttachmentFiles(share.files);
+    };
+    applyPendingShare();
+    return subscribePendingShare(applyPendingShare);
+  }, [handleAttachmentFiles, insertComposerText, selectedProject, selectedSession]);
 
   useEscapeToAbortSession({
     canAbortSession,

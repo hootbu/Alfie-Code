@@ -32,7 +32,15 @@ export function useExternalLinks() {
       void browser.open({ url: url.toString() });
     };
 
+    const handleDragStart = (event: DragEvent) => {
+      if ((event.target as Element | null)?.closest?.('a[href]')) event.preventDefault();
+    };
+
     document.addEventListener('click', handleClick, true);
-    return () => document.removeEventListener('click', handleClick, true);
+    document.addEventListener('dragstart', handleDragStart, true);
+    return () => {
+      document.removeEventListener('click', handleClick, true);
+      document.removeEventListener('dragstart', handleDragStart, true);
+    };
   }, []);
 }

@@ -280,6 +280,7 @@ export default function ChatComposer({
     onVoiceTranscript ?? noopTranscript,
     handleVoiceError,
   );
+  const showMobileVoice = Boolean(onVoiceTranscript && voiceAvailable && isMobile);
   const isRecording = voiceState === 'recording';
   const isTranscribing = voiceState === 'transcribing';
 
@@ -568,7 +569,7 @@ export default function ChatComposer({
 
           <PromptInputBody>
             <div ref={inputHighlightRef} aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
-              <div className="chat-input-placeholder block w-full whitespace-pre-wrap break-words px-4 py-2 text-sm leading-6 text-transparent max-md:py-4 max-md:pl-14 max-md:pr-[6.25rem] max-md:text-base">
+              <div className={`chat-input-placeholder block w-full whitespace-pre-wrap break-words px-4 py-2 text-sm leading-6 text-transparent max-md:py-4 max-md:pl-14 max-md:text-base ${showMobileVoice ? 'max-md:pr-[9rem]' : 'max-md:pr-[6.25rem]'}`}>
                 {renderInputWithMentions(input)}
               </div>
             </div>
@@ -587,7 +588,7 @@ export default function ChatComposer({
               onInput={onTextareaInput}
               placeholder={isMobile ? t('input.placeholderShort', { defaultValue: 'Write a message' }) : placeholder}
               rows={isMobile ? 1 : undefined}
-              className="max-md:py-4 max-md:pl-14 max-md:pr-[6.25rem] max-md:text-base"
+              className={`max-md:py-4 max-md:pl-14 max-md:text-base ${showMobileVoice ? 'max-md:pr-[9rem]' : 'max-md:pr-[6.25rem]'}`}
             />
         </PromptInputBody>
 
@@ -670,6 +671,10 @@ export default function ChatComposer({
               providerLabel={providerLabel}
             />
             </div>
+
+            {showMobileVoice && (
+              <VoiceInputButton state={voiceState} onToggle={voiceToggle} errorMsg={voiceError} />
+            )}
 
             <ContextUsageRing usage={tokenBudget} onClick={onShowTokenUsage} />
 

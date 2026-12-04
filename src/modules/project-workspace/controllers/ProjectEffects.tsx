@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { usePaletteOpsRegister } from '@/modules/command-palette';
 import { writeSelectedProvider } from '@/shared/selectedProvider';
 import { useProjectEffectsState } from '@/modules/project-workspace/context/ProjectsStateContext';
+import { useShareTarget } from '@/modules/project-workspace/hooks/useShareTarget';
 import type { LLMProvider, ProjectWorkspaceShellProps } from '@/shared/types';
 
 /** Headless controller rendered by ProjectWorkspaceShell to register palette operations and handle service-worker navigation messages. */
@@ -20,6 +21,8 @@ export default function ProjectEffects({
     openSettings,
     refreshProjects: refreshProjectsSilently,
   });
+
+  useShareTarget(navigate);
 
   useEffect(() => {
     if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) {
