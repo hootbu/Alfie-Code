@@ -137,7 +137,7 @@
     "commitFiles_one": "{{count}} dosyayı kaydet",
     "commitFiles_other": "{{count}} dosyayı kaydet",
     "title": "Değişiklikleri Kaydet",
-    "placeholder": "Mesaj (kaydetmek için Ctrl+Enter)",
+    "placeholder": "Commit mesajı",
     "filesSelected_one": "{{count}} dosya seçildi",
     "filesSelected_other": "{{count}} dosya seçildi",
     "committing": "Kaydediliyor...",

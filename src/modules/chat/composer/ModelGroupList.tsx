@@ -27,6 +27,7 @@ type ModelGroupListProps = {
   searching: boolean;
   onSelect: (provider: LLMProvider, model: string) => void;
   loadingLabel: string;
+  flat?: boolean;
 };
 
 const STORAGE_KEY = "model-groups-collapsed";
@@ -49,6 +50,7 @@ export default function ModelGroupList({
   searching,
   onSelect,
   loadingLabel,
+  flat = false,
 }: ModelGroupListProps) {
   const { t } = useTranslation("chat");
   const [collapsedKeys, setCollapsedKeys] = useState<string[]>(readCollapsed);
@@ -74,7 +76,8 @@ export default function ModelGroupList({
   return (
     <>
       {groups.map((group, index) => {
-        const isCollapsed = collapsed.has(group.key) && !searching;
+        const isCollapsed = !flat && collapsed.has(group.key) && !searching;
+        const itemClassName = flat ? "min-h-[60px] px-4" : "ml-4 border-l border-border/40 pl-4";
 
         return (
           <CommandGroup
@@ -84,7 +87,7 @@ export default function ModelGroupList({
                 ? "border-t border-border/40 [&_[cmdk-group-heading]]:mt-1 [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider"
                 : "[&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider"
             }
-            heading={
+            heading={flat ? (searching ? group.name : undefined) : (
               <button
                 type="button"
                 onClick={() => toggle(group.key)}
@@ -102,10 +105,10 @@ export default function ModelGroupList({
                   {group.models.length}
                 </span>
               </button>
-            }
+            )}
           >
             {group.models.length === 0 && loading ? (
-              <CommandItem disabled className="ml-4 border-l border-border/40 pl-4 text-muted-foreground">
+              <CommandItem disabled className={`${itemClassName} text-muted-foreground`}>
                 {loadingLabel}
               </CommandItem>
             ) : null}
@@ -133,22 +136,22 @@ export default function ModelGroupList({
                   key={`${group.key}-${model.value}`}
                   value={`${group.name} ${model.label} ${model.description || ""}`}
                   onSelect={() => onSelect(group.provider, model.value)}
-                  className="ml-4 border-l border-border/40 pl-4"
+                  className={itemClassName}
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex min-w-0 items-center gap-2">
-                      <span className="truncate">{model.label}</span>
+                      <span className={flat ? "truncate text-base" : "truncate"}>{model.label}</span>
                       {model.isCustom && (
                         <Badge className="h-4 shrink-0 rounded-full px-1.5 text-[8px]">{t("modelLibrary.customBadge")}</Badge>
                       )}
                     </div>
                     {model.label !== model.value && (
-                      <div className="truncate font-mono text-[10px] text-muted-foreground">
+                      <div className={flat ? "truncate font-mono text-xs text-muted-foreground" : "truncate font-mono text-[10px] text-muted-foreground"}>
                         {model.value}
                       </div>
                     )}
                   </div>
-                  {isSelected && <Check className="ml-auto h-4 w-4 shrink-0 text-primary" />}
+                  {isSelected && <Check className={flat ? "ml-auto h-5 w-5 shrink-0 text-primary" : "ml-auto h-4 w-4 shrink-0 text-primary"} />}
                 </CommandItem>
               );
             })}

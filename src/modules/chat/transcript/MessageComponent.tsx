@@ -1,6 +1,6 @@
-import { memo, useCallback, useMemo, useRef } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Bot, GitBranchIcon, PencilIcon, XIcon } from 'lucide-react';
+import { Bot, Check, Copy, GitBranchIcon, PencilIcon, XIcon } from 'lucide-react';
 
 import type { ChatMessage, ClaudePermissionSuggestion, PermissionGrantResult, LLMProvider,DiffLine,Project } from '@/shared/types';
 import { formatUsageLimitText, stripProposedPlanEnvelope } from '@/modules/chat/utils/chatFormatting';
@@ -12,11 +12,14 @@ import ChatMessageFiles from '@/modules/chat/transcript/ChatMessageFiles';
 import { Markdown } from '@/modules/chat/transcript/Markdown';
 import StreamingMarkdown from '@/modules/chat/transcript/StreamingMarkdown';
 import MessageCopyControl from '@/modules/chat/transcript/MessageCopyControl';
+import UserMessageActionsSheet from '@/modules/chat/transcript/UserMessageActionsSheet';
 import MessageModelLabel from '@/modules/chat/transcript/MessageModelLabel';
 import MessageSpeakControl from '@/modules/chat/transcript/MessageSpeakControl';
 import { useIsExportingTranscript } from '@/modules/chat/context/TranscriptRenderContext';
 import { MemoryCitations } from '@/modules/chat/transcript/MemoryCitations';
 import { useDismissSideQuestion } from '@/modules/chat/hooks/useSideQuestions';
+import { useMessageSwipe } from '@/modules/chat/hooks/useMessageSwipe';
+import { copyTextToClipboard, haptic } from '@/shared/utils';
 
 type MessageComponentProps = {
   message: ChatMessage;
@@ -73,6 +76,7 @@ const MessageComponent = memo(({ message, prevMessage, createDiff, onFileOpen, s
       (prevMessage?.type === 'tool') ||
       (prevMessage?.type === 'error'));
   const messageRef = useRef<HTMLDivElement | null>(null);
+  const [isUserActionsOpen, setIsUserActionsOpen] = useState(false);
   const dismissSideQuestion = useDismissSideQuestion();
   const handleDismissSideQuestion = useCallback(() => {
     if (!message.sideQuestion) {
@@ -109,7 +113,17 @@ const MessageComponent = memo(({ message, prevMessage, createDiff, onFileOpen, s
     assistantCopyContent.trim().length > 0 &&
     !isCommandOrFileEditToolResponse &&
     !message.isThinking;
-
+  const canEditMessage = Boolean(onEditMessage && message.transcriptAnchorId);
+  const [isSwipeCopied, setIsSwipeCopied] = useState(false);
+  const userSwipe = useMessageSwipe(!isExporting && message.type === 'user' && canEditMessage, () => onEditMessage?.(message));
+  const assistantSwipe = useMessageSwipe(shouldShowAssistantCopyControl && !message.isToolUse, () => {
+    void copyTextToClipboard(assistantCopyContent).then((copied) => setIsSwipeCopied(copied));
+  });
+  useEffect(() => {
+    if (!isSwipeCopied) return;
+    const timer = window.setTimeout(() => setIsSwipeCopied(false), 1200);
+    return () => window.clearTimeout(timer);
+  }, [isSwipeCopied]);
 
   const formattedTime = useMemo(() => new Date(message.timestamp).toLocaleTimeString(), [message.timestamp]);
   const shouldHideThinkingMessage = Boolean(message.isThinking && !showThinking);
@@ -192,42 +206,66 @@ const MessageComponent = memo(({ message, prevMessage, createDiff, onFileOpen, s
               <ChatMessageFiles files={message.files} />
             )}
             {userCopyContent.trim().length > 0 || (!message.images?.length && !message.files?.length) ? (
-              <div className="group max-w-full rounded-2xl rounded-br-md border border-border/60 bg-muted/60 px-3 py-2 text-foreground shadow-sm dark:bg-gray-800/60 sm:px-4 max-md:max-w-[80%] max-md:rounded-[22px] max-md:rounded-br-md max-md:border-0 max-md:!bg-muted max-md:px-4 max-md:py-2.5 max-md:shadow-none">
-                <div dir="auto" className="break-words font-serif text-sm max-md:!font-sans max-md:!text-base">
-                  <Markdown
-                    breaks
-                    className="prose prose-sm max-w-none font-serif dark:prose-invert max-md:!font-sans max-md:!text-base max-md:!leading-snug"
-                  >
-                    {message.content}
-                  </Markdown>
-                </div>
-                <div className="mt-1 flex items-center justify-end gap-1 text-xs text-muted-foreground max-md:hidden">
-                  {onEditMessage && message.transcriptAnchorId && (
-                    <button
-                      type="button"
-                      onClick={() => onEditMessage(message)}
-                      title={t('message.editAndResend')}
-                      aria-label={t('message.editAndResend')}
-                      className="rounded p-1 opacity-0 transition-opacity hover:bg-muted focus-visible:opacity-100 group-hover:opacity-100"
+              <div className="relative flex w-full justify-end">
+                {canEditMessage && (
+                  <div ref={userSwipe.iconRef} className="pointer-events-none absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-muted text-muted-foreground opacity-0">
+                    <PencilIcon className="h-4 w-4" />
+                  </div>
+                )}
+                <div
+                  ref={userSwipe.targetRef}
+                  onContextMenu={isExporting ? undefined : (event) => {
+                    if (!window.matchMedia?.('(max-width: 767px)').matches) return;
+                    event.preventDefault();
+                    haptic('medium');
+                    setIsUserActionsOpen(true);
+                  }}
+                  className="group max-w-full rounded-2xl rounded-br-md border border-border/60 bg-muted/60 px-3 py-2 text-foreground shadow-sm dark:bg-gray-800/60 sm:px-4 max-md:max-w-[80%] max-md:rounded-[22px] max-md:rounded-br-md max-md:border-0 max-md:!bg-muted max-md:px-4 max-md:py-2.5 max-md:shadow-none max-md:active:opacity-80">
+                  <div dir="auto" className="break-words font-serif text-sm max-md:!font-sans max-md:!text-base">
+                    <Markdown
+                      breaks
+                      className="prose prose-sm max-w-none font-serif dark:prose-invert max-md:!font-sans max-md:!text-base max-md:!leading-snug"
                     >
-                      <PencilIcon className="h-3.5 w-3.5" />
-                    </button>
+                      {message.content}
+                    </Markdown>
+                  </div>
+                  <div className="mt-1 flex items-center justify-end gap-1 text-xs text-muted-foreground max-md:hidden">
+                    {onEditMessage && message.transcriptAnchorId && (
+                      <button
+                        type="button"
+                        onClick={() => onEditMessage(message)}
+                        title={t('message.editAndResend')}
+                        aria-label={t('message.editAndResend')}
+                        className="rounded p-1 opacity-0 transition-opacity hover:bg-muted focus-visible:opacity-100 group-hover:opacity-100"
+                      >
+                        <PencilIcon className="h-3.5 w-3.5" />
+                      </button>
+                    )}
+                    {onForkFromMessage && message.transcriptAnchorId && (
+                      <button
+                        type="button"
+                        onClick={() => onForkFromMessage(message)}
+                        title={t('message.forkFromHere')}
+                        aria-label={t('message.forkFromHere')}
+                        className="rounded p-1 opacity-0 transition-opacity hover:bg-muted focus-visible:opacity-100 group-hover:opacity-100"
+                      >
+                        <GitBranchIcon className="h-3.5 w-3.5" />
+                      </button>
+                    )}
+                    {shouldShowUserCopyControl && (
+                      <MessageCopyControl content={userCopyContent} messageType="user" />
+                    )}
+                    <span>{formattedTime}</span>
+                  </div>
+                  {isUserActionsOpen && (
+                    <UserMessageActionsSheet
+                      open={isUserActionsOpen}
+                      onOpenChange={setIsUserActionsOpen}
+                      content={userCopyContent}
+                      onEdit={onEditMessage && message.transcriptAnchorId ? () => onEditMessage(message) : undefined}
+                      onFork={onForkFromMessage && message.transcriptAnchorId ? () => onForkFromMessage(message) : undefined}
+                    />
                   )}
-                  {onForkFromMessage && message.transcriptAnchorId && (
-                    <button
-                      type="button"
-                      onClick={() => onForkFromMessage(message)}
-                      title={t('message.forkFromHere')}
-                      aria-label={t('message.forkFromHere')}
-                      className="rounded p-1 opacity-0 transition-opacity hover:bg-muted focus-visible:opacity-100 group-hover:opacity-100"
-                    >
-                      <GitBranchIcon className="h-3.5 w-3.5" />
-                    </button>
-                  )}
-                  {shouldShowUserCopyControl && (
-                    <MessageCopyControl content={userCopyContent} messageType="user" />
-                  )}
-                  <span>{formattedTime}</span>
                 </div>
               </div>
             ) : (
@@ -429,67 +467,80 @@ const MessageComponent = memo(({ message, prevMessage, createDiff, onFileOpen, s
                 </ReasoningContent>
               </Reasoning>
             ) : (
-              <div dir="auto" className="text-sm text-gray-700 dark:text-gray-300">
-                {/* Reasoning accordion */}
-                {showThinking && message.reasoning && (
-                  <Reasoning className="mb-3" defaultOpen={false}>
-                    <ReasoningTrigger />
-                    <ReasoningContent>
-                      <div className="whitespace-pre-wrap">
-                        {message.reasoning}
-                      </div>
-                    </ReasoningContent>
-                  </Reasoning>
+              <div className="relative">
+                {shouldShowAssistantCopyControl && (
+                  <div ref={assistantSwipe.iconRef} className="pointer-events-none absolute right-0 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-muted text-muted-foreground opacity-0">
+                    <Copy className="h-4 w-4" />
+                  </div>
                 )}
-
-                {(() => {
-                  const content = formattedMessageContent;
-
-                  // Detect if content is pure JSON (starts with { or [)
-                  const trimmedContent = content.trim();
-                  if ((trimmedContent.startsWith('{') || trimmedContent.startsWith('[')) &&
-                    (trimmedContent.endsWith('}') || trimmedContent.endsWith(']'))) {
-                    try {
-                      const parsed = JSON.parse(trimmedContent);
-                      const formatted = JSON.stringify(parsed, null, 2);
-
-                      return (
-                        <div className="my-2">
-                          <div className="mb-2 flex items-center gap-2 text-sm text-muted-foreground">
-                            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                            </svg>
-                            <span className="font-medium">{t('json.response')}</span>
-                          </div>
-                          <div className="overflow-hidden rounded-lg border border-border bg-muted">
-                            <pre className="overflow-x-auto p-4">
-                              <code className="block whitespace-pre font-mono text-sm text-foreground">
-                                {formatted}
-                              </code>
-                            </pre>
-                          </div>
+                {isSwipeCopied && (
+                  <div className="pointer-events-none absolute -bottom-1 right-0 z-10 flex items-center gap-1 rounded-full bg-foreground px-2.5 py-1 text-xs text-background">
+                    <Check className="h-3 w-3" />
+                    {t('copyMessage.copied')}
+                  </div>
+                )}
+                <div ref={assistantSwipe.targetRef} dir="auto" className="text-sm text-gray-700 dark:text-gray-300">
+                  {/* Reasoning accordion */}
+                  {showThinking && message.reasoning && (
+                    <Reasoning className="mb-3" defaultOpen={false}>
+                      <ReasoningTrigger />
+                      <ReasoningContent>
+                        <div className="whitespace-pre-wrap">
+                          {message.reasoning}
                         </div>
-                      );
-                    } catch {
-                      // Not valid JSON, fall through to normal rendering
-                    }
-                  }
+                      </ReasoningContent>
+                    </Reasoning>
+                  )}
 
-                  // Normal rendering for non-JSON content
-                  // One component for both states on purpose: swapping element
-                  // types here remounted the whole reply the instant it finished.
-                  return message.type === 'assistant' ? (
-                    <StreamingMarkdown
-                      content={content}
-                      isStreaming={Boolean(message.isStreaming)}
-                      className="prose prose-sm prose-gray max-w-none font-serif dark:prose-invert"
-                    />
-                  ) : (
-                    <div className="whitespace-pre-wrap">
-                      {content}
-                    </div>
-                  );
-                })()}
+                  {(() => {
+                    const content = formattedMessageContent;
+
+                    // Detect if content is pure JSON (starts with { or [)
+                    const trimmedContent = content.trim();
+                    if ((trimmedContent.startsWith('{') || trimmedContent.startsWith('[')) &&
+                      (trimmedContent.endsWith('}') || trimmedContent.endsWith(']'))) {
+                      try {
+                        const parsed = JSON.parse(trimmedContent);
+                        const formatted = JSON.stringify(parsed, null, 2);
+
+                        return (
+                          <div className="my-2">
+                            <div className="mb-2 flex items-center gap-2 text-sm text-muted-foreground">
+                              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                              </svg>
+                              <span className="font-medium">{t('json.response')}</span>
+                            </div>
+                            <div className="overflow-hidden rounded-lg border border-border bg-muted">
+                              <pre className="overflow-x-auto p-4">
+                                <code className="block whitespace-pre font-mono text-sm text-foreground">
+                                  {formatted}
+                                </code>
+                              </pre>
+                            </div>
+                          </div>
+                        );
+                      } catch {
+                        // Not valid JSON, fall through to normal rendering
+                      }
+                    }
+
+                    // Normal rendering for non-JSON content
+                    // One component for both states on purpose: swapping element
+                    // types here remounted the whole reply the instant it finished.
+                    return message.type === 'assistant' ? (
+                      <StreamingMarkdown
+                        content={content}
+                        isStreaming={Boolean(message.isStreaming)}
+                        className="prose prose-sm prose-gray max-w-none font-serif dark:prose-invert"
+                      />
+                    ) : (
+                      <div className="whitespace-pre-wrap">
+                        {content}
+                      </div>
+                    );
+                  })()}
+                </div>
               </div>
             )}
 

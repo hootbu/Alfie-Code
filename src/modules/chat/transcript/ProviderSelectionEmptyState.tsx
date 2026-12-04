@@ -25,6 +25,8 @@ import {
 import ModelGroupList, { type ModelGroup } from "@/modules/chat/composer/ModelGroupList";
 import ModelLibraryPanel from "@/modules/chat/modals/ModelLibraryPanel";
 import { writeSelectedProvider } from '@/shared/selectedProvider';
+import { useDeviceSettings } from '@/shared/hooks/useDeviceSettings';
+import { cn } from '@/shared/utils';
 
 const PROVIDER_META: { id: LLMProvider; name: string }[] = [
   { id: "claude", name: "Anthropic" },
@@ -106,6 +108,9 @@ export default function ProviderSelectionEmptyState({
   const [modelLibraryOpen, setModelLibraryOpen] = useState(false);
 
   const [modelSearch, setModelSearch] = useState("");
+  const [mobileProviderTab, setMobileProviderTab] = useState<LLMProvider>(provider);
+  const { isMobile } = useDeviceSettings({ trackPWA: false });
+  const isSearching = modelSearch.trim().length > 0;
 
   /**
    * Opens and closes the picker, clearing the search on the way out.
@@ -116,10 +121,12 @@ export default function ProviderSelectionEmptyState({
    */
   const setPickerOpen = useCallback((open: boolean) => {
     setDialogOpen(open);
-    if (!open) {
+    if (open) {
+      setMobileProviderTab(provider);
+    } else {
       setModelSearch("");
     }
-  }, []);
+  }, [provider]);
 
   /** One collapsible branch per provider, in the order the picker lists them. */
   const visibleProviderGroups = useMemo<ModelGroup[]>(
@@ -131,6 +138,10 @@ export default function ProviderSelectionEmptyState({
     })),
     [providerModelCatalog],
   );
+
+  const listedProviderGroups = isMobile && !isSearching
+    ? visibleProviderGroups.filter((group) => group.provider === mobileProviderTab)
+    : visibleProviderGroups;
 
   /**
    * Names of the branches whose built-in models are hidden ("Use only my
@@ -184,9 +195,9 @@ export default function ProviderSelectionEmptyState({
 
   if (!selectedSession && !currentSessionId) {
     return (
-      <div className="flex h-full items-center justify-center px-4 max-md:px-5">
-        <div className="w-full max-w-[34.25rem]">
-          <div className="mb-8 text-center max-md:mb-6">
+      <div className="flex h-full items-center justify-center px-4 max-md:items-end max-md:px-3 max-md:pb-2">
+        <div className="w-full max-w-[34.25rem] max-md:flex max-md:flex-col">
+          <div className="mb-8 text-center max-md:hidden">
             <h2 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl max-md:text-2xl">
               {t("providerSelection.title")}
             </h2>
@@ -198,46 +209,46 @@ export default function ProviderSelectionEmptyState({
           <Dialog open={dialogOpen} onOpenChange={setPickerOpen}>
             <DialogTrigger asChild>
               <Card
-                className="group mx-auto max-w-xs cursor-pointer border-border/60 transition-all duration-150 hover:border-border hover:shadow-md active:scale-[0.99] max-md:max-w-none max-md:rounded-[20px] max-md:border-0 max-md:bg-card max-md:shadow-none"
+                className="group mx-auto max-w-xs cursor-pointer border-border/60 transition-all duration-150 hover:border-border hover:shadow-md active:scale-[0.99] max-md:order-last max-md:mx-0 max-md:w-fit max-md:rounded-full max-md:border-0 max-md:bg-transparent max-md:shadow-none max-md:active:bg-muted"
                 role="button"
                 tabIndex={0}
               >
-                <div className="flex items-center gap-2 p-3 max-md:min-h-[64px] max-md:gap-3 max-md:px-4">
+                <div className="flex items-center gap-2 p-3 max-md:min-h-[44px] max-md:px-2.5 max-md:py-0">
                   <LLMProviderLogo
                     provider={provider}
                     className="h-5 w-5 shrink-0"
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1">
-                      <span className="text-xs font-semibold text-foreground max-md:text-[15px]">
+                      <span className="text-xs font-semibold text-foreground max-md:hidden">
                         {getProviderDisplayName(provider)}
                       </span>
-                      <span className="text-xs text-muted-foreground">·</span>
-                      <span className="truncate text-xs text-foreground max-md:text-[15px]">
+                      <span className="text-xs text-muted-foreground max-md:hidden">·</span>
+                      <span className="truncate text-xs text-foreground max-md:text-[15px] max-md:font-medium">
                         {currentModelLabel}
                       </span>
                     </div>
-                    <p className="mt-0.5 text-[11px] text-muted-foreground max-md:text-[13px]">
+                    <p className="mt-0.5 text-[11px] text-muted-foreground max-md:hidden">
                       {t("providerSelection.clickToChange", {
                         defaultValue: "Click to change model",
                       })}
                     </p>
                   </div>
-                  <ChevronDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform group-hover:translate-y-0.5" />
+                  <ChevronDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform group-hover:translate-y-0.5 max-md:h-4 max-md:w-4" />
                 </div>
               </Card>
             </DialogTrigger>
 
             <DialogContent className="max-w-md overflow-hidden p-0">
               <DialogTitle>{t("providerSelection.modelSelector", { defaultValue: "Model Selector" })}</DialogTitle>
-              <div className="flex items-center justify-between gap-3 border-b border-border/60 bg-muted/20 px-4 py-3">
+              <div className="flex items-center justify-between gap-3 border-b border-border/60 bg-muted/20 px-4 py-3 max-md:border-0 max-md:bg-transparent max-md:pb-2 max-md:pl-5 max-md:pr-3 max-md:pt-1">
                 <div>
-                  <p className="text-sm font-semibold text-foreground">
+                  <p className="text-sm font-semibold text-foreground max-md:text-xl">
                     {t("providerSelection.chooseModel", {
                       defaultValue: "Choose a model",
                     })}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-muted-foreground">
+                  <p className="mt-0.5 text-[11px] text-muted-foreground max-md:hidden">
                     {customOnlyGroupNames.length > 0
                       ? t("providerSelection.chooseModelDescriptionCustomOnly", {
                         providers: customOnlyGroupNames,
@@ -252,32 +263,56 @@ export default function ProviderSelectionEmptyState({
                   variant="ghost"
                   size="sm"
                   onClick={openModelLibrary}
-                  className="h-8 shrink-0 rounded-lg px-2.5 text-xs"
+                  className="h-8 shrink-0 rounded-lg px-2.5 text-xs max-md:h-11 max-md:px-3 max-md:text-[15px]"
                 >
-                  <Plus className="h-3.5 w-3.5" />
+                  <Plus className="h-3.5 w-3.5 max-md:h-[18px] max-md:w-[18px]" />
                   {t("providerSelection.addModel", { defaultValue: "Add model" })}
                 </Button>
               </div>
-              <Command filter={modelSearchFilter}>
-                <CommandInput
-                  value={modelSearch}
-                  onValueChange={setModelSearch}
-                  placeholder={t("providerSelection.searchModels", {
-                    defaultValue: "Search models...",
-                  })}
-                />
-                <CommandList className="max-h-[350px]">
+              {isMobile && !isSearching && (
+                <div className="flex shrink-0 gap-2 overflow-x-auto px-5 pb-3 [scrollbar-width:none]">
+                  {visibleProviderGroups.map((group) => (
+                    <button
+                      key={group.key}
+                      type="button"
+                      onClick={() => setMobileProviderTab(group.provider)}
+                      aria-pressed={mobileProviderTab === group.provider}
+                      className={cn(
+                        "flex h-10 shrink-0 items-center gap-2 rounded-full border border-border pl-2.5 pr-3.5 text-sm font-medium",
+                        mobileProviderTab === group.provider && "border-transparent bg-primary text-primary-foreground",
+                      )}
+                    >
+                      <LLMProviderLogo provider={group.provider} className="h-[18px] w-[18px] shrink-0" />
+                      {group.name}
+                      <span className="text-xs opacity-60">{group.models.length}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+              <Command filter={modelSearchFilter} className="max-md:min-h-0 max-md:flex-1">
+                <div className="max-md:mx-5 max-md:mb-1.5 max-md:rounded-full max-md:bg-muted max-md:[&>div]:border-0 max-md:[&>div]:px-4">
+                  <CommandInput
+                    value={modelSearch}
+                    onValueChange={setModelSearch}
+                    placeholder={t("providerSelection.searchModels", {
+                      defaultValue: "Search models...",
+                    })}
+                    className="max-md:h-12 max-md:text-base"
+                  />
+                </div>
+                <CommandList className="max-h-[350px] max-md:max-h-none max-md:flex-1">
                   <CommandEmpty>
                     {t("providerSelection.noModelsFound", {
                       defaultValue: "No models found.",
                     })}
                   </CommandEmpty>
                   <ModelGroupList
-                    groups={visibleProviderGroups}
+                    groups={listedProviderGroups}
                     provider={provider}
                     currentModel={currentModel}
                     loading={providerModelsLoading}
-                    searching={modelSearch.trim().length > 0}
+                    searching={isSearching}
+                    flat={isMobile}
                     onSelect={handleModelSelect}
                     loadingLabel={t("providerSelection.loadingModels", {
                       defaultValue: "Loading models…",
@@ -313,7 +348,7 @@ export default function ProviderSelectionEmptyState({
             </DialogContent>
           </Dialog>
 
-          <p className="mt-4 text-center text-sm text-muted-foreground/70">
+          <p className="mt-4 text-center text-sm text-muted-foreground/70 max-md:hidden">
             {
               {
                 claude: t("providerSelection.readyPrompt.claude", {
@@ -333,7 +368,7 @@ export default function ProviderSelectionEmptyState({
             }
           </p>
 
-          <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-muted-foreground/60">
+          <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-muted-foreground/60 max-md:hidden">
             <Trans
               ns="chat"
               i18nKey="providerSelection.pressToSearch"

@@ -271,3 +271,33 @@ export const getQuickSettingsTabId = (tab: QuickSettingsTab): string => `quick-s
 
 /** DOM id of the tabpanel a quick settings tab controls; pairs with `getQuickSettingsTabId`. */
 export const getQuickSettingsTabPanelId = (tab: QuickSettingsTab): string => `quick-settings-tabpanel-${tab}`;
+
+// ---------------------------
+
+//----------------- HAPTICS ------------
+
+type HapticsPlugin = {
+  impact: (options: { style: 'LIGHT' | 'MEDIUM' }) => Promise<void>;
+  notification: (options: { type: 'SUCCESS' }) => Promise<void>;
+};
+
+type HapticsWindow = Window & { Capacitor?: { Plugins?: { Haptics?: HapticsPlugin } } };
+
+const HAPTIC_VIBRATION_MS = { light: 8, medium: 15, success: [10, 40, 10] } as const;
+
+export const haptic = (kind: 'light' | 'medium' | 'success' = 'light'): void => {
+  if (typeof window === 'undefined') return;
+  const plugin = (window as HapticsWindow).Capacitor?.Plugins?.Haptics;
+  if (plugin) {
+    const call = kind === 'success'
+      ? plugin.notification({ type: 'SUCCESS' })
+      : plugin.impact({ style: kind === 'medium' ? 'MEDIUM' : 'LIGHT' });
+    void call.catch(() => undefined);
+    return;
+  }
+  try {
+    navigator.vibrate?.(HAPTIC_VIBRATION_MS[kind] as number | number[]);
+  } catch {
+    return;
+  }
+};
