@@ -29,7 +29,11 @@ if (!rootElement) {
 }
 
 window.addEventListener('vite:preloadError', () => {
-  window.location.reload()
+  fetch('/health', { cache: 'no-store' })
+    .then((response) => {
+      if (response.ok) window.location.reload()
+    })
+    .catch(() => {})
 })
 
 ReactDOM.createRoot(rootElement).render(

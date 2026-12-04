@@ -75,6 +75,8 @@ const useWebSocketProviderState = (): WebSocketContextType => {
   // not read as a lost connection, or every page load would flash the indicator.
   const [connectionStatus, setConnectionStatus] = useState<ConnectionStatus>('connecting');
   const reconnectTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const reconnectAttemptsRef = useRef(0);
+  const lastFrameAtRef = useRef(0);
   const { isLoading: isAuthLoading, token, user } = useAuth();
 
   const dispatch = useCallback((event: ServerEvent) => {
@@ -105,6 +107,7 @@ const useWebSocketProviderState = (): WebSocketContextType => {
 
       websocket.onopen = () => {
         setConnectionStatus('connected');
+        reconnectAttemptsRef.current = 0;
         if (hasConnectedRef.current) {
           // This is a reconnect — signal so components can catch up on missed messages
           dispatch({ kind: 'websocket_reconnected', timestamp: Date.now() });
@@ -113,8 +116,10 @@ const useWebSocketProviderState = (): WebSocketContextType => {
       };
 
       websocket.onmessage = (event) => {
+        lastFrameAtRef.current = Date.now();
         try {
           const data = JSON.parse(event.data) as ServerEvent;
+          if (data.kind === 'pong') return;
           dispatch(data);
         } catch (error) {
           console.error('Error parsing WebSocket message:', error);
@@ -131,11 +136,12 @@ const useWebSocketProviderState = (): WebSocketContextType => {
         setConnectionStatus('disconnected');
         wsRef.current = null;
 
-        // Attempt to reconnect after 3 seconds
+        const delay = Math.min(1000 * 2 ** reconnectAttemptsRef.current, 15000);
+        reconnectAttemptsRef.current += 1;
         reconnectTimeoutRef.current = setTimeout(() => {
           if (unmountedRef.current) return; // Prevent reconnection if unmounted
           connect();
-        }, 3000);
+        }, delay);
       };
 
       websocket.onerror = (error) => {
@@ -185,20 +191,52 @@ const useWebSocketProviderState = (): WebSocketContextType => {
     };
   }, [connect, isAuthLoading, user]); // reconnect after authentication or token refresh
 
+  const probeSocket = useCallback((timeoutMs: number) => {
+    const socket = wsRef.current;
+    if (!socket || socket.readyState !== WebSocket.OPEN) return;
+    const sentAt = Date.now();
+    socket.send(JSON.stringify({ type: 'chat.ping' }));
+    setTimeout(() => {
+      if (wsRef.current !== socket || lastFrameAtRef.current >= sentAt) return;
+      const handleClose = socket.onclose;
+      socket.onopen = null;
+      socket.onmessage = null;
+      socket.onclose = null;
+      socket.onerror = null;
+      socket.close();
+      handleClose?.call(socket, new CloseEvent('close'));
+    }, timeoutMs);
+  }, []);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      if (document.visibilityState === 'visible') probeSocket(8000);
+    }, 20000);
+    return () => clearInterval(timer);
+  }, [probeSocket]);
+
   useEffect(() => {
     const reconnectOnResume = () => {
       if (document.visibilityState !== 'visible' || unmountedRef.current) return;
       const socket = wsRef.current;
-      if (socket && (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING)) return;
+      if (socket?.readyState === WebSocket.OPEN) return probeSocket(5000);
+      if (socket?.readyState === WebSocket.CONNECTING) return;
       if (reconnectTimeoutRef.current) {
         clearTimeout(reconnectTimeoutRef.current);
         reconnectTimeoutRef.current = null;
       }
+      reconnectAttemptsRef.current = 0;
       connect();
     };
     document.addEventListener('visibilitychange', reconnectOnResume);
-    return () => document.removeEventListener('visibilitychange', reconnectOnResume);
-  }, [connect]);
+    document.addEventListener('resume', reconnectOnResume);
+    window.addEventListener('online', reconnectOnResume);
+    return () => {
+      document.removeEventListener('visibilitychange', reconnectOnResume);
+      document.removeEventListener('resume', reconnectOnResume);
+      window.removeEventListener('online', reconnectOnResume);
+    };
+  }, [connect, probeSocket]);
 
   const sendMessage = useCallback((message: unknown) => {
     const socket = wsRef.current;

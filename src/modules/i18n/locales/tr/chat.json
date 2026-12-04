@@ -645,7 +645,8 @@
     "uploadFailed": "Dosyalar yüklenemedi: {{message}}",
     "sessionStartFailed": "Yeni oturum başlatılamadı: {{message}}",
     "sessionStartNoId": "Yeni oturum başlatılamadı: oturum kimliği dönmedi.",
-    "requestFailed": "İstek başarısız"
+    "requestFailed": "İstek başarısız",
+    "offline": "Mac'e bağlı değil. Mesaj gönderilmedi, kutuda duruyor."
   },
   "toolUi": {
     "rawParams": "ham parametreler",

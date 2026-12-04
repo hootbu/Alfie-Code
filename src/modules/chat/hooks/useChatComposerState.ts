@@ -19,6 +19,7 @@ import {
   PROVIDER_PERMISSION_PREFERENCE_KEYS,
 } from '@/shared/constants';
 import { readUserPreference } from '@/shared/userSettings';
+import { haptic } from '@/shared/utils';
 import type { AttachmentRejection, BackgroundSendChoice, BackgroundSendPrompt, CommandModalPayload, CostCommandData, HelpCommandData, MarkSessionProcessing, ModelCommandData, PendingSteer, QueuedDraft, SessionActivityMap, StatusCommandData, SteerOutcome,QueuedSendOptions,ChatAttachment,ChatMessage,PendingPermissionRequest,PermissionMode,SessionEstablishedContext,Project,ProjectSession,LLMProvider,SlashCommand } from '@/shared/types';
 import { grantClaudeToolPermission } from '@/modules/chat/utils/chatPermissions';
 import { uploadAttachmentFiles } from '@/modules/chat/utils/uploadAttachmentFiles';
@@ -1158,8 +1159,17 @@ export function useChatComposerState({
       ) {
         return;
       }
+      if (!queuedSubmission) haptic('light');
       // The chat this send belongs to: the upload and session allocation below can outlast a
       // chat switch, and the cleanup at the end must not empty whichever chat is open by then.
+      if (!queuedSubmission && !isConnected) {
+        addMessage({
+          type: 'error',
+          content: t('composerHooks.offline'),
+          timestamp: new Date(),
+        });
+        return;
+      }
       const submittedScope = draftScopeRef.current;
 
       // `/btw <question>` never becomes a turn: checked before the in-flight
@@ -1471,6 +1481,7 @@ export function useChatComposerState({
       currentSessionId,
       editingAnchorId,
       executeCommand,
+      isConnected,
       isLoading,
       onSessionProcessing,
       onSessionEstablished,
@@ -1857,6 +1868,7 @@ export function useChatComposerState({
         return;
       }
 
+      haptic(decision?.allow ? 'success' : 'light');
       validIds.forEach((requestId) => {
         sendMessage({
           type: 'chat.permission-response',
@@ -1924,6 +1936,7 @@ export function useChatComposerState({
     selectFile,
     attachedFiles,
     setAttachedFiles,
+    handleAttachmentFiles,
     attachmentRejections,
     dismissAttachmentRejections,
     getRootProps,

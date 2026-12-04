@@ -40,13 +40,25 @@
     var en = { t: "Can't reach your Mac", d: 'The app will open by itself when the connection is back.', c1: 'Mac is on and not asleep', c2: 'Tailscale is connected on the Mac', c3: 'Tailscale is connected on this phone', s: 'Retrying…', b: 'Try again' };
     Object.keys(en).forEach(function (k) { document.getElementById(k).textContent = en[k]; });
   }
+  var b = document.getElementById('b');
   function probe() {
-    fetch(URL_ + 'favicon.svg?ts=' + Date.now(), { mode: 'no-cors', cache: 'no-store' })
-      .then(function () { location.replace(URL_); })
-      .catch(function () {});
+    return fetch(URL_ + 'health?ts=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (r.ok) location.replace(URL_); });
   }
-  document.getElementById('b').onclick = function () { location.replace(URL_); };
-  setInterval(probe, 4000);
+  b.onclick = function () {
+    if (b.disabled) return;
+    b.disabled = true;
+    b.style.opacity = '.5';
+    probe().catch(function () {}).then(function () {
+      b.disabled = false;
+      b.style.opacity = '';
+    });
+  };
+  function retry() { probe().catch(function () {}); }
+  setInterval(retry, 4000);
+  window.addEventListener('online', retry);
+  document.addEventListener('resume', retry);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) retry(); });
 </script>
 </body>
 </html>

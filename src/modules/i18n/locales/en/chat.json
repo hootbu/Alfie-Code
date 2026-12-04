@@ -645,7 +645,8 @@
     "uploadFailed": "Failed to upload files: {{message}}",
     "sessionStartFailed": "Failed to start a new session: {{message}}",
     "sessionStartNoId": "Failed to start a new session: no session id returned.",
-    "requestFailed": "Request failed"
+    "requestFailed": "Request failed",
+    "offline": "Not connected to your Mac. Message not sent; it's still in the box."
   },
   "toolUi": {
     "rawParams": "raw params",
