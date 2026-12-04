@@ -41,6 +41,7 @@ keystore.properties
 logs/
 tmp/
 .worktrees/
+/prototypes/
 tasks/
 tasks.json
 !src/modules/i18n/locales/*/tasks.json
